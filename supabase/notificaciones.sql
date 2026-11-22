@@ -17,6 +17,7 @@ create policy "mis suscripciones" on public.push_subs
 -- La función se publicó en Supabase con el nombre bright-processor (código en supabase/functions/recordatorios).
 -- 2) Horarios (hora del centro de México = UTC-6). Reemplaza CRON_SECRET por el valor de tu archivo de secretos.
 --    11:00 p. m. rutina de noche · 12:30 a. m. "antes de dormir" · 10:00 a. m. obligatorios de hoy y mañana
+--    (Desde nov 2026 los avisos de noche van en 3 niveles: ver notificaciones-niveles.sql.)
 create extension if not exists pg_net;
 create extension if not exists pg_cron;
 

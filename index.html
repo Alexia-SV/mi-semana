@@ -1243,6 +1243,11 @@ function render() {
   $("hoy-count").textContent = hoy.length ? `${hechas} de ${hoy.length} hechas` : "";
   $("hoy-carry").textContent = arrastradas ? `· ${arrastradas} ${arrastradas === 1 ? "viene" : "vienen"} de días anteriores` : "";
   $("hoy-bar").style.width = hoy.length ? `${Math.round((hechas / hoy.length) * 100)}%` : "0";
+  // Globito en el ícono de la app con lo que te falta hoy (iPhone 16.4+ y Chrome/Edge instalados).
+  if (!DEMO && "setAppBadge" in navigator) {
+    const faltan = hoy.length - hechas;
+    (faltan ? navigator.setAppBadge(faltan) : navigator.clearAppBadge()).catch(() => {});
+  }
   renderHabitos(list, today);
 
   // Se acerca: obligatorios de los próximos 7 días, para verlos venir
@@ -1357,6 +1362,17 @@ function toggleDone(id, extra = {}) {
       });
     }
     patch(id, upd);
+    // Un hábito solo debe tener un pendiente por día. Si quedó otro abierto para ese día o antes
+    // (por ejemplo, creado desde otro dispositivo), se cierra también; si no, parecería que no se guardó.
+    const hab = habitOf(t);
+    if (hab) {
+      const dia = upd.dia || t.dia;
+      for (const [oid, o] of tasks) {
+        if (oid !== id && !o.hecho && habitOf(o) === hab && o.dia && o.dia <= dia) {
+          patch(oid, { hecho: true, hechaEn: today, dia, siguiente: null, ...(extra.nota ? { nota: extra.nota } : {}) });
+        }
+      }
+    }
   } else {
     const upd = { hecho: false, hechaEn: null };
     if (t.siguiente) {
