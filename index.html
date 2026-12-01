@@ -702,7 +702,7 @@ const SUPABASE_KEY = "sb_publishable_oo5Z5WAO6dC4uE4LjcXEZA_NtGS3w_o";
 const AREAS = {
   casa: { label: "Casa", icon: "img/house_with_garden_flat.svg", subs: ["Pendientes", "Personal", "Ejercicio", "Cuidado"] },
   uni: { label: "Uni", icon: "img/graduation_cap_flat.svg", subs: ["Tareas", "Proyectos", "Eventos", "Encuestas", "Titulación", "Tesina"] },
-  trabajo: { label: "Trabajo", icon: "img/laptop_flat.svg", subs: ["CoCloset", "Simcha", "General"] },
+  trabajo: { label: "Trabajo", icon: "img/laptop_flat.svg", subs: ["CoCloset", "Simcha", "What We Gonna Do", "General"] },
 };
 const NO_AREA_ICON = "img/seedling_flat.svg";
 // Hábitos de la rutina de noche. Cada uno es un pendiente que se repite en Casa · <sub>;
@@ -1496,7 +1496,9 @@ $("theme-btn").addEventListener("click", () => {
 // "entregar reporte jueves #uni !" → día jueves, área Uni, obligatorio. Lo que no reconoce se queda en el título.
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const DIA_NOMBRES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
-const TAG_ALIAS = { universidad: "uni", escuela: "uni", chamba: "trabajo", work: "trabajo", hogar: "casa" };
+const TAG_ALIAS = { universidad: "uni", escuela: "uni", chamba: "trabajo", work: "trabajo", hogar: "casa",
+  // Para subáreas con espacios: "#wwgd" → Trabajo · What We Gonna Do.
+  wwgd: "what we gonna do", whatwegonnado: "what we gonna do" };
 function matchTag(raw) {
   const tag = TAG_ALIAS[raw] || raw;
   if (AREAS[tag]) return { area: tag, sub: null };
