@@ -507,7 +507,7 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
   <form class="capture" id="capture" autocomplete="off">
     <img class="ico" src="img/paw_prints_flat.svg" alt="">
     <input id="capture-input" type="text" placeholder="Anota algo… ej. «entregar reporte jueves #uni !»" aria-label="Nuevo pendiente" enterkeyhint="done">
-    <button type="submit" id="capture-btn">Anotar</button>
+    <button type="button" id="capture-btn">Anotar</button>
   </form>
   <p class="capture-hint" id="capture-hint" hidden></p>
   <p class="status" id="status">Cargando tus pendientes…</p>
@@ -1576,6 +1576,15 @@ $("capture").addEventListener("submit", (e) => {
   toast(donde, () => removeTask(id));
   input.focus();
 });
+// El botón abre el formulario completo, ya llenado con lo que escribiste (Enter sigue guardando directo).
+let edFromCapture = false;
+$("capture-btn").addEventListener("click", () => {
+  const text = $("capture-input").value.trim();
+  const p = text ? parseCapture(text) : {};
+  if (text && !p.titulo) p.titulo = text;
+  openEditor(null, null, p);
+  edFromCapture = true;
+});
 
 // Arrastrar y soltar (escritorio)
 let dragId = null;
@@ -1612,11 +1621,13 @@ function fillSubs(area, current) {
   sel.innerHTML = `<option value="">—</option>` + subs.map((s) => `<option${s === current ? " selected" : ""}>${esc(s)}</option>`).join("");
   sel.disabled = !subs.length;
 }
-function openEditor(id, presetDay) {
+function openEditor(id, presetDay, prefill = {}) {
   edId = id;
-  const t = id ? tasks.get(id) : { titulo: "", area: null, sub: null, dia: presetDay || null, obligatorio: false, nota: "", repite: [] };
+  edFromCapture = false;
+  const t = id ? tasks.get(id) : { titulo: "", area: null, sub: null, dia: presetDay || null, obligatorio: false, nota: "", repite: [], ...prefill };
   if (!t) return;
-  $("ed-heading").textContent = id ? "Editar pendiente" : `Nuevo para el ${DIAS_L[weekday(presetDay)]} ${parseKey(presetDay).getDate()}`;
+  $("ed-heading").textContent = id ? "Editar pendiente"
+    : presetDay ? `Nuevo para el ${DIAS_L[weekday(presetDay)]} ${parseKey(presetDay).getDate()}` : "Nuevo pendiente";
   $("ed-titulo").value = t.titulo || "";
   const areaVal = t.area || "";
   document.querySelectorAll('input[name="ed-area"]').forEach((r) => (r.checked = r.value === areaVal));
@@ -1704,7 +1715,11 @@ $("ed-form").addEventListener("submit", (e) => {
   if (checklist.length || checklistOf(edId ? tasks.get(edId) : null).length) data.checklist = checklist;
   dlg.close();
   if (edId) patchUndoable(edId, data, "Guardado");
-  else { addTask(data); toast("Agregado"); }
+  else {
+    addTask(data); toast("Agregado");
+    // Lo que estaba escrito en la barra ya quedó guardado. (Si cancelas, se queda ahí.)
+    if (edFromCapture) { $("capture-input").value = ""; $("capture-hint").hidden = true; }
+  }
 });
 
 // ---------- rutina de noche ----------
