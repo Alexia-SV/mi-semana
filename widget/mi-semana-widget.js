@@ -6,6 +6,7 @@
 // La primera vez que lo corras dentro de Scriptable te pide la clave del widget (se guarda en el llavero del iPhone).
 // Luego: mantén presionada la pantalla de inicio → + → Scriptable → elige tamaño → toca el widget → Script: Mi Semana.
 // Tamaños: chico, mediano y grande en inicio; círculo, rectángulo y línea en la pantalla bloqueada.
+// Widget del reto de ejercicio: el mismo script con "ejercicio" en el campo Parameter del widget.
 
 const URL_FUNCION = "https://yuusedshkqztfzofcasq.supabase.co/functions/v1/widget";
 const URL_APP = "https://alexia-sv.github.io/mi-semana/";
@@ -351,15 +352,168 @@ function error(w, msg, img) {
   t.textColor = C.tinta;
 }
 
-async function armar(familia) {
+// ---------- reto de ejercicio (parámetro del widget: ejercicio) ----------
+// Para cambiar el reto o las frases, edita aquí y vuelve a pegar el script en Scriptable.
+const URL_BAND_BLOOM = "https://alexia-sv.github.io/Band-Bloom/";
+const RETO = { inicio: "2026-12-07", meta: 60, siguiente: "tu esposo" };
+const VERDE = {
+  fondo: Color.dynamic(new Color("#dff0e8"), new Color("#15271f")),
+  tinta: Color.dynamic(new Color("#11372b"), new Color("#e6f5ee")),
+  suave: Color.dynamic(new Color("#3f6f5e"), new Color("#9fcfbd")),
+  fuerte: Color.dynamic(new Color("#0f6e56"), new Color("#7fe0c8")),
+};
+const FRASES = [
+  "No tienes que tener ganas, solo empezar 10 minutos.",
+  "Tu yo de febrero te va a agradecer esta noche.",
+  "Un día más en el reto vale más que un día perfecto.",
+  "Ponte los tenis. El resto sale solo.",
+  "No es motivación, es costumbre. Y la estás construyendo.",
+  "Diez minutos cuentan. Cero no.",
+  "Lo difícil es arrancar. Después ya vas.",
+  "Hoy no tiene que ser el mejor entrenamiento, solo tiene que existir.",
+  "Monis te mira desde el tapete. No la decepciones 🐾",
+  "Cada cuadrito del reto lo pones tú.",
+  "Te prometiste dos meses. Hoy es uno de esos días.",
+  "Moverte es la forma más rápida de cambiar cómo te sientes.",
+  "La liga morada no se va a estirar sola.",
+  "Pequeño y diario le gana a grande y de vez en cuando.",
+  "Hazlo por la chica que empezó este reto el 7 de diciembre.",
+  "Sudar un poquito, dormir mucho mejor.",
+  "Tu cuerpo se acuerda de cada día que no te rendiste.",
+  "Empieza con el calentamiento. Ya casi es como haberlo hecho.",
+  "Hoy toca demostrarte que sí cumples lo que te dices.",
+  "No pienses en los 60 días. Piensa en el de hoy.",
+  "Más fuerte que ayer, aunque sea un poquito.",
+  "Se vale ir despacio. No se vale no ir.",
+  "Pon tu canción favorita y que empiece el bloque.",
+  "Ser constante es lo que te hace imparable.",
+  "Las ganas llegan a la mitad de la rutina, no antes.",
+  "El cansancio de entrenar se va. El orgullo se queda.",
+  "Una rutina corta hoy sostiene todo el reto.",
+  "Estás construyendo algo que nadie te puede quitar.",
+  "Respira, estírate y arranca. Tú puedes con 10 minutos.",
+  "Cuando termines este reto, le toca a tu esposo. Ponle el ejemplo.",
+];
+const FRASES_HECHO = [
+  "Hoy ya cuenta. Orgullosa de ti ✨",
+  "Listo por hoy. Un cuadrito más para el reto.",
+  "Lo hiciste. Ahora a descansar como campeona.",
+  "Otro día cumplido. Así se construye.",
+  "Hecho. Monis aprueba 🐾",
+  "Hoy ganaste tú, no la flojera.",
+];
+const FRASES_REINICIO = [
+  "Volver a empezar también es parte del reto.",
+  "Un tropiezo no borra lo que ya aprendiste. Hoy arrancas de nuevo.",
+  "Día 1 otra vez, pero ahora ya sabes que puedes.",
+];
+
+const diaNum = (k) => Math.floor(Date.parse(k + "T12:00:00Z") / 86400000);
+const sumarDias = (k, n) => new Date((diaNum(k) + n) * 86400000).toISOString().slice(0, 10);
+const elegirFrase = (lista, hoy) => lista[diaNum(hoy) % lista.length];
+
+// Días con ejercicio desde el inicio del reto, en la racha actual: un descanso no suma ni rompe; un día sin marcar reinicia.
+function calcularReto(d) {
+  const ej = d.habitos.find((h) => h.key === "ejercicio");
+  const hist = ej?.historial || [];
+  const dias = diaNum(d.hoy) - diaNum(RETO.inicio);
+  let llevas = 0;
+  let reinicio = false;
+  for (let i = ["hecho", "descanso"].includes(hist[0]) ? 0 : 1; i <= dias && i < hist.length; i++) {
+    if (hist[i] === "hecho") llevas++;
+    else if (hist[i] === "falto") { reinicio = true; break; }
+  }
+  const llave = fm.joinPath(fm.documentsDirectory(), "mi-semana-reto-logrado.txt");
+  if (llevas >= RETO.meta && !fm.fileExists(llave)) fm.writeString(llave, d.hoy);
+  const logrado = fm.fileExists(llave) ? fm.readString(llave) : null;
+  const hoy = ej?.hoy || "pendiente";
+  const faltan = Math.max(0, RETO.meta - llevas);
+  // Si hoy falta, hoy puede ser uno de los días que quedan.
+  const termina = sumarDias(d.hoy, faltan - (hoy === "hecho" ? 0 : 1));
+  const empezo = dias >= 0;
+  let frase;
+  if (!empezo) frase = `El reto empieza el ${fechaCorta(RETO.inicio)}.`;
+  else if (logrado) frase = `¡Lo lograste! ${RETO.meta} días. Ahora le toca a ${RETO.siguiente} 💪`;
+  else if (hoy === "hecho") frase = elegirFrase(FRASES_HECHO, d.hoy);
+  else if (reinicio && llevas === 0) frase = elegirFrase(FRASES_REINICIO, d.hoy);
+  else frase = elegirFrase(FRASES, d.hoy);
+  return { llevas, faltan, termina, hoy, frase, logrado, racha: ej?.racha || 0 };
+}
+
+function fraseGrande(stack, frase, tam, lineas) {
+  const t = stack.addText(frase);
+  t.font = new Font("Georgia", tam);
+  t.textColor = VERDE.tinta;
+  t.lineLimit = lineas;
+  t.minimumScaleFactor = 0.7;
+}
+
+function encabezadoReto(w, r, corto) {
+  const s = w.addStack();
+  s.layoutHorizontally();
+  s.centerAlignContent();
+  texto(s, corto ? "Reto" : "Reto 60 días", 12, VERDE.suave, "semibold");
+  s.addSpacer();
+  texto(s, r.logrado ? "🎉" : `${r.llevas}`, 15, VERDE.fuerte, "bold");
+  if (!r.logrado) texto(s, ` de ${RETO.meta}`, 11, VERDE.suave, "semibold");
+}
+
+function pieReto(w, r, d, compacto) {
+  const s = w.addStack();
+  s.layoutHorizontally();
+  s.centerAlignContent();
+  const marca = r.hoy === "hecho" ? "✓ hoy cuenta" : r.hoy === "descanso" ? "🌙 descanso" : "○ hoy falta";
+  texto(s, marca, 11, r.hoy === "hecho" ? VERDE.fuerte : VERDE.suave, "bold");
+  if (!compacto) {
+    s.addSpacer();
+    const extra = r.logrado ? `🔥 ${r.racha} días` : d.rutina && r.hoy !== "hecho" ? d.rutina.titulo : `termina ~${fechaCorta(r.termina).slice(4)}`;
+    texto(s, extra, 11, VERDE.suave, "semibold");
+  }
+}
+
+function retoChico(w, d) {
+  const r = calcularReto(d);
+  encabezadoReto(w, r, true);
+  w.addSpacer(6);
+  fraseGrande(w, r.frase, 15, 5);
+  w.addSpacer();
+  pieReto(w, r, d, true);
+}
+
+function retoMediano(w, d) {
+  const r = calcularReto(d);
+  encabezadoReto(w, r, false);
+  w.addSpacer(6);
+  fraseGrande(w, r.frase, 19, 3);
+  w.addSpacer();
+  pieReto(w, r, d, false);
+}
+
+function retoBloqueo(w, d) {
+  const r = calcularReto(d);
+  texto(w, r.logrado ? "Reto logrado 🎉" : `Reto ${r.llevas}/${RETO.meta} ${r.hoy === "hecho" ? "✓" : "○"}`, 13, Color.white(), "bold");
+  const t = w.addText(r.frase);
+  t.font = Font.regularRoundedSystemFont(11);
+  t.textColor = Color.white();
+  t.lineLimit = 2;
+  t.minimumScaleFactor = 0.8;
+}
+
+function retoLinea(w, d) {
+  const r = calcularReto(d);
+  texto(w, `Reto ${r.llevas}/${RETO.meta} ${r.hoy === "hecho" ? "✓" : "· hoy falta"}`, 12, Color.white());
+}
+
+async function armar(familia, modo = "pendientes") {
   const d = await cargar();
   const w = new ListWidget();
-  w.url = URL_APP;
+  const reto = modo === "ejercicio";
+  w.url = reto ? URL_BAND_BLOOM : URL_APP;
   w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
   const pantallaBloqueo = familia.startsWith("accessory");
-  const img = pantallaBloqueo ? null : await icono();
+  const img = pantallaBloqueo || reto ? null : await icono();
   if (!pantallaBloqueo) {
-    w.backgroundColor = C.fondo;
+    w.backgroundColor = reto ? VERDE.fondo : C.fondo;
     w.setPadding(14, 14, 12, 14);
   }
   if (d.error) {
@@ -367,29 +521,42 @@ async function armar(familia) {
     else error(w, d.error, img);
     return w;
   }
-  const dibujar = { small: chico, medium: mediano, large: grande, extraLarge: grande, accessoryCircular: circulo, accessoryRectangular: rectangulo, accessoryInline: linea }[familia] || mediano;
-  dibujar(w, d, img);
+  const dibujos = reto
+    ? { small: retoChico, accessoryCircular: retoLinea, accessoryRectangular: retoBloqueo, accessoryInline: retoLinea }
+    : { small: chico, medium: mediano, large: grande, extraLarge: grande, accessoryCircular: circulo, accessoryRectangular: rectangulo, accessoryInline: linea };
+  (dibujos[familia] || (reto ? retoMediano : mediano))(w, d, img);
+  if (reto && !pantallaBloqueo) aviso(w, d);
   return w;
 }
 
 // ---------- arranque ----------
+// En el widget, el campo "Parameter" elige cuál: vacío = pendientes del día; "ejercicio" = reto con frase del día.
 
 if (config.runsInWidget) {
-  Script.setWidget(await armar(config.widgetFamily || "medium"));
+  const modo = String(args.widgetParameter || "").trim().toLowerCase() === "ejercicio" ? "ejercicio" : "pendientes";
+  Script.setWidget(await armar(config.widgetFamily || "medium", modo));
 } else {
   // Dentro de Scriptable: poner la clave la primera vez y ver cómo se ve.
   if (!Keychain.contains(LLAVE)) await pedirClave();
+  const opciones = [
+    ["Pendientes · mediano", "medium", "pendientes"],
+    ["Pendientes · chico", "small", "pendientes"],
+    ["Pendientes · grande", "large", "pendientes"],
+    ["Reto de ejercicio · mediano", "medium", "ejercicio"],
+    ["Reto de ejercicio · chico", "small", "ejercicio"],
+  ];
   const menu = new Alert();
   menu.title = "Mi Semana 🐾";
   menu.message = "¿Qué quieres ver?";
-  ["Widget mediano", "Widget chico", "Widget grande", "Cambiar la clave"].forEach((o) => menu.addAction(o));
+  opciones.forEach(([o]) => menu.addAction(o));
+  menu.addAction("Cambiar la clave");
   menu.addCancelAction("Cerrar");
   const op = await menu.presentSheet();
-  if (op === 3) {
+  if (op === opciones.length) {
     await pedirClave();
   } else if (op >= 0) {
-    const familia = ["medium", "small", "large"][op];
-    const w = await armar(familia);
+    const [, familia, modo] = opciones[op];
+    const w = await armar(familia, modo);
     await (familia === "small" ? w.presentSmall() : familia === "large" ? w.presentLarge() : w.presentMedium());
   }
 }

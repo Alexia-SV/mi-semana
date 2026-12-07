@@ -56,7 +56,9 @@ export function habito(h: (typeof HABITOS)[number], filas: FilaHabito[], hoy: st
     if (s === "hecho") racha++;
     else if (s === "falto") break;
   }
-  return { key: h.key, nombre: h.nombre, hoy: estado(hoy), racha, unidad: h.unidad[racha === 1 ? 0 : 1] };
+  // Los últimos 120 días (posición 0 = hoy), para que el widget calcule retos sin cambiar esta función.
+  const historial = Array.from({ length: 120 }, (_, i) => estado(addDays(hoy, -i)));
+  return { key: h.key, nombre: h.nombre, hoy: estado(hoy), racha, unidad: h.unidad[racha === 1 ? 0 : 1], historial };
 }
 
 // Pendientes de hoy igual que la sección Hoy: lo de hoy, lo atrasado que se arrastra y lo ya hecho hoy.
