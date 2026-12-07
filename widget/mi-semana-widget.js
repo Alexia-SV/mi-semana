@@ -10,6 +10,10 @@
 
 const URL_FUNCION = "https://yuusedshkqztfzofcasq.supabase.co/functions/v1/widget";
 const URL_APP = "https://alexia-sv.github.io/mi-semana/";
+// true: al tocar el widget se abre la app de tu pantalla de inicio (webapp://, función de iOS sin documentar).
+// Si al tocarlo no pasa nada, cámbialo a false y se abrirá en Safari como antes.
+const ABRIR_COMO_APP = true;
+const enlace = (url) => (ABRIR_COMO_APP ? url.replace(/^https:\/\//, "webapp://") : url);
 const URL_ICONO = "https://alexia-sv.github.io/mi-semana/icon-192.png";
 const LLAVE = "mi-semana-widget-clave";
 
@@ -528,7 +532,7 @@ async function armar(familia, modo = "pendientes") {
   const d = await cargar();
   const w = new ListWidget();
   const reto = modo === "ejercicio";
-  w.url = reto ? URL_BAND_BLOOM : URL_APP;
+  w.url = enlace(reto ? URL_BAND_BLOOM : URL_APP);
   w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
   const pantallaBloqueo = familia.startsWith("accessory");
   const img = pantallaBloqueo || reto ? null : await icono();
