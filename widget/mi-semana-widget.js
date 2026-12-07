@@ -10,9 +10,9 @@
 
 const URL_FUNCION = "https://yuusedshkqztfzofcasq.supabase.co/functions/v1/widget";
 const URL_APP = "https://alexia-sv.github.io/mi-semana/";
-// true: al tocar el widget se abre la app de tu pantalla de inicio (webapp://, función de iOS sin documentar).
-// Si al tocarlo no pasa nada, cámbialo a false y se abrirá en Safari como antes.
-const ABRIR_COMO_APP = true;
+// true: intenta abrir con webapp:// (función de iOS sin documentar). Probado el 7 dic 2026: desde Scriptable no sirve (abre la lista de scripts).
+// false: enlace normal, que en tu iPhone sí abre la app de la pantalla de inicio.
+const ABRIR_COMO_APP = false;
 const enlace = (url) => (ABRIR_COMO_APP ? url.replace(/^https:\/\//, "webapp://") : url);
 const URL_ICONO = "https://alexia-sv.github.io/mi-semana/icon-192.png";
 const LLAVE = "mi-semana-widget-clave";
