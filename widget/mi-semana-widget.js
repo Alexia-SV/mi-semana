@@ -499,6 +499,26 @@ function retoBloqueo(w, d) {
   t.minimumScaleFactor = 0.8;
 }
 
+// Círculo: anillo que se llena hacia los 60 días, con los días que llevas en medio.
+function retoCirculo(w, d) {
+  const r = calcularReto(d);
+  w.addAccessoryWidgetBackground = true;
+  const capa = w.addStack();
+  capa.size = new Size(60, 60);
+  capa.backgroundImage = anillo(r.logrado ? RETO.meta : r.llevas, RETO.meta, 60, 5, Color.white(), new Color("#ffffff", 0.25));
+  capa.layoutVertically();
+  capa.addSpacer();
+  const n = capa.addStack();
+  n.addSpacer();
+  texto(n, r.logrado ? "🎉" : `${r.llevas}`, 19, Color.white(), "bold");
+  n.addSpacer();
+  const l = capa.addStack();
+  l.addSpacer();
+  texto(l, r.logrado ? "logrado" : r.hoy === "hecho" ? "✓ hoy" : "de 60", 8, Color.white(), "semibold");
+  l.addSpacer();
+  capa.addSpacer();
+}
+
 function retoLinea(w, d) {
   const r = calcularReto(d);
   texto(w, `Reto ${r.llevas}/${RETO.meta} ${r.hoy === "hecho" ? "✓" : "· hoy falta"}`, 12, Color.white());
@@ -522,7 +542,7 @@ async function armar(familia, modo = "pendientes") {
     return w;
   }
   const dibujos = reto
-    ? { small: retoChico, accessoryCircular: retoLinea, accessoryRectangular: retoBloqueo, accessoryInline: retoLinea }
+    ? { small: retoChico, accessoryCircular: retoCirculo, accessoryRectangular: retoBloqueo, accessoryInline: retoLinea }
     : { small: chico, medium: mediano, large: grande, extraLarge: grande, accessoryCircular: circulo, accessoryRectangular: rectangulo, accessoryInline: linea };
   (dibujos[familia] || (reto ? retoMediano : mediano))(w, d, img);
   if (reto && !pantallaBloqueo) aviso(w, d);
