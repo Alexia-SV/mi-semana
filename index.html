@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi Semana</title>
-<meta name="description" content="Pendientes de Casa, Uni y Trabajo organizados por semana.">
+<meta name="description" content="Pendientes de Trabajo, Titulación y Casa organizados por semana.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -12,260 +12,241 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi Semana">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#efe6d4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11131e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-/* Layout: portada ilustrada (Londres de noche) + título estilo Notion; en pantallas anchas una columna lateral (Hoy, Recientes, Sin día) junto a la semana Lun–Dom; en celular todo apilado.
-   Paleta: tarde de otoño en Londres (pergamino, olivo, menta, óxido, azul Londres) y de noche, cielo estrellado. */
+/* Diseño "Clara" (dic 2026): fondo hueso, tarjetas blancas, un solo acento verde azulado y un color por área.
+   Tres vistas con pestañas (Hoy, Semana, Todo) para no ver todo a la vez; cada tarjeta muestra solo la casilla y el título,
+   y los detalles se ven al tocarla. */
 :root{
-  --bg:#efe6d4; --surface:#faf5ea; --sunk:#e6dbc5; --ink:#2b221d; --muted:#7a6c5d; --line:#d8c9ae;
-  --hl:#d9a23a; --hl-ink:#2b221d; --toast-link:#7fe0c8; --accent:#23806c; --on-accent:#fbf3e4; --focus:#23806c; --danger:#a8322d;
-  --casa:#5d6b28; --uni:#2f4a85; --trabajo:#b4532a; --none:#8a7b6b; --on-area:#fbf3e4;
-  --tag-casa:#556322; --tag-uni:#2f4a85; --tag-trabajo:#a64b24;
-  --stars:none;
-  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --bg:#F7F6F2; --surface:#FFFFFF; --sunk:#EEECE5; --ink:#2C2C2A; --muted:#706E66; --line:#E3E0D7;
+  --accent:#1D9E75; --accent-strong:#157A5B; --on-strong:#FFFFFF; --accent-soft:#E2F3EB; --accent-ink:#11684D;
+  --on-accent:#FFFFFF; --focus:#1D9E75; --danger:#BE3B27; --danger-soft:#FBEAE5; --toast-link:#7FE0BE;
+  --casa:#639922; --uni:#7F77DD; --trabajo:#D85A30; --none:#A9A69C;
+  --casa-soft:#EDF4E3; --uni-soft:#EEEDFB; --trabajo-soft:#FBECE6; --none-soft:#EEECE5;
+  --tag-casa:#4A7618; --tag-uni:#5B52C4; --tag-trabajo:#AE4320; --tag-none:#625F57;
+  --shadow:0 1px 2px rgba(44,44,42,.05);
   --f-body:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
-  --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
   --r:12px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11131e; --surface:#1a1d2b; --sunk:#222637; --ink:#f1e8d8; --muted:#a39d93; --line:#30354a;
-  --hl:#e2b04a; --hl-ink:#11131e; --toast-link:#1a7a66; --accent:#4cc3a6; --on-accent:#0f1a17; --focus:#4cc3a6; --danger:#ff8a7a;
-  --casa:#7f9135; --uni:#4d6cc0; --trabajo:#cf6a3a; --none:#5b5f70; --on-area:#fbf3e4;
-  --tag-casa:#a9bd52; --tag-uni:#8ea6ec; --tag-trabajo:#f0935f;
-  --stars:radial-gradient(1px 1px at 8% 12%,#f6e7c1 50%,transparent 51%),radial-gradient(1px 1px at 22% 68%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1.5px 1.5px at 37% 28%,#f6e7c1 50%,transparent 51%),radial-gradient(1px 1px at 51% 84%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1px 1px at 63% 41%,#f6e7c1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 77% 9%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1px 1px at 88% 57%,#f6e7c1 50%,transparent 51%),radial-gradient(1px 1px at 94% 90%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1px 1px at 3% 47%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 95%,#f6e7c1 50%,transparent 51%);
+  --bg:#191918; --surface:#242422; --sunk:#2E2E2B; --ink:#ECEAE3; --muted:#A3A198; --line:#3A3A36;
+  --accent:#3DBE91; --accent-strong:#3DBE91; --on-strong:#0E1A15; --accent-soft:#1D3229; --accent-ink:#8EE3C4;
+  --on-accent:#0E1A15; --focus:#3DBE91; --danger:#F08A76; --danger-soft:#3A2420; --toast-link:#157A5B;
+  --casa:#8CC04A; --uni:#A59EEC; --trabajo:#EB8058; --none:#7A786F;
+  --casa-soft:#25301C; --uni-soft:#2A2840; --trabajo-soft:#3A251C; --none-soft:#2E2E2B;
+  --tag-casa:#A6D46C; --tag-uni:#BDB8F3; --tag-trabajo:#F4A383; --tag-none:#B9B6AC;
+  --shadow:none;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#11131e; --surface:#1a1d2b; --sunk:#222637; --ink:#f1e8d8; --muted:#a39d93; --line:#30354a;
-  --hl:#e2b04a; --hl-ink:#11131e; --toast-link:#1a7a66; --accent:#4cc3a6; --on-accent:#0f1a17; --focus:#4cc3a6; --danger:#ff8a7a;
-  --casa:#7f9135; --uni:#4d6cc0; --trabajo:#cf6a3a; --none:#5b5f70; --on-area:#fbf3e4;
-  --tag-casa:#a9bd52; --tag-uni:#8ea6ec; --tag-trabajo:#f0935f;
-  --stars:radial-gradient(1px 1px at 8% 12%,#f6e7c1 50%,transparent 51%),radial-gradient(1px 1px at 22% 68%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1.5px 1.5px at 37% 28%,#f6e7c1 50%,transparent 51%),radial-gradient(1px 1px at 51% 84%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1px 1px at 63% 41%,#f6e7c1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 77% 9%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1px 1px at 88% 57%,#f6e7c1 50%,transparent 51%),radial-gradient(1px 1px at 94% 90%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1px 1px at 3% 47%,#f6e7c1aa 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 95%,#f6e7c1 50%,transparent 51%);
+  --bg:#191918; --surface:#242422; --sunk:#2E2E2B; --ink:#ECEAE3; --muted:#A3A198; --line:#3A3A36;
+  --accent:#3DBE91; --accent-strong:#3DBE91; --on-strong:#0E1A15; --accent-soft:#1D3229; --accent-ink:#8EE3C4;
+  --on-accent:#0E1A15; --focus:#3DBE91; --danger:#F08A76; --danger-soft:#3A2420; --toast-link:#157A5B;
+  --casa:#8CC04A; --uni:#A59EEC; --trabajo:#EB8058; --none:#7A786F;
+  --casa-soft:#25301C; --uni-soft:#2A2840; --trabajo-soft:#3A251C; --none-soft:#2E2E2B;
+  --tag-casa:#A6D46C; --tag-uni:#BDB8F3; --tag-trabajo:#F4A383; --tag-none:#B9B6AC;
+  --shadow:none;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 6px));padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 24px))}
-body::before{content:"";position:fixed;inset:0;background:var(--stars);background-size:420px 420px;pointer-events:none;z-index:-1}
+  padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 28px))}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ico{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
-.wrap{max-width:1680px;margin:0 auto;display:grid;gap:20px}
+.wrap{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.wrap[data-view="semana"]{max-width:1440px}
+/* Colores por área: cada elemento toma --ac (color), --as (fondo suave) y --at (texto) */
+.a-trabajo{--ac:var(--trabajo);--as:var(--trabajo-soft);--at:var(--tag-trabajo)}
+.a-uni{--ac:var(--uni);--as:var(--uni-soft);--at:var(--tag-uni)}
+.a-casa{--ac:var(--casa);--as:var(--casa-soft);--at:var(--tag-casa)}
+.a-none{--ac:var(--none);--as:var(--none-soft);--at:var(--tag-none)}
+.dotc{width:10px;height:10px;border-radius:50%;background:var(--ac,var(--none));flex:none;display:inline-block}
 
-/* Portada + título */
-.cover{position:relative;border-radius:18px;overflow:hidden;height:clamp(118px,15vw,196px);background:#151a36}
-.cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* Cielo y árboles de cada temporada (la portada es una ilustración: igual en tema claro y oscuro) */
-.cover{--sky1:#151a36;--sky2:#3b2d52;--sky3:#9a4f3c;--sky4:#d79b44;--tree:#2e3a1b}
-.cover[data-season="invierno"]{--sky1:#0f1630;--sky2:#24345c;--sky3:#5d6f9a;--sky4:#b7c3d9;--tree:#1d2230}
-.cover[data-season="primavera"]{--sky1:#1d2347;--sky2:#4a3a6b;--sky3:#c06a8a;--sky4:#f2b5a0;--tree:#35522a}
-.cover[data-season="verano"]{--sky1:#142046;--sky2:#2f4f7a;--sky3:#c9784a;--sky4:#f2c14e;--tree:#2f5a2a}
-.cover .s-otono,.cover .s-invierno,.cover .s-primavera,.cover .s-verano{display:none}
-.cover[data-season="otono"] .s-otono,.cover[data-season="invierno"] .s-invierno,.cover[data-season="primavera"] .s-primavera,.cover[data-season="verano"] .s-verano{display:inline}
-.page-icon.sleep::after{content:"💤";position:absolute;top:-6px;right:-10px;font-size:24px;animation:zz 2.4s ease-in-out infinite}
+/* Encabezado */
+.top{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-cat{position:relative;width:44px;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.brand-cat img{width:28px;height:28px}
+.brand-cat.sleep::after{content:"💤";position:absolute;top:-12px;right:-10px;font-size:18px;animation:zz 2.4s ease-in-out infinite}
 @keyframes zz{50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion: reduce){.page-icon.sleep::after{animation:none}}
-.titlebar{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding-left:18px;margin-top:8px}
-.page-icon{width:84px;height:84px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg);margin:-50px 0 0 18px;position:relative}
-.page-icon img{width:54px;height:54px}
-.title-text{display:grid;gap:0;padding-bottom:2px;min-width:0}
-.title-text h1{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:clamp(30px,5vw,42px);letter-spacing:-.015em;line-height:1;margin:0}
-.title-text .hand{font-family:var(--f-hand);font-size:22px;color:var(--trabajo);line-height:1.1}
-.tools{margin-left:auto;display:flex;gap:6px;align-items:center;padding-bottom:4px}
-.pill{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--sunk);border-radius:99px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0}
+@media (prefers-reduced-motion: reduce){.brand-cat.sleep::after{animation:none}}
+.brand h1{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.1;white-space:nowrap}
+.brand .phrase{display:block;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0;text-decoration:none}
 .iconbtn:hover{background:var(--sunk)}
-.iconbtn.on{border-color:var(--hl);box-shadow:inset 0 0 0 1px var(--hl)}
-.exbtn{display:inline-flex;align-items:center;gap:6px;height:34px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:0 12px 0 9px;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none}
-.exbtn:hover{background:var(--sunk)}
-.exbtn img{width:18px;height:18px}
-.textbtn{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:6px 8px;border-radius:8px}
+.iconbtn.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.iconbtn img{width:20px;height:20px}
+.textbtn{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px}
 .textbtn:hover{background:var(--sunk);color:var(--ink)}
+@media (max-width:400px){.brand .phrase{display:none}.tools{gap:4px}.iconbtn{width:36px;height:36px}}
 
-.capture{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 12px}
-.capture input{flex:1;min-width:0;border:0;background:transparent;padding:10px 4px;font-size:16px;outline:none}
-.capture button{border:0;background:var(--accent);color:var(--on-accent);border-radius:11px;padding:10px 18px;font-weight:800;white-space:nowrap}
-.capture-hint{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-12px 0 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
-.capture-hint .badge{font-size:11.5px}
-.status{font-size:13px;color:var(--muted);margin:0}
+/* Agregar un pendiente */
+.capture{display:flex;gap:8px;flex-wrap:wrap}
+.capture input{flex:1 1 240px;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;font-size:16px;outline:none;box-shadow:var(--shadow)}
+.capture input:focus{border-color:var(--accent)}
+.add-btn{flex:0 0 auto;border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:14px;padding:13px 20px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.add-btn b{font-size:20px;line-height:1;font-weight:800}
+@media (max-width:540px){.add-btn{flex:1 1 100%}}
+.capture-hint{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 0 4px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.capture-hint .textbtn{margin-left:auto;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+
+/* Pestañas */
+.tabbar{display:flex;gap:4px;background:var(--sunk);border-radius:14px;padding:4px}
+.tabbar button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font-weight:800;font-size:15px;color:var(--muted);display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.tabbar button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tab-count{font-size:12px;font-weight:800;min-width:20px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.tab-count:empty{display:none}
+.subbar{display:flex;align-items:center;gap:10px;margin-top:-6px;min-height:22px}
+.status{font-size:13px;color:var(--muted);margin:0;flex:1;min-width:0}
 .status.warn{color:var(--danger)}
+.clean-link{margin-left:auto;flex:none;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
 
 /* Login */
 .login{max-width:420px;margin:10vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 22px;display:grid;gap:14px;text-align:center}
-.login img{width:72px;height:72px;justify-self:center}
-.login h1{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:34px;margin:0}
-.login .hand{font-family:var(--f-hand);font-size:22px;color:var(--trabajo);margin:-8px 0 0}
+.login img{width:64px;height:64px;justify-self:center}
+.login h1{font-weight:800;font-size:30px;margin:0}
+.login .hand{font-size:15px;color:var(--muted);margin:-8px 0 0;font-weight:700}
 .login p{margin:0;color:var(--muted)}
 .login form{display:grid;gap:10px;text-align:left}
 .login input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:12px;font-size:16px}
 .login .msg{font-size:13px;color:var(--muted);margin:0}
 .login .msg.warn{color:var(--danger)}
 
-/* Rejilla principal */
-.layout{display:grid;gap:22px;grid-template-areas:"hoy" "hab" "rec" "week" "sin"}
-@media (min-width:1180px){.layout{grid-template-columns:360px minmax(0,1fr);grid-template-areas:"hoy week" "hab week" "rec week" "sin week";grid-template-rows:auto auto auto 1fr;align-items:start}}
-.sec-hoy{grid-area:hoy}.sec-hab{grid-area:hab}.sec-rec{grid-area:rec}.sec-week{grid-area:week}.sec-sin{grid-area:sin}
-
-/* Hábitos */
-.habit{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
-.habit-top{display:flex;align-items:center;gap:8px}
-.habit-top img{width:22px;height:22px}
-.habit-top strong{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:17px}
-.streak{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;background:var(--sunk);border-radius:99px;padding:3px 10px 3px 6px;font-variant-numeric:tabular-nums}
-.streak img{width:16px;height:16px}
-.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.dot{aspect-ratio:1;width:100%;max-width:34px;justify-self:center;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--muted);border:1.5px solid var(--line);background:transparent}
-.dot.done{background:var(--hc);border-color:var(--hc);color:var(--on-area)}
-.dot.skip{background:var(--sunk);border-style:dotted;border-color:var(--muted)}
-.dot.miss{border-style:dashed;opacity:.8}
-.dot.today{border:2px solid var(--hl);color:var(--ink)}
-.dot.off{opacity:.3;border-color:transparent}
-.habit-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:700}
-.habit-foot a{margin-left:auto;text-decoration:none;color:var(--ink)}
+/* Secciones */
 section{min-width:0}
-.sec-head{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
-.sec-head h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:21px;margin:0;letter-spacing:-.01em}
+.sec-head{display:flex;align-items:center;gap:8px;margin:4px 0 10px;flex-wrap:wrap}
+.sec-head h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.01em}
 .count{font-size:12px;font-weight:800;background:var(--sunk);color:var(--muted);border-radius:99px;padding:2px 9px;font-variant-numeric:tabular-nums}
-.count.many{background:var(--hl);color:var(--hl-ink)}
-.hint{font-size:13px;color:var(--muted);margin:-4px 0 10px}
-.empty{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r);padding:12px;margin:0}
+.hint{font-size:13.5px;color:var(--muted);margin:-4px 0 10px}
+.empty{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r);padding:14px;margin:0}
 .empty img{width:30px;height:30px;flex:none}
 .stack{display:grid;gap:8px}
+.block + .block{margin-top:22px}
 
 /* Hoy */
-.sec-hoy{position:relative;background:var(--surface);border:2px solid var(--hl);border-radius:18px;padding:16px}
-.sec-hoy .deco{position:absolute;top:-14px;right:14px;width:34px;height:34px;transform:rotate(14deg)}
-.hoy-head{display:grid;gap:2px;margin-bottom:12px}
-.hoy-top{display:flex;align-items:center;gap:8px}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;background:var(--hl);color:var(--hl-ink);border-radius:6px;padding:3px 8px}
-.eyebrow img{width:15px;height:15px}
-.clock{margin-left:auto;font-family:var(--f-display);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.hoy-head h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:clamp(26px,4.5vw,32px);letter-spacing:-.015em;line-height:1.08;margin:6px 0 0;text-wrap:balance}
-.hoy-head .hand{font-family:var(--f-hand);font-size:21px;color:var(--accent);line-height:1.15}
-.hoy-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.hoy-head{display:grid;gap:4px;margin:2px 0 14px}
+.hoy-head h2{font-size:clamp(24px,6vw,30px);font-weight:800;letter-spacing:-.015em;margin:0;line-height:1.1}
+.hoy-sub{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .progress{height:6px;border-radius:99px;background:var(--sunk);overflow:hidden;margin-top:6px}
 .progress span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-.sec-hoy .card{background:var(--bg)}
-.group-head{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.exercise{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.exercise .ex-ico{width:32px;height:32px;flex:none}
+.exercise .ex-text{display:grid;min-width:0;flex:1;text-decoration:none;color:inherit}
+.exercise strong{font-size:16px;font-weight:800}
+.exercise .ex-sub{font-size:13.5px;color:var(--accent-ink);font-weight:700}
+.ex-actions{display:flex;gap:6px;align-items:center;flex:none}
+.ex-done{border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:11px;padding:9px 14px;font-weight:800}
+.ex-rest{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 10px;font-weight:700;font-size:13.5px}
+.ex-state{font-weight:800;color:var(--accent-ink);font-size:14px;white-space:nowrap}
+@media (max-width:420px){.exercise{flex-wrap:wrap}.ex-actions{width:100%}.ex-actions button{flex:1}}
+.group-head{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:800;color:var(--muted)}
 .group-head:first-child{margin-top:0}
-.group-head img{width:17px;height:17px}
-.group-head span{margin-left:auto;letter-spacing:0;font-variant-numeric:tabular-nums}
-.soon{display:grid;gap:3px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px dashed var(--danger)}
-.soon-title{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--danger)}
-.soon-row{display:flex;gap:10px;align-items:baseline;border:0;background:transparent;padding:3px 0;text-align:left;font-weight:700;font-size:14px;min-width:0}
+.group-head span{margin-left:auto;font-variant-numeric:tabular-nums}
+.soon{display:grid;gap:2px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--danger-soft)}
+.soon-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--danger)}
+.soon-row{display:flex;gap:10px;align-items:baseline;border:0;background:transparent;padding:3px 0;text-align:left;font-weight:700;font-size:14.5px;min-width:0}
 .soon-row:hover .soon-what{text-decoration:underline;text-underline-offset:3px}
-.soon-when{flex:none;min-width:86px;font-size:12.5px;font-weight:800;color:var(--danger);font-variant-numeric:tabular-nums}
+.soon-when{flex:none;min-width:86px;font-size:13px;font-weight:800;color:var(--danger);font-variant-numeric:tabular-nums}
 .soon-what{min-width:0;overflow-wrap:anywhere}
+.plan-link{justify-self:start;margin:-6px 0 8px;padding-left:0;color:var(--accent-ink)}
+.foco{display:grid;gap:8px;padding:10px;margin-bottom:4px;border-radius:16px;background:var(--accent-soft)}
+.review-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1.5px dashed var(--accent)}
+.review-banner img{width:28px;height:28px;flex:none}
+.review-banner div{display:grid;min-width:0;flex:1}
+.review-banner strong{font-size:14.5px}
+.review-banner span{font-size:12.5px;color:var(--muted);font-weight:600}
+.review-banner .primary{padding:8px 14px}
 
-/* Navegación de semana */
-.weeknav{display:flex;align-items:center;gap:6px;margin-left:auto}
-.weeknav .range{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;margin-right:4px}
-.ghost{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 11px;font-size:13px;font-weight:700}
-.ghost:hover{background:var(--sunk)}
-.ghost.icon{width:32px;height:32px;padding:0;display:inline-grid;place-items:center}
-
-/* Semana */
-.week{display:grid;gap:10px;grid-template-columns:1fr}
-@media (min-width:640px){.week{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
-@media (min-width:1480px){.week{grid-template-columns:repeat(var(--days,7),minmax(0,1fr));gap:8px}}
-.day-head .pend{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--hl);color:var(--hl-ink);font-size:12px;font-weight:800;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
-.day-head .pend.done{background:var(--accent);color:var(--on-accent)}
-.day{background:var(--sunk);border-radius:14px;padding:8px;display:grid;gap:7px;align-content:start;min-width:0;border:2px solid transparent;transition:border-color .12s}
-@media (min-width:1480px){.day{min-height:360px}}
-.day.past{opacity:.66}
-.day.today{background:var(--surface);border-color:var(--hl)}
-.day.over{border-color:var(--focus);border-style:dashed}
-.day-head{display:flex;align-items:center;gap:6px;padding:2px 2px 0}
-.day-head .dn{font-family:var(--f-display);font-weight:650;font-size:16px}
-.day-head .dd{font-size:13px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
-.day-head .tag{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:1px 6px}
-.day-head .add{margin-left:auto;width:26px;height:26px;border-radius:8px;border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:0}
-.day-head .add:hover{background:var(--line);color:var(--ink)}
-.day-items{display:grid;gap:6px}
-
-/* Cards */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:9px 9px 9px 7px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 8px;align-items:start}
-.day.today .card{background:var(--bg)}
+/* Tarjetas: casilla + título; el borde izquierdo es el color del área */
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ac,var(--none));border-radius:var(--r);padding:11px 12px 11px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;box-shadow:var(--shadow)}
 .card[draggable="true"]{cursor:grab}
 .card.dragging{opacity:.4}
+.card.done{opacity:.6}
 .card.done .title{text-decoration:line-through;color:var(--muted)}
-.card.done{opacity:.68}
-.check{width:22px;height:22px;margin:0 1px;border-radius:7px;border:2px solid var(--muted);background:transparent;display:grid;place-items:center;padding:0;color:var(--on-accent)}
-.check svg{width:14px;height:14px;opacity:0}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid var(--muted);background:transparent;display:grid;place-items:center;padding:0;color:var(--on-accent);flex:none}
+.check svg{width:15px;height:15px;opacity:0}
 .check:hover{border-color:var(--accent)}
 .card.done .check{background:var(--accent);border-color:var(--accent)}
 .card.done .check svg{opacity:1}
-.title{border:0;background:transparent;padding:1px 0 0;text-align:left;font-weight:700;overflow-wrap:anywhere;min-width:0;line-height:1.3}
-.title:hover{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;border-radius:7px;padding:2px 8px 2px 4px;white-space:nowrap;background:var(--none);color:var(--on-area);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.badge img{width:15px;height:15px;flex:none}
-.badge.casa{background:var(--casa)}
-.badge.uni{background:var(--uni)}
-.badge.trabajo{background:var(--trabajo)}
-.flag{font-size:11.5px;font-weight:800;color:var(--danger)}
-.carry{font-size:11.5px;font-weight:800;color:var(--trabajo)}
-.soft{font-size:11.5px;color:var(--muted);font-weight:600}
-.actions{grid-column:2;display:flex;gap:4px;flex-wrap:wrap}
-.mini{border:1px solid var(--line);background:transparent;border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:700}
+.title{grid-column:2;border:0;background:transparent;padding:0;text-align:left;font-weight:700;font-size:15.5px;overflow-wrap:anywhere;min-width:0;line-height:1.3}
+.mk{font-size:12px;font-weight:800;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.mk.flag{color:var(--danger)}
+.mk.cl{color:var(--muted)}
+.mk.cl.all{color:var(--accent-ink)}
+.aside{grid-column:3;display:flex;gap:4px}
+.actions{grid-column:2 / -1;display:flex;gap:6px;flex-wrap:wrap}
+.meta{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;white-space:nowrap;background:var(--as,var(--none-soft));color:var(--at,var(--tag-none));max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.badge .dotc{width:8px;height:8px}
+.flag{font-size:12px;font-weight:800;color:var(--danger)}
+.carry{font-size:12px;font-weight:800;color:var(--tag-trabajo)}
+.soft{font-size:12px;color:var(--muted);font-weight:600}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:4px 10px;font-size:13px;font-weight:700}
 .mini:hover:not(:disabled){background:var(--sunk)}
 .mini:disabled{opacity:.35;cursor:default}
-.mini.pick{display:inline-flex;align-items:center;gap:5px;border:0;color:var(--on-area);padding:4px 10px 4px 6px}
-.mini.pick img{width:15px;height:15px}
-.mini.pick-casa{background:var(--casa)}
-.mini.pick-uni{background:var(--uni)}
-.mini.pick-trabajo{background:var(--trabajo)}
-.mini.pick:hover{filter:brightness(1.08)}
+.mini.pick{display:inline-flex;align-items:center;gap:6px;border-color:transparent;background:var(--as);color:var(--at);padding:5px 11px}
+.mini.pick:hover{filter:brightness(.97)}
+.card.compact{padding:8px 9px 8px 8px;gap:4px 8px;border-left-width:3px}
+.card.compact .check{width:20px;height:20px;border-radius:6px}
+.card.compact .check svg{width:13px;height:13px}
+.card.compact .title{font-size:14px}
 
-/* Card compacta (columnas de la semana) */
-.card.compact{padding:7px 7px 7px 6px;gap:3px 7px}
-.card.compact .check{width:19px;height:19px;border-radius:6px}
-.card.compact .title{font-size:13.5px}
-.cmeta{grid-column:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;min-width:0}
-.where{display:inline-flex;align-items:center;gap:4px;min-width:0;color:var(--muted)}
-.where img{width:15px;height:15px;flex:none}
-.where.casa{color:var(--tag-casa)}.where.uni{color:var(--tag-uni)}.where.trabajo{color:var(--tag-trabajo)}
-.cmeta .flag,.cmeta .carry,.cmeta .soft{font-size:11.5px}
-.nudge{margin-left:auto;display:flex;gap:3px;opacity:0;transition:opacity .15s}
-.card:hover .nudge,.card:focus-within .nudge{opacity:1}
-@media (hover:none){.nudge{opacity:1}}
-.nudge button{width:26px;height:24px;border:1px solid var(--line);background:var(--surface);border-radius:7px;font-size:14px;font-weight:800;padding:0;line-height:1}
-.nudge button:disabled{opacity:.35;cursor:default}
-/* ▲ ▼ de las cards de Hoy: a la derecha, a la altura del título */
-.card.has-order{grid-template-columns:auto minmax(0,1fr) auto}
-.card .order{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:4px}
-.card .order button{width:30px;height:26px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:15px;font-weight:800;line-height:1;padding:0;color:var(--ink)}
-.card .order button:hover:not(:disabled){background:var(--sunk)}
-.card .order button:disabled{opacity:.3;cursor:default}
+/* Semana */
+.weeknav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.weeknav .range{font-size:13.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;margin-right:4px}
+.ghost{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700}
+.ghost:hover{background:var(--sunk)}
+.ghost.icon{width:34px;height:34px;padding:0;display:inline-grid;place-items:center;font-size:18px}
+.week{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.week{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media (min-width:1280px){.week{grid-template-columns:repeat(var(--days,7),minmax(0,1fr));gap:8px}}
+.day{background:var(--sunk);border-radius:16px;padding:9px;display:grid;gap:7px;align-content:start;min-width:0;border:2px solid transparent;transition:border-color .12s}
+@media (min-width:1280px){.day{min-height:340px}}
+.day.past{opacity:.66}
+.day.today{background:var(--accent-soft);border-color:var(--accent)}
+.day.over{border-color:var(--focus);border-style:dashed}
+.day-head{display:flex;align-items:center;gap:6px;padding:2px 2px 0}
+.day-head .dn{font-weight:800;font-size:15px}
+.day-head .dd{font-size:13.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.day-head .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-strong);color:var(--on-strong);border-radius:6px;padding:1px 6px}
+.day-head .pend{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:800;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.day-head .pend.done{background:var(--accent);color:var(--on-accent)}
+.day-head .add{margin-left:auto;width:28px;height:28px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:0}
+.day-head .add:hover{background:var(--surface);color:var(--ink)}
+.day-items{display:grid;gap:6px}
 
-/* Pestañas Sin día */
-.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:700}
-.tabs button img{width:15px;height:15px}
+/* Filtros de Sin día */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:700}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sec-sin .stack.drop.over{outline:2px dashed var(--focus);outline-offset:4px;border-radius:var(--r)}
+.stack.drop.over{outline:2px dashed var(--focus);outline-offset:4px;border-radius:var(--r)}
 
-.foot{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-hand);font-size:21px;color:var(--muted);padding-top:6px}
-.foot img{width:28px;height:28px}
-
-/* Editor */
-dialog{border:0;border-radius:18px;padding:0;background:var(--surface);color:var(--ink);width:min(470px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(12,10,20,.5)}
-.ed{display:grid;gap:14px;padding:20px}
-.ed h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:22px;margin:0}
+/* Ventanas */
+dialog{border:0;border-radius:20px;padding:0;background:var(--surface);color:var(--ink);width:min(470px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,20,18,.45)}
+.ed{display:grid;gap:16px;padding:20px}
+.ed h3{font-weight:800;font-size:21px;margin:0}
 .field{display:grid;gap:6px}
-.field>label,.field>.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ed input[type=text],.ed input[type=date],.ed select,.ed textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;font-size:16px}
+.field>label,.field>.lbl{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ed input[type=text],.ed input[type=date],.ed select,.ed textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:10px 12px;font-size:16px}
 .ed textarea{min-height:64px;resize:none;overflow:hidden;field-sizing:content}
+.more{border-top:1px solid var(--line);padding-top:12px}
+.more summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--accent-ink);list-style:none;display:flex;align-items:center;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"＋";font-size:15px}
+.more[open] summary::before{content:"－"}
+.more-body{display:grid;gap:16px;margin-top:14px}
 .ed-cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ed-cl:empty{display:none}
 .ed-cl li{display:flex;gap:8px;align-items:center}
@@ -274,38 +255,37 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
 .ed-cl button{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:20px;line-height:1}
 .ed-cl button:hover{background:var(--sunk);color:var(--ink)}
 #ed-cl-add{justify-self:start}
-/* Pasos de la checklist dentro de la card (en Hoy se tachan ahí mismo) */
-.cl{grid-column:2;list-style:none;margin:2px 0 0;padding:0;display:grid;gap:1px}
-.cl-item{display:flex;gap:8px;align-items:flex-start;width:100%;border:0;background:transparent;padding:3px 0;text-align:left;font-size:13.5px;font-weight:600;color:var(--ink)}
-.cl-item .box{flex:none;width:17px;height:17px;margin-top:1px;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800}
-.cl-item.on .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.cl-item.on span:last-child{text-decoration:line-through;color:var(--muted)}
-.cl-chip.all{color:var(--accent)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px;font-weight:600;cursor:pointer}
-.seg label img{width:16px;height:16px}
-.seg label:has(input:checked){border-color:var(--accent);background:var(--bg)}
+.seg label{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;font-size:14.5px;font-weight:700;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--ac,var(--accent));background:var(--as,var(--accent-soft));color:var(--at,var(--ink))}
+.seg.areas input{position:absolute;opacity:0;pointer-events:none}
 .seg input{accent-color:var(--accent)}
+.daychips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.daychips .mini{padding:8px 12px;font-size:14px;border-radius:11px}
+.daychips .mini[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.daychips input[type=date]{flex:1 1 150px;min-width:0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
-.chk input{accent-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+.chk input{accent-color:var(--accent);width:18px;height:18px}
 .ed-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
-.primary{border:0;background:var(--accent);color:var(--on-accent);border-radius:11px;padding:10px 18px;font-weight:800}
+.primary{border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:11px;padding:10px 18px;font-weight:800}
 .primary:disabled{opacity:.5;cursor:default}
+.primary.warn{background:var(--danger);color:#fff}
 .danger{border:1px solid transparent;background:transparent;color:var(--danger);border-radius:10px;padding:9px 10px;font-weight:700}
 .danger.armed{border-color:var(--danger)}
 .spacer{flex:1}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:3px 9px}
+.eyebrow img{width:15px;height:15px}
 
-/* Aviso amigable de ejercicio */
-#aviso{width:min(380px,calc(100vw - 32px))}
+/* Aviso de la noche, tus 3 de hoy, limpiar */
+#aviso,#limpiar{width:min(380px,calc(100vw - 32px))}
 .aviso-box{display:grid;gap:12px;padding:24px 20px 20px;text-align:center}
-.aviso-box .cat{width:68px;height:68px;justify-self:center}
+.aviso-box .cat{width:64px;height:64px;justify-self:center}
 .aviso-box .eyebrow{justify-self:center}
-.aviso-box h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:24px;margin:0;line-height:1.15}
+.aviso-box h3{font-weight:800;font-size:22px;margin:0;line-height:1.2}
 .aviso-box p{margin:0;color:var(--muted);font-weight:600}
 .aviso-actions{display:grid;gap:8px;margin-top:4px}
-.aviso-actions .primary,.aviso-actions .ghost{width:100%;padding:11px 16px;font-size:15px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:inherit}
-.aviso-actions .primary{color:var(--on-accent)}
+.aviso-actions .primary,.aviso-actions .ghost{width:100%;padding:12px 16px;font-size:15.5px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .aviso-actions img{width:18px;height:18px}
 .aviso-actions .textbtn{justify-self:center}
 .aviso-items{display:grid;gap:8px;text-align:left}
@@ -316,61 +296,49 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
 .aviso-item .row{grid-column:1/-1;gap:6px;margin-top:6px}
 .aviso-item .row .primary{padding:8px 14px}
 .aviso-item .row a.mini{text-decoration:none;color:var(--ink)}
-.aviso-item .row .tired{flex-basis:100%;padding:7px 10px;background:var(--surface)}
-
-/* Tus 3 de hoy */
-.plan-link{justify-self:start;margin-top:6px;padding-left:0;color:var(--trabajo)}
-.foco{display:grid;gap:8px;padding:10px;margin:-2px -4px 4px;border-radius:14px;background:var(--surface);border:2px solid var(--hl)}
-.sec-hoy .foco .card{background:var(--bg)}
+.aviso-item .row .tired{flex-basis:100%;padding:8px 10px}
 .plan-list{display:grid;gap:6px;text-align:left;max-height:46vh;overflow:auto;padding:2px}
-.plan-opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700;text-align:left;width:100%}
-.plan-opt img{width:20px;height:20px;flex:none}
+.plan-opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-left:4px solid var(--ac,var(--none));background:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700;text-align:left;width:100%}
 .plan-opt .star{flex:none;font-size:16px;width:20px;text-align:center}
 .plan-opt .what{min-width:0;overflow-wrap:anywhere}
-.plan-opt[aria-pressed="true"]{border-color:var(--hl);box-shadow:inset 0 0 0 1.5px var(--hl);background:var(--surface)}
+.plan-opt[aria-pressed="true"]{border-color:var(--accent);border-left-color:var(--ac,var(--none));background:var(--accent-soft)}
 .plan-opt:disabled{opacity:.45;cursor:default}
 
 /* Revisión de la semana */
-.review-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px dashed var(--accent)}
-.review-banner img{width:28px;height:28px;flex:none}
-.review-banner div{display:grid;min-width:0;flex:1}
-.review-banner strong{font-size:14.5px}
-.review-banner span{font-size:12.5px;color:var(--muted);font-weight:600}
-.review-banner .primary{padding:8px 14px}
 #review{width:min(540px,calc(100vw - 32px))}
 .review-box{display:grid;gap:12px;padding:20px}
 .review-top{display:flex;align-items:center;gap:10px}
 .steps{margin-left:auto;display:flex;gap:5px}
 .steps i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .steps i.on{background:var(--accent)}
-.review-box h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:24px;margin:0;line-height:1.15}
+.review-box h3{font-weight:800;font-size:22px;margin:0;line-height:1.2}
 .review-intro{margin:0;color:var(--muted);font-weight:600}
 .review-body{display:grid;gap:8px;max-height:52vh;overflow:auto;padding:2px}
 .review-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}
-.stat{display:grid;grid-template-columns:auto 76px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.stat{display:grid;grid-template-columns:auto 86px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px;font-weight:700}
 .stat.hab{grid-template-columns:auto auto minmax(0,1fr) auto}
 .stat img{width:20px;height:20px}
 .stat .bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
 .stat .bar span{display:block;height:100%;border-radius:99px;background:var(--hc)}
 .stat b{font-variant-numeric:tabular-nums}
-.big-num{display:flex;align-items:baseline;gap:8px;font-family:var(--f-display);font-weight:650}
-.big-num b{font-size:44px;line-height:1}
-.big-num span{font-size:17px;color:var(--muted)}
+.big-num{display:flex;align-items:baseline;gap:8px;font-weight:800}
+.big-num b{font-size:42px;line-height:1}
+.big-num span{font-size:16px;color:var(--muted)}
 .weekmini{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .wm{background:var(--sunk);border-radius:10px;padding:6px 0;text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
 .wm b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
-.review-sub{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.review-sub{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 
 /* Refuerzo positivo: ventana sin bloquear la página y hojitas cayendo encima */
-#festejo{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;z-index:25;width:min(360px,calc(100vw - 32px));border:2px solid var(--hl)}
-#festejo .aviso-box img.cat{width:76px;height:76px}
+#festejo{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;z-index:25;width:min(360px,calc(100vw - 32px));border:2px solid var(--accent)}
+#festejo .aviso-box img.cat{width:72px;height:72px}
 .rain{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .rain img{position:absolute;top:-40px;width:28px;height:28px;animation:caer linear forwards}
 @keyframes caer{to{transform:translateY(calc(100vh + 80px)) rotate(540deg)}}
 @media (prefers-reduced-motion: reduce){.rain{display:none}}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:20;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px;white-space:nowrap}
-.toast button{border:0;background:transparent;color:var(--toast-link);font-weight:800;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14.5px;font-weight:700;z-index:20;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px}
+.toast button{border:0;background:transparent;color:var(--toast-link);font-weight:800;padding:2px 0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
@@ -389,166 +357,60 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
   <p class="msg" id="login-msg"></p>
 </div>
 
-<div class="wrap" id="app" hidden>
-  <header>
-    <div class="cover" id="cover" data-season="otono" aria-hidden="true">
-      <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".45" style="stop-color:var(--sky2)"/><stop offset=".8" style="stop-color:var(--sky3)"/><stop offset="1" style="stop-color:var(--sky4)"/>
-          </linearGradient>
-          <mask id="moon-cut"><rect width="1200" height="220" fill="#fff"/><circle cx="858" cy="44" r="23" fill="#000"/></mask>
-        </defs>
-        <rect width="1200" height="220" fill="url(#sky)"/>
-        <g fill="#f6e7c1">
-          <circle cx="60" cy="24" r="1.4"/><circle cx="140" cy="62" r="1"/><circle cx="215" cy="18" r="1.6"/><circle cx="300" cy="48" r="1.1"/>
-          <circle cx="352" cy="14" r="1.3"/><circle cx="470" cy="34" r="1"/><circle cx="530" cy="70" r="1.4"/><circle cx="600" cy="22" r="1.1"/>
-          <circle cx="660" cy="56" r="1.6"/><circle cx="740" cy="16" r="1"/><circle cx="790" cy="88" r="1.2"/><circle cx="930" cy="30" r="1.5"/>
-          <circle cx="990" cy="74" r="1"/><circle cx="1050" cy="20" r="1.3"/><circle cx="1120" cy="58" r="1.1"/><circle cx="1170" cy="26" r="1.5"/>
-        </g>
-        <g fill="#f6e7c1" opacity=".55"><path d="M600 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M1080 90l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M250 100l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g>
-        <circle cx="845" cy="54" r="48" fill="#f1c862" opacity=".12"/>
-        <circle cx="845" cy="54" r="26" fill="#f1c862" mask="url(#moon-cut)"/>
-        <g fill="#2a2140" opacity=".9">
-          <rect x="0" y="150" width="70" height="70"/><rect x="80" y="132" width="50" height="88"/><rect x="140" y="160" width="60" height="60"/>
-          <rect x="226" y="140" width="44" height="80"/><rect x="470" y="120" width="40" height="100"/><rect x="620" y="140" width="50" height="80"/>
-          <rect x="890" y="128" width="46" height="92"/><rect x="980" y="146" width="60" height="74"/><rect x="1080" y="122" width="44" height="98"/><rect x="1140" y="150" width="60" height="70"/>
-        </g>
-        <g fill="#15121f">
-          <!-- Big Ben y Parlamento -->
-          <rect x="386" y="70" width="28" height="150"/><rect x="382" y="66" width="36" height="8"/><rect x="384" y="40" width="32" height="28"/>
-          <polygon points="384,40 400,6 416,40"/><rect x="398.5" y="0" width="3" height="8"/>
-          <rect x="300" y="162" width="86" height="58"/><rect x="414" y="166" width="58" height="54"/>
-          <polygon points="300,162 306,146 312,162"/><polygon points="330,162 336,148 342,162"/><polygon points="360,162 366,146 372,162"/><polygon points="432,166 438,150 444,166"/><polygon points="456,166 462,152 468,166"/>
-          <!-- casitas -->
-          <rect x="472" y="140" width="58" height="80"/><polygon points="472,140 501,116 530,140"/><rect x="514" y="112" width="7" height="18"/>
-          <rect x="530" y="150" width="56" height="70"/>
-          <rect x="586" y="128" width="62" height="92"/><polygon points="586,128 617,104 648,128"/><rect x="598" y="104" width="7" height="16"/>
-          <!-- St Paul's -->
-          <rect x="660" y="160" width="120" height="60"/><rect x="690" y="130" width="60" height="30"/><path d="M690 131 Q720 74 750 131 Z"/><rect x="716" y="72" width="8" height="16"/><rect x="719" y="60" width="2" height="13"/><rect x="715" y="64" width="10" height="2"/>
-          <rect x="780" y="150" width="58" height="70"/><polygon points="780,150 809,128 838,150"/>
-          <rect x="838" y="166" width="54" height="54"/><rect x="936" y="138" width="50" height="82"/><polygon points="936,138 961,118 986,138"/>
-          <rect x="1040" y="156" width="46" height="64"/><rect x="200" y="170" width="70" height="50"/><polygon points="200,170 235,148 270,170"/>
-          <rect x="0" y="176" width="90" height="44"/><rect x="1110" y="168" width="90" height="52"/>
-          <rect x="0" y="214" width="1200" height="6"/>
-          <!-- farol -->
-          <rect x="560" y="176" width="3" height="40"/><rect x="555" y="170" width="13" height="6"/>
-          <!-- gatito en el techo -->
-          <ellipse cx="556" cy="139" rx="9" ry="11"/><circle cx="556" cy="124" r="7"/>
-          <polygon points="549.5,121 550.5,111 555.5,118"/><polygon points="556.5,118 561.5,111 562.5,121"/>
-          <path d="M564 147 C580 147 579 128 570 124" fill="none" stroke="#15121f" stroke-width="3.5" stroke-linecap="round"/>
-        </g>
-        <circle cx="561.5" cy="167" r="13" fill="#f1c862" opacity=".22"/><rect x="557" y="164" width="9" height="6" fill="#f1c862"/>
-        <circle cx="553.4" cy="124" r="1.3" fill="#4cc3a6"/><circle cx="558.6" cy="124" r="1.3" fill="#4cc3a6"/>
-        <circle cx="400" cy="54" r="9" fill="#f1c862"/><path d="M400 54 V48 M400 54 L404 56" stroke="#15121f" stroke-width="1.6" stroke-linecap="round"/>
-        <g fill="#f1c862" opacity=".85">
-          <rect x="482" y="152" width="6" height="8"/><rect x="500" y="170" width="6" height="8"/><rect x="598" y="140" width="6" height="8"/><rect x="626" y="166" width="6" height="8"/>
-          <rect x="796" y="162" width="6" height="8"/><rect x="948" y="150" width="6" height="8"/><rect x="968" y="176" width="6" height="8"/><rect x="214" y="182" width="6" height="8"/>
-          <rect x="676" y="176" width="5" height="9"/><rect x="760" y="176" width="5" height="9"/><rect x="852" y="180" width="6" height="8"/><rect x="1056" y="170" width="6" height="8"/>
-        </g>
-        <g style="fill:var(--tree)">
-          <circle cx="282" cy="196" r="22"/><circle cx="300" cy="204" r="16"/><circle cx="660" cy="200" r="18"/><circle cx="900" cy="196" r="24"/>
-          <circle cx="1010" cy="200" r="20"/><circle cx="120" cy="194" r="24"/><circle cx="1180" cy="196" r="22"/>
-        </g>
-        <!-- invierno: nieve en los techos y copos -->
-        <g class="s-invierno" fill="none" stroke="#eef2fa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M472 140 L501 116 L530 140"/><path d="M586 128 L617 104 L648 128"/><path d="M780 150 L809 128 L838 150"/>
-          <path d="M936 138 L961 118 L986 138"/><path d="M200 170 L235 148 L270 170"/><path d="M698 112 Q720 80 742 112"/>
-          <path d="M532 150 H548 M566 150 H584"/><path d="M384 40 L400 6 L416 40"/><path d="M0 176 H90 M1110 168 H1200 M838 166 H892 M1040 156 H1086"/>
-        </g>
-        <g class="s-invierno" fill="#eef2fa">
-          <circle cx="40" cy="70" r="1.8"/><circle cx="110" cy="120" r="1.4"/><circle cx="180" cy="40" r="2"/><circle cx="240" cy="130" r="1.6"/><circle cx="330" cy="90" r="1.9"/>
-          <circle cx="450" cy="60" r="1.5"/><circle cx="520" cy="100" r="2"/><circle cx="640" cy="80" r="1.6"/><circle cx="700" cy="40" r="1.8"/><circle cx="770" cy="110" r="1.4"/>
-          <circle cx="880" cy="96" r="2"/><circle cx="950" cy="60" r="1.5"/><circle cx="1030" cy="110" r="1.8"/><circle cx="1090" cy="70" r="1.6"/><circle cx="1160" cy="120" r="2"/>
-          <circle cx="600" cy="150" r="1.5"/><circle cx="860" cy="150" r="1.7"/><circle cx="150" cy="160" r="1.5"/><circle cx="1000" cy="160" r="1.6"/><circle cx="420" cy="130" r="1.4"/>
-        </g>
-        <!-- primavera: flores en los árboles y pétalos -->
-        <g class="s-primavera" fill="#f08bb0">
-          <circle cx="270" cy="186" r="3"/><circle cx="292" cy="182" r="2.6"/><circle cx="300" cy="198" r="2.4"/><circle cx="650" cy="192" r="2.6"/><circle cx="668" cy="196" r="2.2"/>
-          <circle cx="886" cy="186" r="3"/><circle cx="910" cy="190" r="2.6"/><circle cx="1000" cy="194" r="2.6"/><circle cx="1020" cy="190" r="2.2"/><circle cx="110" cy="186" r="3"/>
-          <circle cx="132" cy="190" r="2.4"/><circle cx="1172" cy="188" r="2.8"/><circle cx="1190" cy="196" r="2.2"/>
-          <ellipse cx="170" cy="60" rx="4" ry="2.2" transform="rotate(-30 170 60)"/><ellipse cx="300" cy="110" rx="4" ry="2.2" transform="rotate(20 300 110)"/>
-          <ellipse cx="640" cy="50" rx="4" ry="2.2" transform="rotate(40 640 50)"/><ellipse cx="960" cy="96" rx="4" ry="2.2" transform="rotate(-15 960 96)"/>
-          <ellipse cx="1100" cy="60" rx="4" ry="2.2" transform="rotate(35 1100 60)"/><ellipse cx="470" cy="90" rx="4" ry="2.2" transform="rotate(60 470 90)"/>
-        </g>
-        <!-- verano: luciérnagas -->
-        <g class="s-verano" fill="#f6dd6a">
-          <circle cx="250" cy="170" r="6" opacity=".2"/><circle cx="250" cy="170" r="1.8"/><circle cx="640" cy="176" r="6" opacity=".2"/><circle cx="640" cy="176" r="1.8"/>
-          <circle cx="880" cy="170" r="6" opacity=".2"/><circle cx="880" cy="170" r="1.8"/><circle cx="1030" cy="178" r="6" opacity=".2"/><circle cx="1030" cy="178" r="1.8"/>
-          <circle cx="140" cy="168" r="6" opacity=".2"/><circle cx="140" cy="168" r="1.8"/><circle cx="1160" cy="172" r="6" opacity=".2"/><circle cx="1160" cy="172" r="1.8"/>
-          <circle cx="470" cy="150" r="5" opacity=".2"/><circle cx="470" cy="150" r="1.5"/><circle cx="760" cy="146" r="5" opacity=".2"/><circle cx="760" cy="146" r="1.5"/>
-        </g>
-        <g class="s-otono">
-          <ellipse cx="160" cy="44" rx="5" ry="2.4" fill="#c4602f" transform="rotate(-30 160 44)"/>
-          <ellipse cx="262" cy="86" rx="5" ry="2.4" fill="#d99a3e" transform="rotate(20 262 86)"/>
-          <ellipse cx="680" cy="34" rx="5" ry="2.4" fill="#7d8a35" transform="rotate(40 680 34)"/>
-          <ellipse cx="962" cy="100" rx="5" ry="2.4" fill="#c4602f" transform="rotate(-15 962 100)"/>
-          <ellipse cx="1110" cy="44" rx="5" ry="2.4" fill="#d99a3e" transform="rotate(35 1110 44)"/>
-          <ellipse cx="452" cy="96" rx="4.5" ry="2.2" fill="#c4602f" transform="rotate(60 452 96)"/>
-        </g>
-      </svg>
+<div class="wrap" id="app" data-view="hoy" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="brand-cat" id="page-icon"><img src="img/black_cat_flat.svg" alt=""></div>
+      <div style="min-width:0">
+        <h1>Mi Semana</h1>
+        <span class="phrase" id="hoy-phrase"></span>
+      </div>
     </div>
-    <div class="page-icon" id="page-icon"><img src="img/black_cat_flat.svg" alt=""></div>
-    <div class="titlebar">
-      <div class="title-text">
-        <h1>Mi semana</h1>
-        <span class="hand">pasito a pasito</span>
-      </div>
-      <div class="tools">
-        <span class="pill" id="today-week"></span>
-        <a class="exbtn" href="https://alexia-sv.github.io/Band-Bloom/" target="_blank" rel="noopener"><img src="img/flexed_biceps_flat.svg" alt="">Ejercicio</a>
-        <button class="iconbtn" id="bell-btn" type="button" aria-label="Activar notificaciones"><img class="ico" id="bell-ico" src="img/bell_with_slash_flat.svg" alt=""></button>
-        <button class="iconbtn" id="theme-btn" type="button" aria-label="Cambiar tema"><img class="ico" id="theme-ico" src="img/crescent_moon_flat.svg" alt=""></button>
-        <button class="textbtn" id="logout" type="button">Salir</button>
-      </div>
+    <div class="tools">
+      <a class="iconbtn" href="https://alexia-sv.github.io/Band-Bloom/" target="_blank" rel="noopener" aria-label="Abrir Band&amp;Bloom (ejercicio)" title="Band&amp;Bloom"><img src="img/flexed_biceps_flat.svg" alt=""></a>
+      <button class="iconbtn" id="bell-btn" type="button" aria-label="Activar notificaciones"><img class="ico" id="bell-ico" src="img/bell_with_slash_flat.svg" alt=""></button>
+      <button class="iconbtn" id="theme-btn" type="button" aria-label="Cambiar tema"><img class="ico" id="theme-ico" src="img/crescent_moon_flat.svg" alt=""></button>
+      <button class="textbtn" id="logout" type="button">Salir</button>
     </div>
   </header>
 
   <form class="capture" id="capture" autocomplete="off">
-    <img class="ico" src="img/paw_prints_flat.svg" alt="">
-    <input id="capture-input" type="text" placeholder="Anota algo… ej. «entregar reporte jueves #uni !»" aria-label="Nuevo pendiente" enterkeyhint="done">
-    <button type="button" id="capture-btn">Anotar</button>
+    <input id="capture-input" type="text" placeholder="Escribe un pendiente…" aria-label="Nuevo pendiente" enterkeyhint="done">
+    <button type="button" class="add-btn" id="capture-btn"><b aria-hidden="true">＋</b> Nuevo pendiente</button>
   </form>
   <p class="capture-hint" id="capture-hint" hidden></p>
-  <p class="status" id="status">Cargando tus pendientes…</p>
 
-  <div class="layout">
-    <section class="sec-hoy" aria-labelledby="hoy-title">
-      <img class="deco" src="img/maple_leaf_flat.svg" alt="">
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Vistas">
+    <button type="button" role="tab" data-view="hoy" aria-selected="true">Hoy <span class="tab-count" id="tc-hoy"></span></button>
+    <button type="button" role="tab" data-view="semana" aria-selected="false">Semana</button>
+    <button type="button" role="tab" data-view="todo" aria-selected="false">Todo <span class="tab-count" id="tc-todo"></span></button>
+  </nav>
+  <div class="subbar">
+    <p class="status" id="status">Cargando tus pendientes…</p>
+    <button type="button" class="textbtn clean-link" id="clean-btn">Limpiar</button>
+  </div>
+
+  <main>
+    <section class="view" id="view-hoy" aria-labelledby="hoy-title">
       <div class="hoy-head">
-        <div class="hoy-top">
-          <span class="eyebrow"><img src="img/teacup_without_handle_flat.svg" alt="">Hoy</span>
-          <span class="clock" id="clock"></span>
-        </div>
         <h2 id="hoy-title"></h2>
-        <span class="hand" id="hoy-phrase"></span>
         <div class="hoy-sub"><span id="hoy-count"></span><span id="hoy-carry"></span></div>
         <div class="progress" aria-hidden="true"><span id="hoy-bar" style="width:0"></span></div>
-        <button type="button" class="textbtn plan-link" id="plan-link" data-act="plan" hidden>⭐ Elegir mis 3 de hoy</button>
       </div>
+      <div class="exercise" id="exercise" hidden></div>
       <div class="review-banner" id="review-banner" hidden>
         <img src="img/tulip_flat.svg" alt="">
         <div><strong>Revisión de la semana</strong><span>5 minutitos para empezar la semana ligera</span></div>
         <button type="button" class="primary" data-act="review">Empezar</button>
       </div>
       <div class="soon" id="hoy-soon" hidden></div>
+      <button type="button" class="textbtn plan-link" id="plan-link" data-act="plan" hidden>⭐ Elegir mis 3 de hoy</button>
       <div class="stack" id="hoy-list"></div>
     </section>
 
-    <section class="sec-hab" aria-labelledby="h-hab">
-      <div class="sec-head"><img class="ico" src="img/glowing_star_flat.svg" alt=""><h2 id="h-hab">Hábitos</h2></div>
-      <div class="stack" id="hab-list"></div>
-    </section>
-
-    <section class="sec-rec" aria-labelledby="h-rec">
-      <div class="sec-head"><img class="ico" src="img/sparkles_flat.svg" alt=""><h2 id="h-rec">Recientes</h2><span class="count" id="rec-count">0</span></div>
-      <p class="hint">Lo que anotas cae aquí. Toca Casa, Uni o Trabajo para acomodarlo.</p>
-      <div class="stack" id="rec-list"></div>
-    </section>
-
-    <section class="sec-week" aria-labelledby="h-week">
+    <section class="view" id="view-semana" aria-labelledby="h-week" hidden>
       <div class="sec-head">
-        <img class="ico" src="img/spiral_calendar_flat.svg" alt=""><h2 id="h-week">Semana</h2>
+        <h2 id="h-week">Semana <span id="week-num"></span></h2>
         <div class="weeknav">
           <span class="range" id="week-range"></span>
           <button class="ghost icon" data-act="weekprev" aria-label="Semana anterior">‹</button>
@@ -559,19 +421,24 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
       <div class="week" id="week"></div>
     </section>
 
-    <section class="sec-sin" aria-labelledby="h-sin">
-      <div class="sec-head"><img class="ico" src="img/tulip_flat.svg" alt=""><h2 id="h-sin">Sin día</h2><span class="count" id="sin-count">0</span></div>
-      <div class="tabs" id="sin-tabs" role="group" aria-label="Filtrar por área">
-        <button data-tab="todas" aria-pressed="true">Todas</button>
-        <button data-tab="casa" aria-pressed="false"><img src="img/house_with_garden_flat.svg" alt="">Casa</button>
-        <button data-tab="uni" aria-pressed="false"><img src="img/graduation_cap_flat.svg" alt="">Uni</button>
-        <button data-tab="trabajo" aria-pressed="false"><img src="img/laptop_flat.svg" alt="">Trabajo</button>
+    <section class="view" id="view-todo" aria-label="Todo" hidden>
+      <div class="block" id="rec-block">
+        <div class="sec-head"><h2 id="h-rec">Por acomodar</h2><span class="count" id="rec-count">0</span></div>
+        <p class="hint">Lo que anotas sin área cae aquí. Toca Trabajo, Titulación o Casa.</p>
+        <div class="stack" id="rec-list"></div>
       </div>
-      <div class="stack drop" id="sin-list" data-drop="none"></div>
+      <div class="block">
+        <div class="sec-head"><h2 id="h-sin">Sin día</h2><span class="count" id="sin-count">0</span></div>
+        <div class="tabs" id="sin-tabs" role="group" aria-label="Filtrar por área">
+          <button data-tab="todas" aria-pressed="true">Todas</button>
+          <button data-tab="trabajo" class="a-trabajo" aria-pressed="false"><i class="dotc"></i>Trabajo</button>
+          <button data-tab="uni" class="a-uni" aria-pressed="false"><i class="dotc"></i>Titulación</button>
+          <button data-tab="casa" class="a-casa" aria-pressed="false"><i class="dotc"></i>Casa</button>
+        </div>
+        <div class="stack drop" id="sin-list" data-drop="none"></div>
+      </div>
     </section>
-  </div>
-
-  <footer class="foot"><img src="img/cherry_blossom_flat.svg" alt="">no tienes que hacerlo todo hoy<img src="img/herb_flat.svg" alt=""></footer>
+  </main>
 </div>
 
 <dialog id="editor">
@@ -579,52 +446,57 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
     <h3 id="ed-heading">Editar</h3>
     <div class="field">
       <label for="ed-titulo">Qué hay que hacer</label>
-      <input id="ed-titulo" type="text" required>
+      <input id="ed-titulo" type="text" required enterkeyhint="done">
     </div>
     <div class="field">
       <span class="lbl">Área</span>
-      <div class="seg" id="ed-area">
-        <label><input type="radio" name="ed-area" id="ed-area-casa" value="casa"><img src="img/house_with_garden_flat.svg" alt=""> Casa</label>
-        <label><input type="radio" name="ed-area" id="ed-area-uni" value="uni"><img src="img/graduation_cap_flat.svg" alt=""> Uni</label>
-        <label><input type="radio" name="ed-area" id="ed-area-trabajo" value="trabajo"><img src="img/laptop_flat.svg" alt=""> Trabajo</label>
-        <label><input type="radio" name="ed-area" id="ed-area-none" value=""><img src="img/seedling_flat.svg" alt=""> Sin área</label>
+      <div class="seg areas" id="ed-area">
+        <label class="a-trabajo"><input type="radio" name="ed-area" id="ed-area-trabajo" value="trabajo"><i class="dotc"></i>Trabajo</label>
+        <label class="a-uni"><input type="radio" name="ed-area" id="ed-area-uni" value="uni"><i class="dotc"></i>Titulación</label>
+        <label class="a-casa"><input type="radio" name="ed-area" id="ed-area-casa" value="casa"><i class="dotc"></i>Casa</label>
+        <label class="a-none"><input type="radio" name="ed-area" id="ed-area-none" value=""><i class="dotc"></i>Sin área</label>
       </div>
     </div>
-    <div class="field">
+    <div class="field" id="ed-sub-field">
       <label for="ed-sub">Dentro de</label>
       <select id="ed-sub"></select>
     </div>
     <div class="field">
       <label for="ed-dia">Día</label>
-      <div class="row">
-        <input id="ed-dia" type="date" style="flex:1;min-width:0">
-        <button type="button" class="mini" data-ed="hoy">Hoy</button>
-        <button type="button" class="mini" data-ed="manana">Mañana</button>
-        <button type="button" class="mini" data-ed="sindia">Sin día</button>
+      <div class="daychips">
+        <button type="button" class="mini" data-ed="hoy" aria-pressed="false">Hoy</button>
+        <button type="button" class="mini" data-ed="manana" aria-pressed="false">Mañana</button>
+        <button type="button" class="mini" data-ed="sindia" aria-pressed="false">Sin día</button>
+        <input id="ed-dia" type="date" aria-label="Otro día">
       </div>
     </div>
-    <div class="field">
-      <span class="lbl">Se repite</span>
-      <div class="seg" id="ed-rep">
-        <label><input type="checkbox" id="ed-rep-0" value="0"> Lun</label>
-        <label><input type="checkbox" id="ed-rep-1" value="1"> Mar</label>
-        <label><input type="checkbox" id="ed-rep-2" value="2"> Mié</label>
-        <label><input type="checkbox" id="ed-rep-3" value="3"> Jue</label>
-        <label><input type="checkbox" id="ed-rep-4" value="4"> Vie</label>
-        <label><input type="checkbox" id="ed-rep-5" value="5"> Sáb</label>
-        <label><input type="checkbox" id="ed-rep-6" value="6"> Dom</label>
+    <details class="more" id="ed-more">
+      <summary>Más detalles <span class="soft" id="ed-more-sum"></span></summary>
+      <div class="more-body">
+        <label class="chk"><input type="checkbox" id="ed-oblig"> Obligatorio o con fecha de entrega</label>
+        <div class="field">
+          <span class="lbl">Se repite</span>
+          <div class="seg" id="ed-rep">
+            <label><input type="checkbox" id="ed-rep-0" value="0"> Lun</label>
+            <label><input type="checkbox" id="ed-rep-1" value="1"> Mar</label>
+            <label><input type="checkbox" id="ed-rep-2" value="2"> Mié</label>
+            <label><input type="checkbox" id="ed-rep-3" value="3"> Jue</label>
+            <label><input type="checkbox" id="ed-rep-4" value="4"> Vie</label>
+            <label><input type="checkbox" id="ed-rep-5" value="5"> Sáb</label>
+            <label><input type="checkbox" id="ed-rep-6" value="6"> Dom</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Pasos</span>
+          <ul class="ed-cl" id="ed-cl"></ul>
+          <button type="button" class="mini" id="ed-cl-add">+ Agregar paso</button>
+        </div>
+        <div class="field">
+          <label for="ed-nota">Nota</label>
+          <textarea id="ed-nota" placeholder="Opcional" rows="2"></textarea>
+        </div>
       </div>
-    </div>
-    <label class="chk"><input type="checkbox" id="ed-oblig"> Obligatorio o con fecha de entrega</label>
-    <div class="field">
-      <span class="lbl">Checklist</span>
-      <ul class="ed-cl" id="ed-cl"></ul>
-      <button type="button" class="mini" id="ed-cl-add">+ Agregar paso</button>
-    </div>
-    <div class="field">
-      <label for="ed-nota">Nota</label>
-      <textarea id="ed-nota" placeholder="Opcional" rows="2"></textarea>
-    </div>
+    </details>
     <div class="ed-foot">
       <button type="button" class="danger" id="ed-delete">Eliminar</button>
       <span class="spacer"></span>
@@ -691,6 +563,18 @@ dialog::backdrop{background:rgba(12,10,20,.5)}
   </div>
 </dialog>
 
+<dialog id="limpiar" aria-labelledby="limpiar-title">
+  <div class="aviso-box">
+    <img class="cat" src="img/sparkles_flat.svg" alt="">
+    <h3 id="limpiar-title">¿Empezar en limpio?</h3>
+    <p id="limpiar-text"></p>
+    <div class="aviso-actions">
+      <button type="button" class="primary warn" id="limpiar-ok">Sí, borrar</button>
+      <button type="button" class="ghost" id="limpiar-no">Cancelar</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button type="button" id="toast-undo" hidden>Deshacer</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -700,8 +584,9 @@ const SUPABASE_URL = "https://yuusedshkqztfzofcasq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oo5Z5WAO6dC4uE4LjcXEZA_NtGS3w_o";
 
 const AREAS = {
-  casa: { label: "Casa", icon: "img/house_with_garden_flat.svg", subs: ["Pendientes", "Personal", "Ejercicio", "Cuidado"] },
-  uni: { label: "Uni", icon: "img/graduation_cap_flat.svg", subs: ["Tareas", "Proyectos", "Eventos", "Encuestas", "Titulación", "Tesina"] },
+  casa: { label: "Casa", icon: "img/house_with_garden_flat.svg", subs: ["Pendientes", "Personal", "Ejercicio"] },
+  // La clave sigue siendo "uni" (así está guardado en Supabase); desde dic 2026 es Titulación.
+  uni: { label: "Titulación", icon: "img/graduation_cap_flat.svg", subs: ["Estadías", "Titulación"] },
   trabajo: { label: "Trabajo", icon: "img/laptop_flat.svg", subs: ["CoCloset", "Simcha", "What We Gonna Do", "General"] },
 };
 const NO_AREA_ICON = "img/seedling_flat.svg";
@@ -719,15 +604,10 @@ const HABITOS = [
     link: { label: "Band&Bloom", href: BAND_BLOOM_URL },
     cansada: true, // en el aviso de las 11 p. m. ofrece "Me siento cansada, fue un día pesado"
   },
-  {
-    key: "desmaquillar", sub: "Cuidado", nombre: "Desmaquillarme", titulo: "Desmaquillarme",
-    icon: "img/lotion_bottle_flat.svg", dias: [0, 1, 2, 3, 4, 6], hora: 23, color: "var(--uni)",
-    nota: "Antes de dormir · toallitas o agua micelar en el buró", flag: "mi-semana-desmaquillar-creado",
-    tip: "Versión mínima: agua micelar y un algodón, 1 minuto.",
-    racha: (n) => `${n} ${n === 1 ? "noche" : "noches"}`, rachaIcon: "img/crescent_moon_flat.svg",
-    skip: { label: "Hoy no me maquillé", nota: "Hoy no me maquillé", msg: "Listo, hoy no toca 🌙" },
-  },
+  // (El de desmaquillarse se quitó el 8 dic 2026; sus pendientes abiertos se borran solos al cargar.)
 ];
+// Reto de 60 días de ejercicio (igual que en Band&Bloom y el widget): un descanso no suma ni rompe.
+const RETO = { inicio: "2026-12-07", meta: 60 };
 const AVISO_FRASES = [
   "Son las {h}. Antes de dormir, tu rutina de noche:",
   "Tu bloque de la noche ya empezó. Poquito cuenta:",
@@ -775,7 +655,7 @@ const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : prefer
 function syncThemeIcon() {
   $("theme-ico").src = isDark() ? "img/sun_flat.svg" : "img/crescent_moon_flat.svg";
   $("theme-btn").setAttribute("aria-label", isDark() ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", isDark() ? "#11131e" : "#efe6d4"));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", isDark() ? "#191918" : "#F7F6F2"));
 }
 try { const saved = localStorage.getItem("mi-semana-tema"); if (saved) root.dataset.theme = saved; } catch (e) {}
 
@@ -789,6 +669,10 @@ let tasks = new Map();
 let weekStart = mondayOf(todayKey());
 let sinTab = "todas";
 try { sinTab = localStorage.getItem("mi-semana-tab") || "todas"; } catch (e) {}
+// Vista abierta: Hoy, Semana o Todo (se recuerda en cada dispositivo).
+const VISTAS = ["hoy", "semana", "todo"];
+let view = "hoy";
+try { const v = localStorage.getItem("mi-semana-vista"); if (VISTAS.includes(v)) view = v; } catch (e) {}
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -825,10 +709,47 @@ async function loadAll() {
   tasks = new Map(data.map((r) => [r.id, fromRow(r)]));
   loaded = true;
   syncStatus();
+  migrate();
   render();
   ensureHabitTasks();
+  await syncBandBloom();
   checkAviso();
   maybeAskPlan();
+}
+
+// Ajustes de dic 2026, se aplican solos cada vez que hace falta (si ya no hay nada que cambiar, no hace nada):
+// se borran los pendientes abiertos del desmaquillado y Uni pasa a Titulación (subáreas Estadías y Titulación).
+// Lo ya hecho se queda igual, como historial.
+function migrate() {
+  const subsUni = AREAS.uni.subs;
+  for (const [id, t] of [...tasks]) {
+    if (t.hecho) continue;
+    if (t.area === "casa" && t.sub === "Cuidado") removeTask(id);
+    else if (t.area === "uni" && t.sub && !subsUni.includes(t.sub)) patch(id, { sub: t.sub === "Tesina" ? "Titulación" : null });
+  }
+}
+
+// El ejercicio que terminas en Band&Bloom cuenta aquí aunque esa app no haya alcanzado a palomearlo
+// (por ejemplo, si no tenía internet o la sesión estaba cerrada). Revisa las últimas 2 semanas.
+const cuentaComoEjercicio = (s) => s.status === "completed" || (s.completed_sets?.length ?? 0) > 0;
+async function syncBandBloom() {
+  if (DEMO || !session) return;
+  const today = todayKey();
+  const desde = addDays(today, -14);
+  const { data, error } = await sb.from("bb_sesiones").select("fecha, status, completed_sets").gte("fecha", desde).lte("fecha", today);
+  if (error || !data?.length) return;
+  const h = HABITOS.find((x) => x.key === "ejercicio");
+  const dias = [...new Set(data.filter(cuentaComoEjercicio).map((s) => s.fecha))].sort();
+  for (const dk of dias) {
+    const recs = [...tasks].filter(([, t]) => habitOf(t) === h);
+    if (recs.some(([, t]) => t.hecho && t.dia === dk && !isRestNota(h, t.nota))) continue;
+    // Si ese día quedó como descanso pero sí entrenaste, cuenta como hecho.
+    const rest = recs.find(([, t]) => t.hecho && t.dia === dk);
+    if (rest) { patch(rest[0], { nota: h.nota }); continue; }
+    const open = recs.find(([, t]) => !t.hecho && t.dia && t.dia <= dk);
+    if (dk === today && open) { toggleDone(open[0]); continue; }
+    addTask({ titulo: h.titulo, area: "casa", sub: h.sub, dia: dk, hecho: true, hechaEn: dk, nota: h.nota });
+  }
 }
 
 // La primera vez crea el pendiente de cada hábito (se puede editar o borrar como cualquier otro).
@@ -968,7 +889,7 @@ function subscribe() {
 
 let toastTimer;
 // Con `undo`, el aviso trae "Deshacer" y dura un poco más.
-function toast(msg, undo) {
+function toast(msg, undo, minMs = 0) {
   const t = $("toast");
   $("toast-msg").textContent = msg;
   const b = $("toast-undo");
@@ -976,7 +897,7 @@ function toast(msg, undo) {
   b.onclick = undo ? () => { t.hidden = true; clearTimeout(toastTimer); undo(); } : null;
   t.hidden = false;
   // Los mensajes largos se quedan más tiempo para alcanzar a leerlos.
-  const ms = Math.max(undo ? 5000 : 2200, msg.length * 70);
+  const ms = Math.max(undo ? 5000 : 2200, msg.length * 70, minMs);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), ms);
 }
 function setStatus(msg, warn) {
@@ -1002,7 +923,7 @@ const sortItems = (a, b) =>
 // Orden de trabajo del día: Trabajo, Uni, Casa, sin área y al final la rutina de noche.
 const GRUPOS = [
   { key: "trabajo", label: "Trabajo", icon: "img/laptop_flat.svg" },
-  { key: "uni", label: "Uni", icon: "img/graduation_cap_flat.svg" },
+  { key: "uni", label: "Titulación", icon: "img/graduation_cap_flat.svg" },
   { key: "casa", label: "Casa", icon: "img/house_with_garden_flat.svg" },
   { key: "none", label: "Sin área", icon: "img/seedling_flat.svg" },
   { key: "noche", label: "Rutina de noche", icon: "img/crescent_moon_flat.svg" },
@@ -1021,112 +942,40 @@ const isRestNota = (h, nota) => nota === h.skip.nota || nota === NOTA_CANSADA;
 const habitOf = (t) => (t.area === "casa" ? HABITOS.find((h) => h.sub === t.sub) : null) || null;
 const areaIcon = (t) => habitOf(t)?.icon || AREAS[t.area]?.icon || NO_AREA_ICON;
 
+const areaClass = (t) => `a-${t.area && AREAS[t.area] ? t.area : "none"}`;
 function badge(t) {
-  if (!t.area || !AREAS[t.area]) return `<span class="badge"><img src="${NO_AREA_ICON}" alt="">Sin área</span>`;
-  const sub = t.sub ? ` · ${esc(t.sub)}` : "";
-  return `<span class="badge ${t.area}"><img src="${areaIcon(t)}" alt="">${AREAS[t.area].label}${sub}</span>`;
+  if (!t.area || !AREAS[t.area]) return '<span class="badge a-none"><i class="dotc"></i>Sin área</span>';
+  const sub = t.sub && t.sub !== AREAS[t.area].label ? ` · ${esc(t.sub)}` : "";
+  return `<span class="badge ${areaClass(t)}"><i class="dotc"></i>${AREAS[t.area].label}${sub}</span>`;
 }
 
+// Cada tarjeta muestra solo la casilla y el título (con ⚑ si es obligatorio y los pasos hechos);
+// lo demás se ve y se cambia al tocarla. El color del borde es el área.
 function card(t, mode) {
   const today = todayKey();
+  const marks = (t.obligatorio ? '<span class="mk flag" title="Obligatorio">⚑</span>' : "") + checklistChip(t);
   const head = `<button class="check" data-act="done" aria-label="${t.hecho ? "Marcar como pendiente" : "Marcar como hecho"}">${CHECK_SVG}</button>
-    <button class="title" data-act="edit">${esc(t.titulo || "(sin título)")}</button>`;
+    <button class="title" data-act="edit">${esc(t.titulo || "(sin título)")}${marks}</button>`;
   const drag = mode !== "inbox" && !t.hecho ? ' draggable="true"' : "";
-  const prevBlocked = t._day && addDays(t._day, -1) < today;
+  const cls = `card ${areaClass(t)}${mode === "day" ? " compact" : ""}${t.hecho ? " done" : ""}`;
 
-  // Compacta: columnas de la semana
-  if (mode === "day") {
-    const bits = [];
-    const label = t.area && AREAS[t.area] ? esc(t.sub || AREAS[t.area].label) : "Sin área";
-    bits.push(`<span class="where ${t.area || ""}"><img src="${areaIcon(t)}" alt="">${label}</span>`);
-    if (t.obligatorio) bits.push('<span class="flag" title="Obligatorio">⚑</span>');
-    if (t._carry) bits.push(`<span class="carry">${carryLabel(t, false)}</span>`);
-    if (Array.isArray(t.repite) && t.repite.length) bits.push(`<span class="soft" title="Se repite: ${repLabel(t.repite)}">↻</span>`);
-    bits.push(checklistChip(t));
-    const pos = t.hecho ? null : orderPosition(t, "day");
-    const nudge = t.hecho ? "" : `<span class="nudge">
-      <button data-act="up" data-where="day" aria-label="Subir"${pos.first ? " disabled" : ""}>▴</button>
-      <button data-act="down" data-where="day" aria-label="Bajar"${pos.last ? " disabled" : ""}>▾</button>
-      <button data-act="prev" aria-label="Pasar al día anterior"${prevBlocked ? " disabled" : ""}>‹</button>
-      <button data-act="next" aria-label="Pasar al día siguiente">›</button></span>`;
-    return `<article class="card compact${t.hecho ? " done" : ""}" data-id="${esc(t.id)}"${drag}>
-      ${head}<div class="cmeta">${bits.join("")}${nudge}</div></article>`;
-  }
-
-  let actions = "";
-  if (mode === "hoy" && !t.hecho) {
-    actions = `<div class="actions">
-      <button class="mini" data-act="prev" aria-label="Pasar al día anterior"${prevBlocked ? " disabled" : ""}>‹ Antes</button>
-      <button class="mini" data-act="next" aria-label="Pasar al día siguiente">Después ›</button>
-      ${habitOf(t) ? `<button class="mini" data-act="skiphabit">${habitOf(t).skip.label}</button>` : ""}
-    </div>`;
+  let aside = "";
+  let below = "";
+  if (mode === "backlog") {
+    aside = '<div class="aside"><button class="mini" data-act="settoday">Hoy</button></div>';
   } else if (mode === "inbox") {
-    actions = `<div class="actions">${Object.keys(AREAS).map((a) =>
-      `<button class="mini pick pick-${a}" data-act="area" data-area="${a}"><img src="${AREAS[a].icon}" alt="">${AREAS[a].label}</button>`).join("")}</div>`;
+    below = `<div class="actions">${["trabajo", "uni", "casa"].map((a) =>
+      `<button class="mini pick a-${a}" data-act="area" data-area="${a}"><i class="dotc"></i>${AREAS[a].label}</button>`).join("")}</div>`;
   } else if (mode === "stuck") {
     const target = reviewTarget(today);
-    actions = `<div class="actions">
+    below = `<div class="meta">${badge(t)}${t._carry ? `<span class="carry">${carryLabel(t, true)}</span>` : ""}</div>
+    <div class="actions">
       <button class="mini" data-act="setday" data-day="${target}">${target === today ? "Dejar para hoy" : "Pasar al lunes"}</button>
       <button class="mini" data-act="edit">Elegir día…</button>
       <button class="mini" data-act="drop">Soltar</button>
     </div>`;
-  } else if (mode === "backlog") {
-    actions = `<div class="actions">
-      <button class="mini" data-act="settoday">Hoy</button>
-      <button class="mini" data-act="settomorrow">Mañana</button>
-      <button class="mini" data-act="edit">Elegir día…</button>
-    </div>`;
   }
-  const extras = [];
-  if (mode !== "inbox") extras.push(badge(t));
-  if (t.obligatorio) extras.push('<span class="flag">⚑ Obligatorio</span>');
-  if (t._carry && (mode === "hoy" || mode === "stuck")) extras.push(`<span class="carry">${carryLabel(t, true)}</span>`);
-  if (Array.isArray(t.repite) && t.repite.length) extras.push(`<span class="soft">↻ ${repLabel(t.repite)}</span>`);
-  extras.push(checklistChip(t));
-  if (t.nota) extras.push(`<span class="soft" title="${esc(t.nota)}">· nota</span>`);
-  // En Hoy los pasos se pueden tachar sin abrir la tarea.
-  const pasos = mode === "hoy" && !t.hecho ? checklistInline(t) : "";
-  // ▲ ▼ para acomodar el orden en que vas a hacer las cosas (dentro de su grupo).
-  const pos = mode === "hoy" && !t.hecho ? orderPosition(t, "hoy") : null;
-  const order = pos && !(pos.first && pos.last) ? `<div class="order">
-      <button type="button" data-act="up" data-where="hoy" aria-label="Subir"${pos.first ? " disabled" : ""}>▴</button>
-      <button type="button" data-act="down" data-where="hoy" aria-label="Bajar"${pos.last ? " disabled" : ""}>▾</button>
-    </div>` : "";
-  return `<article class="card${t.hecho ? " done" : ""}${order ? " has-order" : ""}" data-id="${esc(t.id)}"${drag}>
-    ${head}
-    ${order}
-    ${extras.some(Boolean) ? `<div class="meta">${extras.join("")}</div>` : ""}
-    ${pasos}
-    ${actions}
-  </article>`;
-}
-
-// ---------- orden manual (▲ ▼) ----------
-// Se acomoda dentro del mismo grupo en que se ve la tarea: en Hoy, "Tus 3 de hoy" entre sí y cada área
-// (Trabajo, Uni, Casa…) entre sí; en la semana, cada área dentro de su día.
-function orderSiblings(t, where) {
-  const today = todayKey();
-  const pendientes = decorate().filter((x) => !x.hecho && x._day === t._day);
-  const enFoco = (x) => where === "hoy" && t._day === today && x.foco === today;
-  const sibs = enFoco(t)
-    ? pendientes.filter(enFoco)
-    : pendientes.filter((x) => !enFoco(x) && groupKey(x) === groupKey(t));
-  return sibs.sort(sortItems);
-}
-function orderPosition(t, where) {
-  const sibs = orderSiblings(t, where);
-  const i = sibs.findIndex((x) => x.id === t.id);
-  return { first: i <= 0, last: i === sibs.length - 1 };
-}
-function moveOrder(id, dir, where) {
-  const t = decorate().find((x) => x.id === id); if (!t) return;
-  const sibs = orderSiblings(t, where);
-  const i = sibs.findIndex((x) => x.id === id);
-  const j = i + dir;
-  if (i < 0 || j < 0 || j >= sibs.length) return;
-  [sibs[i], sibs[j]] = [sibs[j], sibs[i]];
-  // Se numera todo el grupo (1, 2, 3…) para que el orden quede fijo en todos tus dispositivos.
-  sibs.forEach((x, n) => { if (x.orden !== n + 1) patch(x.id, { orden: n + 1 }); });
+  return `<article class="${cls}" data-id="${esc(t.id)}"${drag}>${head}${aside}${below}</article>`;
 }
 
 // ---------- checklist de una tarea ----------
@@ -1134,15 +983,8 @@ function checklistChip(t) {
   const items = checklistOf(t);
   if (!items.length) return "";
   const hechos = items.filter((i) => i.hecho).length;
-  return `<span class="soft cl-chip${hechos === items.length ? " all" : ""}" title="Checklist">☑ ${hechos}/${items.length}</span>`;
+  return `<span class="mk cl${hechos === items.length ? " all" : ""}" title="Pasos hechos">☑ ${hechos}/${items.length}</span>`;
 }
-function checklistInline(t) {
-  const items = checklistOf(t);
-  if (!items.length) return "";
-  return `<ul class="cl">${items.map((i) =>
-    `<li><button type="button" class="cl-item${i.hecho ? " on" : ""}" data-act="check-item" data-item="${esc(i.id)}" aria-pressed="${!!i.hecho}"><span class="box" aria-hidden="true">${i.hecho ? "✓" : ""}</span><span>${esc(i.texto)}</span></button></li>`).join("")}</ul>`;
-}
-
 // ---------- hábitos: racha y semana ----------
 // Cada día programado cuenta como hecho, saltado (descanso / sin maquillaje), faltó, hoy o próximo.
 function habitData(h, list, today) {
@@ -1171,36 +1013,40 @@ function habitData(h, list, today) {
   return { status, racha, enMes };
 }
 
-function renderHabitos(list, today) {
-  const lunes = mondayOf(today);
-  const LABEL = { done: "hecho", skip: "descanso", miss: "faltó", today: "hoy", next: "pendiente", off: "no toca" };
-  $("hab-list").innerHTML = HABITOS.map((h) => {
-    const { status, racha, enMes } = habitData(h, list, today);
-    const dots = DIAS.map((d, i) => {
-      const dk = addDays(lunes, i);
-      const s = status(dk);
-      return `<span class="dot ${s}" title="${d} ${parseKey(dk).getDate()}: ${LABEL[s]}">${s === "done" ? "✓" : d[0]}</span>`;
-    }).join("");
-    const link = h.link ? `<a class="mini" href="${h.link.href}" target="_blank" rel="noopener">${h.link.label} ↗</a>` : "";
-    return `<div class="habit" style="--hc:${h.color}">
-      <div class="habit-top"><img src="${h.icon}" alt=""><strong>${h.nombre}</strong>
-        <span class="streak"><img src="${h.rachaIcon}" alt="">${racha ? h.racha(racha) : "empieza hoy"}</span></div>
-      <div class="dots" aria-label="Esta semana">${dots}</div>
-      <div class="habit-foot"><span>${enMes} este mes</span>${link}</div>
-    </div>`;
-  }).join("");
+// Días del reto de 60: igual que la racha, pero solo cuenta desde que empezó el reto (7 dic 2026).
+function retoDias(status, today) {
+  if (today < RETO.inicio) return 0;
+  let n = 0;
+  let dk = ["done", "skip"].includes(status(today)) ? today : addDays(today, -1);
+  for (let i = 0; i < 400 && dk >= RETO.inicio; i++, dk = addDays(dk, -1)) {
+    const s = status(dk);
+    if (s === "done") n++;
+    else if (s === "miss") break;
+  }
+  return Math.min(n, RETO.meta);
 }
 
-// La portada cambia con la temporada (hemisferio norte, como Londres y Puebla).
-function seasonOf(today) {
-  const md = today.slice(5);
-  if (md >= "12-21" || md < "03-20") return "invierno";
-  if (md < "06-21") return "primavera";
-  if (md < "09-22") return "verano";
-  return "otono";
+// Franja de ejercicio en Hoy: racha, reto y los botones del día (el pendiente del hábito no se repite en la lista).
+function renderExercise(list, today) {
+  const h = HABITOS.find((x) => x.key === "ejercicio");
+  const box = $("exercise");
+  const recs = h ? list.filter((t) => habitOf(t) === h) : [];
+  box.hidden = !loaded || !recs.length;
+  if (box.hidden) return;
+  const { status, racha } = habitData(h, list, today);
+  const reto = retoDias(status, today);
+  const open = recs.find((t) => !t.hecho && t._day === today);
+  const st = status(today);
+  const bits = [racha >= 2 ? `${racha} días seguidos 🔥` : racha === 1 ? "1 día" : "empieza hoy"];
+  if (today >= RETO.inicio) bits.push(reto >= RETO.meta ? "¡reto logrado! 🎉" : `reto ${reto}/${RETO.meta}`);
+  const right = open
+    ? `<div class="ex-actions"><button type="button" class="ex-rest" data-act="skiphabit">${h.skip.label}</button><button type="button" class="ex-done" data-act="done">Hecho</button></div>`
+    : st === "done" ? '<span class="ex-state">✓ Hecho hoy</span>'
+    : st === "skip" ? '<span class="ex-state">🌙 Descanso</span>' : "";
+  box.dataset.id = open?.id || "";
+  box.innerHTML = `<img class="ex-ico" src="${h.icon}" alt="">
+    <a class="ex-text" href="${h.link.href}" target="_blank" rel="noopener" title="Abrir Band&amp;Bloom"><strong>Ejercicio</strong><span class="ex-sub">${bits.join(" · ")}</span></a>${right}`;
 }
-// Para ver otra temporada: #demo-invierno, #demo-primavera, #demo-verano
-const SEASON_OVERRIDE = ["otono", "invierno", "primavera", "verano"].find((s) => location.hash === `#demo-${s}`) || null;
 
 const daysBetween = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
 // Lo que se arrastra 3 días o más se marca como atascado.
@@ -1220,76 +1066,72 @@ function emptyBox(icon, text) {
   return `<p class="empty"><img src="${icon}" alt="">${text}</p>`;
 }
 
-function renderClock() {
-  const n = new Date();
-  $("clock").textContent = `${pad(n.getHours())}:${pad(n.getMinutes())}`;
+function applyView() {
+  $("app").dataset.view = view;
+  for (const v of VISTAS) $(`view-${v}`).hidden = v !== view;
+  document.querySelectorAll("#tabbar [data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
 }
 
 function render() {
   const today = todayKey();
   const d = parseKey(today);
+  applyView();
   $("hoy-title").textContent = `${DIAS_L[weekday(today)][0].toUpperCase()}${DIAS_L[weekday(today)].slice(1)} ${d.getDate()} de ${MESES_L[d.getMonth()]}`;
   $("hoy-phrase").textContent = FRASES[dayOfYear(today) % FRASES.length];
-  $("today-week").textContent = `Semana ${isoWeek(today)}`;
-  $("cover").dataset.season = SEASON_OVERRIDE || seasonOf(today);
-  renderClock();
 
   const list = decorate();
+  // El ejercicio tiene su propia franja: no se repite en las listas.
+  const tareas = list.filter((t) => !habitOf(t));
 
   // Hoy: lo de hoy + lo que se quedó pendiente de días anteriores
-  const hoy = list.filter((t) => t._day === today).sort(sortItems);
+  const hoy = tareas.filter((t) => t._day === today).sort(sortItems);
   const hechas = hoy.filter((t) => t.hecho).length;
+  const faltan = hoy.length - hechas;
   const arrastradas = hoy.filter((t) => t._carry).length;
-  $("hoy-count").textContent = hoy.length ? `${hechas} de ${hoy.length} hechas` : "";
+  $("hoy-count").textContent = hoy.length ? (faltan ? `${hechas} de ${hoy.length} hechas` : `¡Todo hecho! (${hoy.length})`) : "";
   $("hoy-carry").textContent = arrastradas ? `· ${arrastradas} ${arrastradas === 1 ? "viene" : "vienen"} de días anteriores` : "";
   $("hoy-bar").style.width = hoy.length ? `${Math.round((hechas / hoy.length) * 100)}%` : "0";
+  $("tc-hoy").textContent = loaded && faltan ? faltan : "";
   // Globito en el ícono de la app con lo que te falta hoy (iPhone 16.4+ y Chrome/Edge instalados).
   if (!DEMO && "setAppBadge" in navigator) {
-    const faltan = hoy.length - hechas;
     (faltan ? navigator.setAppBadge(faltan) : navigator.clearAppBadge()).catch(() => {});
   }
-  renderHabitos(list, today);
+  renderExercise(list, today);
 
   // Se acerca: obligatorios de los próximos 7 días, para verlos venir
   const limite = addDays(today, 7);
-  const soon = list.filter((t) => t.obligatorio && !t.hecho && t.dia && t.dia > today && t.dia <= limite)
+  const soon = tareas.filter((t) => t.obligatorio && !t.hecho && t.dia && t.dia > today && t.dia <= limite)
     .sort((a, b) => a.dia.localeCompare(b.dia));
   $("hoy-soon").hidden = !soon.length;
   $("hoy-soon").innerHTML = soon.length
-    ? '<span class="soon-title">⚑ Se acerca</span>' + soon.slice(0, 4).map((t) =>
+    ? '<span class="soon-title">⚑ Se acerca</span>' + soon.slice(0, 3).map((t) =>
         `<button class="soon-row" data-act="edit" data-id="${esc(t.id)}"><span class="soon-when">${cuando(t.dia)}</span><span class="soon-what">${esc(t.titulo)}</span></button>`).join("") +
-      (soon.length > 4 ? `<span class="soft">y ${soon.length - 4} más en la semana</span>` : "")
+      (soon.length > 3 ? `<span class="soft">y ${soon.length - 3} más esta semana</span>` : "")
     : "";
   // Tus 3 de hoy van primero; el resto, agrupado por área.
   const foco = hoy.filter((t) => t.foco === today);
   const resto = hoy.filter((t) => t.foco !== today);
   const elegibles = planCandidates(list, today).length;
-  $("plan-link").hidden = !loaded || elegibles < 2;
+  $("plan-link").hidden = !loaded || elegibles < 4 && !foco.length;
   $("plan-link").textContent = foco.length ? "⭐ Cambiar mis 3" : "⭐ Elegir mis 3 de hoy";
-  const head = (icon, label, items) =>
-    `<div class="group-head"><img src="${icon}" alt="">${label}<span>${items.filter((t) => t.hecho).length}/${items.length}</span></div>`;
+  const head = (dot, label, items) =>
+    `<div class="group-head">${dot}${label}<span>${items.filter((t) => t.hecho).length}/${items.length}</span></div>`;
   $("hoy-list").innerHTML = !loaded ? emptyBox("img/teacup_without_handle_flat.svg", "Cargando…")
-    : hoy.length ? (foco.length ? `<div class="foco">${head("img/glowing_star_flat.svg", "Tus 3 de hoy", foco)}${foco.map((t) => card(t, "hoy")).join("")}</div>` : "") +
+    : hoy.length ? (foco.length ? `<div class="foco">${head("⭐", "Tus 3 de hoy", foco)}${foco.map((t) => card(t, "hoy")).join("")}</div>` : "") +
       GRUPOS.map((g) => {
         const items = resto.filter((t) => groupKey(t) === g.key);
-        return items.length ? head(g.icon, g.label, items) + items.map((t) => card(t, "hoy")).join("") : "";
+        return items.length ? head(`<i class="dotc a-${g.key}"></i>`, g.label, items) + items.map((t) => card(t, "hoy")).join("") : "";
       }).join("")
-    : emptyBox("img/black_cat_flat.svg", "Nada para hoy. Toca “Hoy” en Sin día o el + de un día.");
+    : emptyBox("img/black_cat_flat.svg", "Nada para hoy. Escribe arriba o toca «Hoy» en un pendiente de la pestaña Todo.");
 
-  // Revisión semanal: el banner sale de sábado a lunes hasta que la hagas
+  // Revisión semanal: el banner sale sábado y domingo hasta que la hagas
   $("review-banner").hidden = !loaded || !reviewDue(today);
   if ($("review").open) renderReview();
-
-  // Recientes
-  const rec = list.filter((t) => !t.area && !t.hecho).sort(sortItems);
-  $("rec-count").textContent = rec.length;
-  $("rec-count").classList.toggle("many", rec.length >= 8);
-  $("rec-list").innerHTML = rec.length ? rec.map((t) => card(t, "inbox")).join("")
-    : emptyBox("img/cat_face_flat.svg", loaded ? "Nada por acomodar. Lo que anotes arriba aparece aquí." : "Cargando…");
 
   // Semana
   const end = addDays(weekStart, 6);
   $("week-range").textContent = `${shortDate(weekStart)} – ${shortDate(end)}`;
+  $("week-num").textContent = isoWeek(weekStart);
   // En la semana actual solo se ven hoy y los días que vienen (lo que no terminaste ya aparece en Hoy).
   // Las semanas pasadas se ven completas con ‹, como historial.
   const isThisWeek = weekStart === mondayOf(today);
@@ -1299,7 +1141,7 @@ function render() {
     const dk = addDays(weekStart, i);
     if (isThisWeek && dk < today) continue;
     shown++;
-    const items = list.filter((t) => t._day === dk).sort(sortGrouped);
+    const items = tareas.filter((t) => t._day === dk).sort(sortGrouped);
     const pendientes = items.filter((t) => !t.hecho).length;
     const cls = dk === today ? " today" : dk < today ? " past" : "";
     // Cuántos pendientes le quedan al día: baja al tachar y llega a ✓.
@@ -1319,16 +1161,21 @@ function render() {
   $("week").innerHTML = html;
   $("week").style.setProperty("--days", shown);
 
-  // Sin día
-  const sinAll = list.filter((t) => t.area && !t.dia && !t.hecho);
+  // Todo: por acomodar (sin área) y sin día
+  const rec = tareas.filter((t) => !t.area && !t.hecho).sort(sortItems);
+  $("rec-count").textContent = rec.length;
+  $("rec-block").hidden = !rec.length;
+  $("rec-list").innerHTML = rec.map((t) => card(t, "inbox")).join("");
+  const sinAll = tareas.filter((t) => t.area && !t.dia && !t.hecho);
   const sin = sinAll.filter((t) => sinTab === "todas" || t.area === sinTab).sort(sortGrouped);
   $("sin-count").textContent = sinAll.length;
+  $("tc-todo").textContent = loaded && rec.length + sinAll.length ? rec.length + sinAll.length : "";
   document.querySelectorAll("#sin-tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === sinTab)));
   $("sin-list").innerHTML = sin.length ? sin.map((t) => card(t, "backlog")).join("")
     : emptyBox("img/tulip_flat.svg", loaded ? "Nada pendiente sin día aquí." : "Cargando…");
 
   // Monis se duerme en el icono cuando terminas todo lo de hoy
-  $("page-icon").classList.toggle("sleep", loaded && hoy.length > 0 && hoy.every((t) => t.hecho));
+  $("page-icon").classList.toggle("sleep", loaded && hoy.length > 0 && !faltan);
   saveCacheSoon();
 }
 
@@ -1421,19 +1268,36 @@ function removeUndoable(id) {
   toast("Eliminado", () => insertTask(id, { ...before }));
 }
 
+// ---------- limpiar todo ----------
+// Borra de una vez todos los pendientes abiertos (de todos los días, sin día y por acomodar).
+// El ejercicio y lo ya hecho se quedan. Pide confirmar y luego se puede deshacer unos segundos.
+const porLimpiar = () => [...tasks].filter(([, t]) => !t.hecho && !habitOf(t));
+$("clean-btn").addEventListener("click", () => {
+  const n = porLimpiar().length;
+  if (!n) { toast("No hay pendientes abiertos que limpiar ✨"); return; }
+  $("limpiar-text").textContent = `Se borran tus ${n} ${n === 1 ? "pendiente abierto" : "pendientes abiertos"}: los de todos los días, los de Sin día y los de Por acomodar (también los que se repiten). El ejercicio y lo que ya hiciste se quedan.`;
+  $("limpiar-ok").textContent = n === 1 ? "Sí, borrar 1" : `Sí, borrar los ${n}`;
+  $("limpiar").showModal();
+});
+$("limpiar-no").addEventListener("click", () => $("limpiar").close());
+$("limpiar-ok").addEventListener("click", () => {
+  const borrados = porLimpiar();
+  $("limpiar").close();
+  for (const [id] of borrados) { tasks.delete(id); sendOp({ op: "delete", id }); }
+  render();
+  toast(`Listo, borré ${borrados.length} ${borrados.length === 1 ? "pendiente" : "pendientes"} 🧹`, () => {
+    for (const [id, t] of borrados) { tasks.set(id, t); sendOp({ op: "insert", id, data: t }); }
+    render();
+    toast("Todo de vuelta");
+  }, 12000);
+});
+
 function dayLabel(dk) {
   if (!dk) return "Sin día";
   const today = todayKey();
   if (dk === today) return "hoy";
   if (dk === addDays(today, 1)) return "mañana";
   return `${DIAS_L[weekday(dk)]} ${parseKey(dk).getDate()}`;
-}
-
-function moveBy(id, n) {
-  const t = decorate().find((x) => x.id === id); if (!t || !t._day) return;
-  const target = addDays(t._day, n);
-  if (target < todayKey() && !t.hecho) return;
-  patchUndoable(id, { dia: target }, `Movido a ${dayLabel(target)}`);
 }
 
 function setDay(id, dk) {
@@ -1443,6 +1307,12 @@ function setDay(id, dk) {
 }
 
 document.addEventListener("click", (e) => {
+  const viewBtn = e.target.closest("#tabbar [data-view]");
+  if (viewBtn) {
+    view = viewBtn.dataset.view;
+    try { localStorage.setItem("mi-semana-vista", view); } catch (err) {}
+    render(); return;
+  }
   const tabBtn = e.target.closest("#sin-tabs button");
   if (tabBtn) {
     sinTab = tabBtn.dataset.tab;
@@ -1465,8 +1335,6 @@ document.addEventListener("click", (e) => {
       if (h) completeUndoable(id, { nota: h.skip.nota }, h.skip.msg);
       break;
     }
-    case "prev": moveBy(id, -1); break;
-    case "next": moveBy(id, 1); break;
     case "area": patchUndoable(id, { area: el.dataset.area }, `Movido a ${AREAS[el.dataset.area].label}`); break;
     case "settoday": setDay(id, todayKey()); break;
     case "settomorrow": setDay(id, addDays(todayKey(), 1)); break;
@@ -1474,13 +1342,6 @@ document.addEventListener("click", (e) => {
     case "addday": openEditor(null, el.dataset.day); break;
     case "setday": setDay(id, el.dataset.day); break;
     case "drop": removeUndoable(id); break;
-    case "up": moveOrder(id, -1, el.dataset.where); break;
-    case "down": moveOrder(id, 1, el.dataset.where); break;
-    case "check-item": {
-      const t = tasks.get(id);
-      if (t) patch(id, { checklist: checklistOf(t).map((i) => (i.id === el.dataset.item ? { ...i, hecho: !i.hecho } : i)) });
-      break;
-    }
     case "plan": openPlan(); break;
     case "review": openReview(); break;
   }
@@ -1493,10 +1354,12 @@ $("theme-btn").addEventListener("click", () => {
 });
 
 // ---------- captura inteligente ----------
-// "entregar reporte jueves #uni !" → día jueves, área Uni, obligatorio. Lo que no reconoce se queda en el título.
+// "entregar reporte jueves #estadias !" → día jueves, Titulación · Estadías, obligatorio. Lo que no reconoce se queda en el título.
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const DIA_NOMBRES = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
-const TAG_ALIAS = { universidad: "uni", escuela: "uni", chamba: "trabajo", work: "trabajo", hogar: "casa",
+// "#titulacion" y "#estadias" caen solos en su subárea (se comparan sin acentos).
+const TAG_ALIAS = { universidad: "uni", escuela: "uni", tesis: "titulacion", tesina: "titulacion", estadia: "estadias",
+  chamba: "trabajo", work: "trabajo", hogar: "casa",
   // Para subáreas con espacios: "#wwgd" → Trabajo · What We Gonna Do.
   wwgd: "what we gonna do", whatwegonnado: "what we gonna do" };
 function matchTag(raw) {
@@ -1555,38 +1418,46 @@ function describeCapture(p) {
   if (p.obligatorio) bits.push('<span class="flag">⚑ obligatorio</span>');
   return bits;
 }
+// Mientras escribes se ve qué entendió (día, área, obligatorio) y puedes abrir el formulario completo.
 $("capture-input").addEventListener("input", (e) => {
-  const p = parseCapture(e.target.value);
-  const bits = e.target.value.trim() ? describeCapture(p) : [];
-  $("capture-hint").hidden = !bits.length;
-  $("capture-hint").innerHTML = bits.length ? `→ ${bits.join(" ")}` : "";
+  const text = e.target.value.trim();
+  const bits = text ? describeCapture(captureData(text)) : [];
+  $("capture-hint").hidden = !text;
+  $("capture-hint").innerHTML = text ? `${bits.length ? `→ ${bits.join(" ")}` : ""}<button type="button" class="textbtn" id="capture-more">Más opciones</button>` : "";
 });
-$("capture").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const input = $("capture-input");
-  const text = input.value.trim();
-  if (!text) return;
+// Lo que anotas estando en Hoy cae en hoy (a menos que escribas otro día); en Semana o Todo queda sin día.
+function captureData(text) {
   const p = parseCapture(text);
   if (!p.titulo) p.titulo = text;
+  if (!p.dia && view === "hoy") p.dia = todayKey();
+  return p;
+}
+function quickAdd() {
+  const input = $("capture-input");
+  const text = input.value.trim();
+  if (!text) return false;
+  const p = captureData(text);
   input.value = "";
   $("capture-hint").hidden = true;
   const id = crypto.randomUUID();
   insertTask(id, { titulo: "", area: null, sub: null, dia: null, hecho: false, hechaEn: null, obligatorio: false, nota: "", repite: [], siguiente: null, creada: new Date().toISOString(), ...p });
-  const donde = p.area || p.dia
-    ? `Anotado: ${p.dia ? dayLabel(p.dia) : "Sin día"}${p.area ? ` · ${AREAS[p.area].label}` : ""}`
-    : "Anotado en Recientes";
+  const donde = p.dia === todayKey() && !p.area ? "Agregado a Hoy"
+    : p.area || p.dia ? `Agregado: ${p.dia ? dayLabel(p.dia) : "sin día"}${p.area ? ` · ${AREAS[p.area].label}` : ""}`
+    : "Agregado en Todo › Por acomodar";
   toast(donde, () => removeTask(id));
   input.focus();
-});
-// El botón abre el formulario completo, ya llenado con lo que escribiste (Enter sigue guardando directo).
+  return true;
+}
+$("capture").addEventListener("submit", (e) => { e.preventDefault(); quickAdd(); });
+// El botón grande guarda lo que escribiste; si no has escrito nada, abre el formulario.
 let edFromCapture = false;
-$("capture-btn").addEventListener("click", () => {
+function openFromCapture() {
   const text = $("capture-input").value.trim();
-  const p = text ? parseCapture(text) : {};
-  if (text && !p.titulo) p.titulo = text;
-  openEditor(null, null, p);
+  openEditor(null, view === "hoy" ? todayKey() : null, text ? captureData(text) : {});
   edFromCapture = true;
-});
+}
+$("capture-btn").addEventListener("click", () => { if (!quickAdd()) openFromCapture(); });
+$("capture-hint").addEventListener("click", (e) => { if (e.target.closest("#capture-more")) openFromCapture(); });
 
 // Arrastrar y soltar (escritorio)
 let dragId = null;
@@ -1622,6 +1493,23 @@ function fillSubs(area, current) {
   const subs = AREAS[area]?.subs || [];
   sel.innerHTML = `<option value="">—</option>` + subs.map((s) => `<option${s === current ? " selected" : ""}>${esc(s)}</option>`).join("");
   sel.disabled = !subs.length;
+  $("ed-sub-field").hidden = !subs.length;
+}
+// Los botones Hoy / Mañana / Sin día se ven marcados según el día elegido.
+function syncDayChips() {
+  const v = $("ed-dia").value;
+  const which = !v ? "sindia" : v === todayKey() ? "hoy" : v === addDays(todayKey(), 1) ? "manana" : null;
+  document.querySelectorAll("[data-ed]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ed === which)));
+}
+// "Más detalles" se abre solo si la tarea ya trae algo ahí; cerrado dice qué tiene.
+function syncMore(open) {
+  const bits = [];
+  if ($("ed-oblig").checked) bits.push("obligatorio");
+  if (document.querySelector("#ed-rep input:checked")) bits.push("se repite");
+  if (edChecklist.length) bits.push(`${edChecklist.length} ${edChecklist.length === 1 ? "paso" : "pasos"}`);
+  if ($("ed-nota").value.trim()) bits.push("nota");
+  $("ed-more-sum").textContent = bits.length ? `· ${bits.join(", ")}` : "";
+  if (open !== undefined) $("ed-more").open = open && bits.length > 0;
 }
 function openEditor(id, presetDay, prefill = {}) {
   edId = id;
@@ -1629,6 +1517,7 @@ function openEditor(id, presetDay, prefill = {}) {
   const t = id ? tasks.get(id) : { titulo: "", area: null, sub: null, dia: presetDay || null, obligatorio: false, nota: "", repite: [], ...prefill };
   if (!t) return;
   $("ed-heading").textContent = id ? "Editar pendiente"
+    : presetDay === todayKey() ? "Nuevo para hoy"
     : presetDay ? `Nuevo para el ${DIAS_L[weekday(presetDay)]} ${parseKey(presetDay).getDate()}` : "Nuevo pendiente";
   $("ed-titulo").value = t.titulo || "";
   const areaVal = t.area || "";
@@ -1641,10 +1530,12 @@ function openEditor(id, presetDay, prefill = {}) {
   $("ed-nota").value = t.nota || "";
   edChecklist = checklistOf(t).map((i) => ({ ...i }));
   renderEdChecklist();
+  syncDayChips();
+  syncMore(true);
   const del = $("ed-delete");
   del.hidden = !id; del.classList.remove("armed"); del.textContent = "Eliminar";
   dlg.showModal();
-  autoGrow($("ed-nota"));
+  if ($("ed-more").open) autoGrow($("ed-nota"));
   if (!id) $("ed-titulo").focus();
 }
 
@@ -1654,6 +1545,8 @@ function autoGrow(el) {
   el.style.height = `${el.scrollHeight + 2}px`;
 }
 $("ed-nota").addEventListener("input", (e) => autoGrow(e.target));
+$("ed-more").addEventListener("toggle", () => { if ($("ed-more").open) autoGrow($("ed-nota")); });
+$("ed-more").addEventListener("change", () => syncMore());
 
 // Checklist del editor: se guarda al tocar "Guardar", junto con lo demás.
 let edChecklist = [];
@@ -1691,7 +1584,9 @@ $("ed-cancel").addEventListener("click", () => dlg.close());
 document.querySelectorAll("[data-ed]").forEach((b) => b.addEventListener("click", () => {
   const v = b.dataset.ed;
   $("ed-dia").value = v === "hoy" ? todayKey() : v === "manana" ? addDays(todayKey(), 1) : "";
+  syncDayChips();
 }));
+$("ed-dia").addEventListener("change", syncDayChips);
 $("ed-delete").addEventListener("click", () => {
   const del = $("ed-delete");
   if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "¿Seguro? Toca otra vez"; return; }
@@ -1718,7 +1613,7 @@ $("ed-form").addEventListener("submit", (e) => {
   dlg.close();
   if (edId) patchUndoable(edId, data, "Guardado");
   else {
-    addTask(data); toast("Agregado");
+    addTask(data); toast(data.dia ? `Agregado: ${dayLabel(data.dia)}` : "Agregado");
     // Lo que estaba escrito en la barra ya quedó guardado. (Si cancelas, se queda ahí.)
     if (edFromCapture) { $("capture-input").value = ""; $("capture-hint").hidden = true; }
   }
@@ -1792,7 +1687,7 @@ dlgAviso.addEventListener("cancel", () => snoozeAviso(30));
 // ---------- tus 3 de hoy ----------
 // La primera vez que abres la app en el día, si tienes 4 o más pendientes, te pide elegir 3.
 const PLAN_KEY = "mi-semana-plan";
-const anyDialogOpen = () => ["editor", "aviso", "plan", "review"].some((d) => $(d).open);
+const anyDialogOpen = () => ["editor", "aviso", "plan", "review", "limpiar"].some((d) => $(d).open);
 const planCandidates = (list, today) => list.filter((t) => t._day === today && !t.hecho && !habitOf(t)).sort(sortGrouped);
 let planSel = new Set();
 function maybeAskPlan() {
@@ -1815,8 +1710,8 @@ function openPlan() {
 function renderPlan() {
   $("plan-list").innerHTML = planCandidates(decorate(), todayKey()).map((t) => {
     const on = planSel.has(t.id);
-    return `<button type="button" class="plan-opt" data-plan="${esc(t.id)}" aria-pressed="${on}"${!on && planSel.size >= 3 ? " disabled" : ""}>
-      <span class="star">${on ? "⭐" : "☆"}</span><img src="${areaIcon(t)}" alt=""><span class="what">${esc(t.titulo)}</span></button>`;
+    return `<button type="button" class="plan-opt ${areaClass(t)}" data-plan="${esc(t.id)}" aria-pressed="${on}"${!on && planSel.size >= 3 ? " disabled" : ""}>
+      <span class="star">${on ? "⭐" : "☆"}</span><span class="what">${esc(t.titulo)}</span></button>`;
   }).join("");
   $("plan-ok").textContent = planSel.size ? `Listo (${planSel.size}/3)` : "Listo";
 }
@@ -1888,7 +1783,7 @@ function renderReview() {
   } else if (reviewStep === 1) {
     const rec = list.filter((t) => !t.area && !t.hecho).sort(sortItems);
     title = "Vacía Recientes";
-    intro = "Dale a cada cosa su lugar: Casa, Uni o Trabajo.";
+    intro = "Dale a cada cosa su lugar: Trabajo, Titulación o Casa.";
     body = rec.length ? rec.map((t) => card(t, "inbox")).join("") : emptyBox("img/sparkles_flat.svg", "Recientes está vacío. ✨");
   } else if (reviewStep === 2) {
     const stuck = list.filter((t) => !t.hecho && !habitOf(t) && t.dia && daysBetween(t.dia, today) >= 3).sort((a, b) => a.dia.localeCompare(b.dia));
@@ -2025,7 +1920,7 @@ function checkDayChange() {
 }
 syncThemeIcon();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", syncThemeIcon);
-setInterval(() => { renderClock(); checkDayChange(); checkAviso(); }, 30000);
+setInterval(() => { checkDayChange(); checkAviso(); }, 30000);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !session) return;
   checkDayChange();
@@ -2113,29 +2008,28 @@ if (DEMO) {
   const t0 = todayKey();
   const demo = [
     ["Hacer ejercicio", "casa", "Ejercicio", t0, false, [0, 1, 2, 3, 4, 5, 6]],
-    ["Desmaquillarme", "casa", "Cuidado", t0, false, [0, 1, 2, 3, 4, 6]],
     ["Limpiar la arena de Monis", "casa", "Pendientes", t0, false, [0, 1, 2, 3, 4, 5, 6]],
     ["Revisar el ticket de emails", "trabajo", "CoCloset", t0, true, []],
     ["Revisar inbox de Notion", "trabajo", "Simcha", t0, false, []],
     ["Escanear documentos de titulación", "uni", "Titulación", addDays(t0, -5), false, []],
-    ["Entregar documentación del videojuego", "uni", "Proyectos", addDays(t0, 1), false, [], true],
+    ["Entregar reporte de estadías", "uni", "Estadías", addDays(t0, 1), false, [], true],
     ["Test de formularios", "trabajo", "Simcha", addDays(t0, 1), false, []],
-    ["Presentar el videojuego", "uni", "Proyectos", addDays(t0, 2), false, [], true],
+    ["Firma de carta de liberación", "uni", "Estadías", addDays(t0, 2), false, [], true],
     ["Doblar la ropa del clóset", "casa", "Pendientes", addDays(t0, -1), false, []],
-    ["Verificar la PWA de Xóchitl", "uni", "Proyectos", null, false, []],
+    ["Pedir constancia de inglés", "uni", "Titulación", null, false, []],
     ["Comprar arena", null, null, null, false, []],
   ];
   const hace = (n) => new Date(Date.now() - n * 864e5).toISOString();
   demo.forEach(([titulo, area, sub, dia, hecho, repite, obligatorio], i) =>
     tasks.set("demo" + i, { titulo, area, sub, dia, hecho, hechaEn: hecho ? t0 : null, repite, obligatorio: !!obligatorio, nota: "", creada: hace(6) }));
-  tasks.get("demo4").checklist = [
+  tasks.get("demo3").checklist = [
     { id: "c1", texto: "Leer los mensajes nuevos", hecho: true },
     { id: "c2", texto: "Mover lo pendiente a Simcha", hecho: false },
     { id: "c3", texto: "Avisar a David", hecho: false },
   ];
   // Historial de hábitos de los últimos días para ver rachas y puntitos.
-  [[1, "Ejercicio", ""], [2, "Ejercicio", "Hoy fue descanso 🌙"], [3, "Ejercicio", ""], [1, "Cuidado", ""], [2, "Cuidado", ""], [4, "Cuidado", "Hoy no me maquillé"]]
-    .forEach(([n, sub, nota], i) => tasks.set("demoh" + i, { titulo: sub === "Ejercicio" ? "Hacer ejercicio" : "Desmaquillarme", area: "casa", sub, dia: addDays(t0, -n), hecho: true, hechaEn: addDays(t0, -n), repite: [], obligatorio: false, nota, creada: hace(6) }));
+  [[1, ""], [2, "Hoy fue descanso 🌙"], [3, ""], [4, ""]]
+    .forEach(([n, nota], i) => tasks.set("demoh" + i, { titulo: "Hacer ejercicio", area: "casa", sub: "Ejercicio", dia: addDays(t0, -n), hecho: true, hechaEn: addDays(t0, -n), repite: [], obligatorio: false, nota, creada: hace(6) }));
   loaded = true;
   setStatus("");
   $("login").hidden = true; $("app").hidden = false;
