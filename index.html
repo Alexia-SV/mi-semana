@@ -12,50 +12,51 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi Semana">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECE6FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221D44" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Diseño "Clara" (dic 2026): fondo hueso, tarjetas blancas, un solo acento verde azulado y un color por área.
-   Tres vistas con pestañas (Hoy, Semana, Todo) para no ver todo a la vez; cada tarjeta muestra solo la casilla y el título,
+/* Diseño con el estilo de Band&Bloom (dic 2026): fondo lila clarito, tarjetas blancas redondeadas, acento lavanda
+   y un color por área (Trabajo durazno, Titulación azul cielo, Casa salvia). El rosa queda para lo urgente.
+   Tres vistas con pestañas (Hoy, Semana, Todo); cada tarjeta muestra solo la casilla y el título,
    y los detalles se ven al tocarla. */
 :root{
-  --bg:#F7F6F2; --surface:#FFFFFF; --sunk:#EEECE5; --ink:#2C2C2A; --muted:#706E66; --line:#E3E0D7;
-  --accent:#1D9E75; --accent-strong:#157A5B; --on-strong:#FFFFFF; --accent-soft:#E2F3EB; --accent-ink:#11684D;
-  --on-accent:#FFFFFF; --focus:#1D9E75; --danger:#BE3B27; --danger-soft:#FBEAE5; --toast-link:#7FE0BE;
-  --casa:#639922; --uni:#7F77DD; --trabajo:#D85A30; --none:#A9A69C;
-  --casa-soft:#EDF4E3; --uni-soft:#EEEDFB; --trabajo-soft:#FBECE6; --none-soft:#EEECE5;
-  --tag-casa:#4A7618; --tag-uni:#5B52C4; --tag-trabajo:#AE4320; --tag-none:#625F57;
-  --shadow:0 1px 2px rgba(44,44,42,.05);
-  --f-body:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
-  --r:12px;
+  --bg:#F8F6FD; --bg-top:#ECE6FF; --surface:#FFFFFF; --sunk:#F1EFF7; --ink:#1F1B3A; --muted:#625E7D; --line:#E4E1EE;
+  --accent:#7563D9; --accent-strong:#7563D9; --on-strong:#FFFFFF; --accent-soft:#EEE9FF; --accent-ink:#5F4DC0;
+  --on-accent:#FFFFFF; --focus:#8B7BE8; --danger:#B23A5F; --danger-soft:#FFF2F5; --toast-link:#C5B9FA;
+  --casa:#6FA673; --uni:#6B93D6; --trabajo:#F0A066; --none:#A9A5BF;
+  --casa-soft:#E3F0E3; --uni-soft:#E2EDFB; --trabajo-soft:#FFEEDF; --none-soft:#F1EFF7;
+  --tag-casa:#3B6C41; --tag-uni:#3D64A6; --tag-trabajo:#A85A22; --tag-none:#625E7D;
+  --shadow:0 1px 2px rgb(46 41 89 / .04), 0 10px 28px -14px rgb(46 41 89 / .22);
+  --f-body:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:16px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#191918; --surface:#242422; --sunk:#2E2E2B; --ink:#ECEAE3; --muted:#A3A198; --line:#3A3A36;
-  --accent:#3DBE91; --accent-strong:#3DBE91; --on-strong:#0E1A15; --accent-soft:#1D3229; --accent-ink:#8EE3C4;
-  --on-accent:#0E1A15; --focus:#3DBE91; --danger:#F08A76; --danger-soft:#3A2420; --toast-link:#157A5B;
-  --casa:#8CC04A; --uni:#A59EEC; --trabajo:#EB8058; --none:#7A786F;
-  --casa-soft:#25301C; --uni-soft:#2A2840; --trabajo-soft:#3A251C; --none-soft:#2E2E2B;
-  --tag-casa:#A6D46C; --tag-uni:#BDB8F3; --tag-trabajo:#F4A383; --tag-none:#B9B6AC;
+  --bg:#16142A; --bg-top:#221D44; --surface:#221F3A; --sunk:#2B2847; --ink:#EEEBFA; --muted:#AAA6C4; --line:#39355A;
+  --accent:#A897F2; --accent-strong:#A897F2; --on-strong:#1F1B3A; --accent-soft:#2E2959; --accent-ink:#C5B9FA;
+  --on-accent:#1F1B3A; --focus:#A897F2; --danger:#F38AA7; --danger-soft:#3A2030; --toast-link:#7563D9;
+  --casa:#8FC493; --uni:#8FB0E6; --trabajo:#F0A066; --none:#7C7896;
+  --casa-soft:#1F3022; --uni-soft:#1F2A40; --trabajo-soft:#3A2A1C; --none-soft:#2B2847;
+  --tag-casa:#B5DBB8; --tag-uni:#B9CDF0; --tag-trabajo:#FFC9A0; --tag-none:#BDB9D4;
   --shadow:none;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#191918; --surface:#242422; --sunk:#2E2E2B; --ink:#ECEAE3; --muted:#A3A198; --line:#3A3A36;
-  --accent:#3DBE91; --accent-strong:#3DBE91; --on-strong:#0E1A15; --accent-soft:#1D3229; --accent-ink:#8EE3C4;
-  --on-accent:#0E1A15; --focus:#3DBE91; --danger:#F08A76; --danger-soft:#3A2420; --toast-link:#157A5B;
-  --casa:#8CC04A; --uni:#A59EEC; --trabajo:#EB8058; --none:#7A786F;
-  --casa-soft:#25301C; --uni-soft:#2A2840; --trabajo-soft:#3A251C; --none-soft:#2E2E2B;
-  --tag-casa:#A6D46C; --tag-uni:#BDB8F3; --tag-trabajo:#F4A383; --tag-none:#B9B6AC;
+  --bg:#16142A; --bg-top:#221D44; --surface:#221F3A; --sunk:#2B2847; --ink:#EEEBFA; --muted:#AAA6C4; --line:#39355A;
+  --accent:#A897F2; --accent-strong:#A897F2; --on-strong:#1F1B3A; --accent-soft:#2E2959; --accent-ink:#C5B9FA;
+  --on-accent:#1F1B3A; --focus:#A897F2; --danger:#F38AA7; --danger-soft:#3A2030; --toast-link:#7563D9;
+  --casa:#8FC493; --uni:#8FB0E6; --trabajo:#F0A066; --none:#7C7896;
+  --casa-soft:#1F3022; --uni-soft:#1F2A40; --trabajo-soft:#3A2A1C; --none-soft:#2B2847;
+  --tag-casa:#B5DBB8; --tag-uni:#B9CDF0; --tag-trabajo:#FFC9A0; --tag-none:#BDB9D4;
   --shadow:none;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
+body{margin:0;background:var(--bg) linear-gradient(180deg,var(--bg-top) 0%,var(--bg) 340px) no-repeat;min-height:100dvh;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 28px))}
 [hidden]{display:none!important}
@@ -75,7 +76,7 @@ button{cursor:pointer}
 /* Encabezado */
 .top{display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-cat{position:relative;width:44px;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.brand-cat{position:relative;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
 .brand-cat img{width:28px;height:28px}
 .brand-cat.sleep::after{content:"💤";position:absolute;top:-12px;right:-10px;font-size:18px;animation:zz 2.4s ease-in-out infinite}
 @keyframes zz{50%{transform:translateY(-4px)}}
@@ -93,17 +94,17 @@ button{cursor:pointer}
 
 /* Agregar un pendiente */
 .capture{display:flex;gap:8px;flex-wrap:wrap}
-.capture input{flex:1 1 240px;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;font-size:16px;outline:none;box-shadow:var(--shadow)}
+.capture input{flex:1 1 240px;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding-left:18px;padding:13px 14px;font-size:16px;outline:none;box-shadow:var(--shadow)}
 .capture input:focus{border-color:var(--accent)}
-.add-btn{flex:0 0 auto;border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:14px;padding:13px 20px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.add-btn{flex:0 0 auto;border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:999px;box-shadow:0 2px 4px rgb(46 41 89 / .06),0 12px 24px -12px rgb(117 99 217 / .45);padding:13px 20px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .add-btn b{font-size:20px;line-height:1;font-weight:800}
 @media (max-width:540px){.add-btn{flex:1 1 100%}}
 .capture-hint{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 0 4px;font-size:13.5px;font-weight:700;color:var(--muted)}
 .capture-hint .textbtn{margin-left:auto;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
 
 /* Pestañas */
-.tabbar{display:flex;gap:4px;background:var(--sunk);border-radius:14px;padding:4px}
-.tabbar button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font-weight:800;font-size:15px;color:var(--muted);display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.tabbar{display:flex;gap:4px;background:var(--sunk);border-radius:999px;padding:4px}
+.tabbar button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-weight:800;font-size:15px;color:var(--muted);display:inline-flex;justify-content:center;align-items:center;gap:6px}
 .tabbar button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .tab-count{font-size:12px;font-weight:800;min-width:20px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .tab-count:empty{display:none}
@@ -140,15 +141,26 @@ section{min-width:0}
 .hoy-sub{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .progress{height:6px;border-radius:99px;background:var(--sunk);overflow:hidden;margin-top:6px}
 .progress span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-.exercise{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.exercise{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
 .exercise .ex-ico{width:32px;height:32px;flex:none}
 .exercise .ex-text{display:grid;min-width:0;flex:1;text-decoration:none;color:inherit}
 .exercise strong{font-size:16px;font-weight:800}
 .exercise .ex-sub{font-size:13.5px;color:var(--accent-ink);font-weight:700}
 .ex-actions{display:flex;gap:6px;align-items:center;flex:none}
-.ex-done{border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:11px;padding:9px 14px;font-weight:800}
-.ex-rest{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 10px;font-weight:700;font-size:13.5px}
+.ex-done{border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:999px;padding:9px 14px;font-weight:800}
+.ex-rest{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 10px;font-weight:700;font-size:13.5px}
 .ex-state{font-weight:800;color:var(--accent-ink);font-size:14px;white-space:nowrap}
+.modo{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:9px 10px 9px 12px;margin-bottom:10px}
+.modo .bat{flex:none;font-size:14px;letter-spacing:-3px;white-space:nowrap}
+.modo-text{display:grid;flex:1;min-width:0;line-height:1.25}
+.modo-text strong{font-size:14.5px;font-weight:800}
+.modo-text span{font-size:13px;color:var(--muted);font-weight:600}
+.modo-opts{display:grid;gap:8px;text-align:left}
+.modo-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--bg);border-radius:var(--r);padding:12px 14px;width:100%;text-align:left;color:inherit}
+.modo-opt .bat{flex:none;width:62px;font-size:16px;letter-spacing:-3px;white-space:nowrap}
+.modo-opt b{display:block;font-weight:800;font-size:15.5px}
+.modo-opt small{display:block;color:var(--muted);font-weight:600;font-size:13px;line-height:1.3}
+.modo-opt:hover,.modo-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 @media (max-width:420px){.exercise{flex-wrap:wrap}.ex-actions{width:100%}.ex-actions button{flex:1}}
 .group-head{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:800;color:var(--muted)}
 .group-head:first-child{margin-top:0}
@@ -233,8 +245,8 @@ section{min-width:0}
 .stack.drop.over{outline:2px dashed var(--focus);outline-offset:4px;border-radius:var(--r)}
 
 /* Ventanas */
-dialog{border:0;border-radius:20px;padding:0;background:var(--surface);color:var(--ink);width:min(470px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(20,20,18,.45)}
+dialog{border:0;border-radius:24px;padding:0;background:var(--surface);color:var(--ink);width:min(470px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgb(31 27 58 / .45)}
 .ed{display:grid;gap:16px;padding:20px}
 .ed h3{font-weight:800;font-size:21px;margin:0}
 .field{display:grid;gap:6px}
@@ -268,7 +280,7 @@ dialog::backdrop{background:rgba(20,20,18,.45)}
 .chk{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
 .chk input{accent-color:var(--accent);width:18px;height:18px}
 .ed-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
-.primary{border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:11px;padding:10px 18px;font-weight:800}
+.primary{border:0;background:var(--accent-strong);color:var(--on-strong);border-radius:999px;padding:10px 18px;font-weight:800}
 .primary:disabled{opacity:.5;cursor:default}
 .primary.warn{background:var(--danger);color:#fff}
 .danger{border:1px solid transparent;background:transparent;color:var(--danger);border-radius:10px;padding:9px 10px;font-weight:700}
@@ -397,6 +409,7 @@ dialog::backdrop{background:rgba(20,20,18,.45)}
         <div class="hoy-sub"><span id="hoy-count"></span><span id="hoy-carry"></span></div>
         <div class="progress" aria-hidden="true"><span id="hoy-bar" style="width:0"></span></div>
       </div>
+      <div class="modo" id="modo" hidden></div>
       <div class="exercise" id="exercise" hidden></div>
       <div class="review-banner" id="review-banner" hidden>
         <img src="img/tulip_flat.svg" alt="">
@@ -524,7 +537,8 @@ dialog::backdrop{background:rgba(20,20,18,.45)}
     <img class="cat" src="img/cat_face_flat.svg" alt="">
     <span class="eyebrow"><img src="img/glowing_star_flat.svg" alt="">Plan del día</span>
     <h3 id="plan-title">Elige tus 3 de hoy</h3>
-    <p>Si solo haces estas, el día ya cuenta. Lo demás es extra.</p>
+    <p id="plan-intro">Si solo haces estas, el día ya cuenta. Lo demás es extra.</p>
+    <div class="modo-opts" id="plan-modos" hidden></div>
     <div class="plan-list" id="plan-list"></div>
     <div class="aviso-actions">
       <button type="button" class="primary" id="plan-ok">Listo</button>
@@ -584,7 +598,7 @@ const SUPABASE_URL = "https://yuusedshkqztfzofcasq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oo5Z5WAO6dC4uE4LjcXEZA_NtGS3w_o";
 
 const AREAS = {
-  casa: { label: "Casa", icon: "img/house_with_garden_flat.svg", subs: ["Pendientes", "Personal", "Ejercicio"] },
+  casa: { label: "Casa", icon: "img/house_with_garden_flat.svg", subs: ["Pendientes", "Personal", "Ejercicio", "Retos"] },
   // La clave sigue siendo "uni" (así está guardado en Supabase); desde dic 2026 es Titulación.
   uni: { label: "Titulación", icon: "img/graduation_cap_flat.svg", subs: ["Estadías", "Titulación"] },
   trabajo: { label: "Trabajo", icon: "img/laptop_flat.svg", subs: ["CoCloset", "Simcha", "What We Gonna Do", "General"] },
@@ -608,6 +622,48 @@ const HABITOS = [
 ];
 // Reto de 60 días de ejercicio (igual que en Band&Bloom y el widget): un descanso no suma ni rompe.
 const RETO = { inicio: "2026-12-07", meta: 60 };
+// Modo del día (solo lunes a viernes), según tu batería. Los retos son pendientes normales en Casa · Retos;
+// se reconocen por esa subárea y por el 📚 o 🎨 al inicio del título.
+const MODOS = {
+  completo: { bat: "🔋🔋🔋", label: "Día completo", sub: "Trabajo + estudio + hobby" },
+  normal: { bat: "🔋🔋", label: "Día normal", sub: "Trabajo + un reto" },
+  baja: { bat: "🔋", label: "Batería baja", sub: "Solo trabajo y serie sin culpa 🛋️" },
+};
+const RETO_SUB = "Retos";
+const RETO_HOBBY = "🎨 Reto de hobby";
+const RETO_ESTUDIO_OTRO = "📚 Estudiar QA automatizado (45 min)";
+// Ruta de QA: el paso de estudio de cada día. Si un día no lo haces, al siguiente te toca el primero que falte.
+// "Libre" = ese día no hay reto de estudio. Para cambiar la ruta, edita solo esta lista.
+const RUTA_QA = [
+  ["2026-12-09", "Ver qué es automatizar pruebas y la pirámide de pruebas"],
+  ["2026-12-10", "Instalar Node.js y VS Code"],
+  ["2026-12-11", "Crear el proyecto con npm init playwright@latest y correr el ejemplo"],
+  ["2026-12-14", "Leer «Writing tests» en Playwright"],
+  ["2026-12-15", "Primer test: abrir Sauce Demo y revisar el título"],
+  ["2026-12-16", "Test de login correcto"],
+  ["2026-12-17", "Test de login con contraseña mal"],
+  ["2026-12-18", "Locators: getByRole, getByText, getByTestId"],
+  ["2026-12-21", "Agregar al carrito y revisar el contador"],
+  ["2026-12-22", "Grabar el flujo de compra con npx playwright codegen"],
+  ["2026-12-23", "Leer y limpiar el código que grabó"],
+  ["2026-12-24", "Libre"],
+  ["2026-12-25", "Libre"],
+  ["2026-12-28", "Assertions: toHaveText, toBeVisible, toHaveURL"],
+  ["2026-12-29", "Ver el reporte y el trace viewer"],
+  ["2026-12-30", "Leer qué es Page Object Model"],
+  ["2026-12-31", "Libre"],
+  ["2027-01-01", "Libre"],
+  ["2027-01-04", "Pasar el login a Page Object"],
+  ["2027-01-05", "Pasar el carrito a Page Object"],
+  ["2027-01-06", "Preguntar si puedo probar contra staging o local del template"],
+  ["2027-01-07", "Anotar los 3 flujos que se repiten en todos los proyectos"],
+  ["2027-01-08", "Repaso: correr todo y ver qué entendí"],
+  ["2027-01-11", "Test de login del template"],
+  ["2027-01-12", "Login con distintos roles"],
+  ["2027-01-13", "Primer flujo que se repite"],
+  ["2027-01-14", "Terminar ese flujo"],
+  ["2027-01-15", "Enseñárselo a un senior y pedir feedback ⭐"],
+];
 const AVISO_FRASES = [
   "Son las {h}. Antes de dormir, tu rutina de noche:",
   "Tu bloque de la noche ya empezó. Poquito cuenta:",
@@ -655,7 +711,7 @@ const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : prefer
 function syncThemeIcon() {
   $("theme-ico").src = isDark() ? "img/sun_flat.svg" : "img/crescent_moon_flat.svg";
   $("theme-btn").setAttribute("aria-label", isDark() ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", isDark() ? "#191918" : "#F7F6F2"));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", isDark() ? "#221D44" : "#ECE6FF"));
 }
 try { const saved = localStorage.getItem("mi-semana-tema"); if (saved) root.dataset.theme = saved; } catch (e) {}
 
@@ -722,8 +778,11 @@ async function loadAll() {
 // Lo ya hecho se queda igual, como historial.
 function migrate() {
   const subsUni = AREAS.uni.subs;
+  const today = todayKey();
   for (const [id, t] of [...tasks]) {
     if (t.hecho) continue;
+    // Los retos no se arrastran: el de estudio que no hiciste vuelve a salir el siguiente día con reto.
+    if (retoTipo(t) && t.dia && t.dia < today) { removeTask(id); continue; }
     if (t.area === "casa" && t.sub === "Cuidado") removeTask(id);
     else if (t.area === "uni" && t.sub && !subsUni.includes(t.sub)) patch(id, { sub: t.sub === "Tesina" ? "Titulación" : null });
   }
@@ -1096,6 +1155,7 @@ function render() {
   if (!DEMO && "setAppBadge" in navigator) {
     (faltan ? navigator.setAppBadge(faltan) : navigator.clearAppBadge()).catch(() => {});
   }
+  renderModo(today);
   renderExercise(list, today);
 
   // Se acerca: obligatorios de los próximos 7 días, para verlos venir
@@ -1343,6 +1403,7 @@ document.addEventListener("click", (e) => {
     case "setday": setDay(id, el.dataset.day); break;
     case "drop": removeUndoable(id); break;
     case "plan": openPlan(); break;
+    case "modo": openPlan("modo"); break;
     case "review": openReview(); break;
   }
 });
@@ -1690,24 +1751,146 @@ const PLAN_KEY = "mi-semana-plan";
 const anyDialogOpen = () => ["editor", "aviso", "plan", "review", "limpiar"].some((d) => $(d).open);
 const planCandidates = (list, today) => list.filter((t) => t._day === today && !t.hecho && !habitOf(t)).sort(sortGrouped);
 let planSel = new Set();
+// Paso del pop-up: "modo" (batería), "reto" (cuál, en día normal) o "tres" (tus 3 de hoy).
+let planStep = "tres";
+let modoMsg = "";
+
+// ---------- modo del día ----------
+// Se guarda por día en este dispositivo; si en otro elegiste modo, los retos de hoy lo delatan y no vuelve a preguntar.
+const MODO_KEY = "mi-semana-modo";
+let modoMem = null; // en #demo no se guarda nada
+const esEntreSemana = (dk) => weekday(dk) < 5;
+const retoTipo = (t) => t.area === "casa" && t.sub === RETO_SUB
+  ? (String(t.titulo).startsWith("📚") ? "estudio" : String(t.titulo).startsWith("🎨") ? "hobby" : null) : null;
+const retosDe = (dk) => [...tasks].filter(([, t]) => retoTipo(t) && t.dia === dk);
+function leerModo(dk) {
+  let m = modoMem;
+  if (!DEMO) try { m = JSON.parse(localStorage.getItem(MODO_KEY)); } catch (e) {}
+  return m && m.dia === dk ? m.modo : null;
+}
+function guardarModo(dk, modo) {
+  modoMem = { dia: dk, modo };
+  if (!DEMO) try { localStorage.setItem(MODO_KEY, JSON.stringify(modoMem)); } catch (e) {}
+}
+// "completo" | "normal" | "baja" | null (sin elegir; "no" = le diste "Ahora no").
+function modoHoy(dk) {
+  const guardado = leerModo(dk);
+  if (MODOS[guardado]) return guardado; // lo que elegiste en este dispositivo
+  // Si lo elegiste en otro, se deduce de los retos de hoy.
+  const tipos = new Set(retosDe(dk).map(([, t]) => retoTipo(t)));
+  return tipos.size >= 2 ? "completo" : tipos.size === 1 ? "normal" : null;
+}
+const debePreguntarModo = (dk) => esEntreSemana(dk) && !leerModo(dk) && !retosDe(dk).length;
+
+// El paso de estudio que toca: el primero de la ruta (hasta hoy) que no tengas hecho. null si hoy es Libre.
+function pasoEstudio(dk) {
+  if (RUTA_QA.some(([f, p]) => f === dk && p === "Libre")) return null;
+  const hechos = new Set([...tasks.values()].filter((t) => t.hecho && retoTipo(t) === "estudio").map((t) => t.titulo));
+  const viejo = addDays(dk, -ARCHIVO_DIAS); // lo más viejo ya no se descarga: se da por hecho
+  const paso = RUTA_QA.find(([f, p]) => p !== "Libre" && f <= dk && f >= viejo && !hechos.has(`📚 ${p}`));
+  return paso ? `📚 ${paso[1]}` : RETO_ESTUDIO_OTRO;
+}
+
+// Deja en Hoy justo los retos del modo: agrega los que falten y quita los pendientes que ya no apliquen.
+// Un reto ya hecho nunca se borra.
+function applyModo(modo, cual) {
+  const today = todayKey();
+  guardarModo(today, modo);
+  const estudio = pasoEstudio(today);
+  const want = (modo === "completo" ? ["estudio", "hobby"] : modo === "normal" ? [cual] : [])
+    .filter((k) => k !== "estudio" || estudio);
+  const hoy = retosDe(today);
+  for (const [id, t] of hoy) if (!t.hecho && !want.includes(retoTipo(t))) removeTask(id);
+  for (const k of want) {
+    if (hoy.some(([, t]) => retoTipo(t) === k)) continue;
+    addTask({ titulo: k === "estudio" ? estudio : RETO_HOBBY, area: "casa", sub: RETO_SUB, dia: today });
+  }
+  modoMsg = modo === "baja" ? "Hoy solo trabajo y serie sin culpa 🛋️ También cuenta."
+    : modo === "completo" && !estudio ? "Hoy el estudio es libre: tu 🎨 ya está en Hoy ✨"
+    : modo === "completo" ? "Día completo: 📚 y 🎨 ya están en Hoy ✨"
+    : "Tu reto de hoy ya está en Hoy ✨";
+}
+
+// Franja chiquita arriba de Hoy con tu modo y "Cambiar". Fin de semana no sale.
+function renderModo(today) {
+  const box = $("modo");
+  box.hidden = !loaded || !esEntreSemana(today);
+  if (box.hidden) return;
+  const m = modoHoy(today);
+  if (!m) {
+    box.innerHTML = '<span class="bat">🔋</span><div class="modo-text"><strong>¿Cómo está tu batería hoy?</strong><span>Elige tu modo del día</span></div><button type="button" class="mini" data-act="modo">Elegir</button>';
+    return;
+  }
+  const tipos = retosDe(today).map(([, t]) => retoTipo(t));
+  const sub = m === "normal" && tipos.length ? `Trabajo + ${tipos[0] === "estudio" ? "📚 estudio" : "🎨 hobby"}`
+    : m === "completo" ? `Trabajo + ${tipos.includes("estudio") || !tipos.length ? "📚 + " : ""}🎨` : MODOS[m].sub;
+  box.innerHTML = `<span class="bat">${MODOS[m].bat}</span><div class="modo-text"><strong>${MODOS[m].label}</strong><span>${sub}</span></div><button type="button" class="mini" data-act="modo">Cambiar</button>`;
+}
+
 function maybeAskPlan() {
   if (!loaded || anyDialogOpen()) return;
   const today = todayKey();
+  if (debePreguntarModo(today)) { openPlan("modo"); return; }
   const list = decorate();
   let seen = null;
   try { seen = localStorage.getItem(PLAN_KEY); } catch (e) {}
   if (seen === today || list.some((t) => t.foco === today) || planCandidates(list, today).length < 4) return;
   openPlan();
 }
-function openPlan() {
-  const today = todayKey();
-  const cands = planCandidates(decorate(), today);
-  if (!cands.length) { toast("No hay pendientes para hoy"); return; }
-  planSel = new Set(cands.filter((t) => t.foco === today).map((t) => t.id));
-  renderPlan();
-  $("plan").showModal();
+// Después del modo, "Elige tus 3" solo si aplica (4 o más pendientes, aún no lo viste hoy y sin 3 elegidas).
+function planTresAplica(today) {
+  let seen = null;
+  try { seen = localStorage.getItem(PLAN_KEY); } catch (e) {}
+  const list = decorate();
+  return seen !== today && !list.some((t) => t.foco === today) && planCandidates(list, today).length >= 4;
 }
+function openPlan(step = "tres") {
+  const today = todayKey();
+  if (step === "tres") {
+    const cands = planCandidates(decorate(), today);
+    if (!cands.length) { toast("No hay pendientes para hoy"); return; }
+    planSel = new Set(cands.filter((t) => t.foco === today).map((t) => t.id));
+  }
+  planStep = step;
+  modoMsg = "";
+  renderPlan();
+  if (!$("plan").open) $("plan").showModal();
+}
+function siguienteDelModo() {
+  const today = todayKey();
+  if (planTresAplica(today)) {
+    planSel = new Set();
+    planStep = "tres";
+    renderPlan();
+  } else $("plan").close();
+}
+const modoOpt = (attr, bat, titulo, sub, on) =>
+  `<button type="button" class="modo-opt" ${attr} aria-pressed="${!!on}"><span class="bat">${bat}</span><span><b>${titulo}</b><small>${sub}</small></span></button>`;
 function renderPlan() {
+  const step = planStep;
+  const today = todayKey();
+  $("plan-modos").hidden = step === "tres";
+  $("plan-list").hidden = step !== "tres";
+  $("plan-ok").hidden = step !== "tres";
+  $("plan-skip").textContent = step === "modo" ? "Ahora no" : step === "reto" ? "← Volver" : "Hoy no";
+  if (step === "modo") {
+    const m = modoHoy(today);
+    $("plan-title").textContent = "¿Cómo está tu batería hoy?";
+    $("plan-intro").textContent = "Cualquiera de los tres cuenta como buen día.";
+    $("plan-modos").innerHTML = Object.entries(MODOS).map(([k, v]) => modoOpt(`data-modo="${k}"`, v.bat, v.label, v.sub, m === k)).join("");
+    return;
+  }
+  if (step === "reto") {
+    const tipos = retosDe(today).map(([, t]) => retoTipo(t));
+    $("plan-title").textContent = "¿Qué reto quieres hoy?";
+    $("plan-intro").textContent = "Solo uno, el que más se te antoje.";
+    $("plan-modos").innerHTML =
+      modoOpt('data-reto="estudio"', "📚", "Estudio", esc(pasoEstudio(today).replace(/^📚\s*/, "")), tipos.includes("estudio")) +
+      modoOpt('data-reto="hobby"', "🎨", "Hobby", "Reto de hobby", tipos.includes("hobby"));
+    return;
+  }
+  $("plan-title").textContent = "Elige tus 3 de hoy";
+  $("plan-intro").textContent = "Si solo haces estas, el día ya cuenta. Lo demás es extra.";
   $("plan-list").innerHTML = planCandidates(decorate(), todayKey()).map((t) => {
     const on = planSel.has(t.id);
     return `<button type="button" class="plan-opt ${areaClass(t)}" data-plan="${esc(t.id)}" aria-pressed="${on}"${!on && planSel.size >= 3 ? " disabled" : ""}>
@@ -1731,10 +1914,26 @@ $("plan-ok").addEventListener("click", () => {
   }
   markPlanSeen();
   $("plan").close();
-  if (planSel.size) toast(planSel.size === 1 ? "Tu prioridad de hoy está arriba ⭐" : `Tus ${planSel.size} de hoy están arriba ⭐`);
+  // Si acabas de elegir modo, ese mensaje gana (sale al cerrar).
+  if (planSel.size && !modoMsg) toast(planSel.size === 1 ? "Tu prioridad de hoy está arriba ⭐" : `Tus ${planSel.size} de hoy están arriba ⭐`);
 });
-$("plan-skip").addEventListener("click", () => { markPlanSeen(); $("plan").close(); });
-$("plan").addEventListener("cancel", markPlanSeen);
+$("plan-modos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-modo], [data-reto]"); if (!b) return;
+  const today = todayKey();
+  if (b.dataset.modo === "normal" && pasoEstudio(today)) { planStep = "reto"; renderPlan(); return; }
+  if (b.dataset.modo) applyModo(b.dataset.modo, "hobby"); // día normal sin estudio (Libre): queda el hobby
+  else applyModo("normal", b.dataset.reto);
+  siguienteDelModo();
+});
+// "Ahora no" en el modo: no vuelve a preguntar hoy (lo eliges cuando quieras desde la franja de Hoy).
+const saltarModo = () => { const d = todayKey(); if (!leerModo(d) && !retosDe(d).length) guardarModo(d, "no"); };
+$("plan-skip").addEventListener("click", () => {
+  if (planStep === "reto") { planStep = "modo"; renderPlan(); return; }
+  if (planStep === "modo") saltarModo(); else markPlanSeen();
+  $("plan").close();
+});
+$("plan").addEventListener("cancel", () => { if (planStep === "modo" || planStep === "reto") saltarModo(); else markPlanSeen(); });
+$("plan").addEventListener("close", () => { if (modoMsg) { toast(modoMsg); modoMsg = ""; } });
 
 // ---------- revisión de la semana ----------
 // Sábado y domingo (el cierre de tu semana) sale el banner; son 4 pasos: lo que lograste, vaciar Recientes, lo atascado y la próxima semana.
@@ -2036,6 +2235,7 @@ if (DEMO) {
   render();
   if (location.hash === "#demo-aviso") checkAviso(true); // muestra el aviso sin esperar a las 11 p. m.
   if (location.hash === "#demo-plan") openPlan();
+  if (location.hash === "#demo") maybeAskPlan(); // entre semana pregunta el modo del día, como en la app
   if (location.hash === "#demo-revision") openReview();
 }
 </script>
