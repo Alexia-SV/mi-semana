@@ -26,25 +26,31 @@ export type Tarea = {
   obligatorio: boolean | null; foco: string | null; orden: number | null;
 };
 export type FilaHabito = { sub: string; dia: string | null; hecho: boolean; nota: string | null; repite: number[] | null; creada: string | null };
-export type Sesion = { routine_id: string; fecha: string; status: string };
+export type Sesion = { routine_id: string; fecha: string; status: string; completed_sets?: unknown[] | null };
+// Como en Band&Bloom: cuenta si se completó o si se terminó antes con al menos una serie.
+const cuentaComoEjercicio = (s: Sesion) => s.status === "completed" || (s.completed_sets?.length ?? 0) > 0;
 
 // Los mismos hábitos que la app (Casa · sub). `descansos` son las notas que cuentan como día libre.
 const NOTA_CANSADA = "Día pesado, descansé 🫶";
+// (El de desmaquillarse se quitó el 8 dic 2026.)
 const HABITOS = [
   { key: "ejercicio", sub: "Ejercicio", nombre: "Ejercicio", dias: [0, 1, 2, 3, 4, 5, 6], descansos: ["Hoy fue descanso 🌙", NOTA_CANSADA], unidad: ["día", "días"] },
-  { key: "cuidado", sub: "Cuidado", nombre: "Desmaquillarme", dias: [0, 1, 2, 3, 4, 6], descansos: ["Hoy no me maquillé", NOTA_CANSADA], unidad: ["noche", "noches"] },
 ];
+// Días con ejercicio o descanso marcados en Band&Bloom: cuentan aunque Mi Semana no se haya palomeado.
+export type Extra = { hechos: Set<string>; descansos: Set<string> };
 const esHabito = (t: { area: string | null; sub: string | null }) => t.area === "casa" && HABITOS.some((h) => h.sub === t.sub);
 
 // Estado y racha como en la tarjeta de hábitos de la app (habitData en index.html):
 // hoy cuenta si ya está hecho; un descanso no rompe la racha; un día programado sin marcar sí.
-export function habito(h: (typeof HABITOS)[number], filas: FilaHabito[], hoy: string) {
+export function habito(h: (typeof HABITOS)[number], filas: FilaHabito[], hoy: string, extra?: Extra) {
   const recs = filas.filter((t) => t.sub === h.sub);
   const abierta = recs.find((t) => !t.hecho);
   const sched = abierta?.repite?.length ? abierta.repite : h.dias;
   const inicio = recs.map((t) => (t.creada ? hoyLocal(new Date(t.creada)) : t.dia)).filter(Boolean).sort()[0] ?? hoy;
   const porDia = new Map<string, "hecho" | "descanso">();
   for (const t of recs) if (t.hecho && t.dia) porDia.set(t.dia, h.descansos.includes(t.nota ?? "") ? "descanso" : "hecho");
+  for (const dk of extra?.descansos ?? []) if (!porDia.has(dk)) porDia.set(dk, "descanso");
+  for (const dk of extra?.hechos ?? []) porDia.set(dk, "hecho");
   const estado = (dk: string) => {
     if (porDia.has(dk)) return porDia.get(dk)!;
     if (!sched.includes(weekday(dk)) || dk < inicio) return "libre";
@@ -87,11 +93,19 @@ const DIAS_BB = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const cuentaParaMeta = (id: string) => id !== "mobility" && id in RUTINAS;
 
 // deno-lint-ignore no-explicit-any
+export function extraBandBloom(datos: any, sesiones: Sesion[]): Extra {
+  return {
+    hechos: new Set(sesiones.filter(cuentaComoEjercicio).map((s) => s.fecha)),
+    descansos: new Set(Array.isArray(datos?.restDays) ? datos.restDays : []),
+  };
+}
+
+// deno-lint-ignore no-explicit-any
 export function rutina(datos: any, sesiones: Sesion[], hoy: string) {
   const prefs = datos?.preferences;
   if (!prefs?.plan) return null;
   const lunes = addDays(hoy, -weekday(hoy));
-  const completas = sesiones.filter((s) => s.status === "completed");
+  const completas = sesiones.filter(cuentaComoEjercicio);
   const semana = completas.filter((s) => s.fecha >= lunes && s.fecha <= hoy && cuentaParaMeta(s.routine_id)).length;
   const meta = Number(prefs.weeklyStrengthGoal) || 3;
   const deHoy = completas.filter((s) => s.fecha === hoy && cuentaParaMeta(s.routine_id));
@@ -124,25 +138,26 @@ Deno.serve(async (req) => {
   const uid = fila.user_id as string;
 
   const hoy = hoyLocal();
-  const lunes = addDays(hoy, -weekday(hoy));
   const [tareas, habitos, datos, sesiones] = await Promise.all([
     db.from("tareas").select("titulo, area, sub, dia, hecho, obligatorio, foco, orden")
       .eq("user_id", uid).lte("dia", hoy).or(`hecho.eq.false,dia.eq.${hoy}`),
     db.from("tareas").select("sub, dia, hecho, nota, repite, creada")
       .eq("user_id", uid).eq("area", "casa").in("sub", HABITOS.map((h) => h.sub)),
     db.from("bb_datos").select("datos").eq("user_id", uid).maybeSingle(),
-    db.from("bb_sesiones").select("routine_id, fecha, status").eq("user_id", uid).gte("fecha", lunes).lte("fecha", hoy),
+    db.from("bb_sesiones").select("routine_id, fecha, status, completed_sets").eq("user_id", uid).gte("fecha", addDays(hoy, -120)).lte("fecha", hoy),
   ]);
   const error = tareas.error || habitos.error;
   if (error) {
     console.error("widget", error.message);
     return json({ error: "No se pudo leer Mi Semana" }, 500);
   }
+  const ses = (sesiones.data ?? []) as Sesion[];
+  const extra = extraBandBloom(datos.data?.datos, ses);
   return json({
     hoy,
     actualizado: new Date().toISOString(),
     pendientes: pendientes((tareas.data ?? []) as Tarea[], hoy),
-    habitos: HABITOS.map((h) => habito(h, (habitos.data ?? []) as FilaHabito[], hoy)),
-    rutina: rutina(datos.data?.datos, (sesiones.data ?? []) as Sesion[], hoy),
+    habitos: HABITOS.map((h) => habito(h, (habitos.data ?? []) as FilaHabito[], hoy, h.key === "ejercicio" ? extra : undefined)),
+    rutina: rutina(datos.data?.datos, ses, hoy),
   });
 });

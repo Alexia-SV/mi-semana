@@ -281,6 +281,7 @@ function mediano(w, d, img) {
     habito(der, h, false);
     der.addSpacer(5);
   }
+  lineaReto(der, d);
   der.addSpacer();
   rutina(der, d.rutina);
   aviso(w, d);
@@ -296,6 +297,7 @@ function grande(w, d, img) {
     habito(t, h, false);
     t.addSpacer(5);
   }
+  lineaReto(t, d);
   if (d.rutina) {
     t.addSpacer(3);
     rutina(t, d.rutina);
@@ -331,19 +333,31 @@ function circulo(w, d) {
   capa.addSpacer();
 }
 
+// "🔥3 ✨5" con los hábitos que haya (desde el 8 dic solo queda ejercicio).
+function rachasCortas(d, sufijo) {
+  return d.habitos.map((h) => `${h.key === "ejercicio" ? "🔥" : "✨"}${h.racha}${sufijo(h)}`).join("  ");
+}
+
+// Línea del reto dentro de la tarjeta de hábitos.
+function lineaReto(stack, d) {
+  const r = calcularReto(d);
+  const f = stack.addStack();
+  f.layoutHorizontally();
+  texto(f, r.logrado ? "Reto logrado 🎉" : `Reto ${r.llevas} de ${RETO.meta}`, 11, C.menta, "bold");
+}
+
 function rectangulo(w, d) {
   const p = d.pendientes;
   texto(w, `Hoy ${p.hechas} de ${p.total}`, 14, Color.white(), "bold");
-  const [ej, cu] = d.habitos;
   const m = (h) => (h.hoy === "hecho" ? "✓" : h.hoy === "descanso" ? "🌙" : "○");
-  texto(w, `🔥 ${ej.racha} ${m(ej)}   ✨ ${cu.racha} ${m(cu)}`, 12, Color.white(), "semibold");
+  const r = calcularReto(d);
+  texto(w, `${rachasCortas(d, (h) => " " + m(h))}   Reto ${r.llevas}/${RETO.meta}`, 12, Color.white(), "semibold");
   if (d.rutina) texto(w, d.rutina.titulo, 11, Color.white());
 }
 
 function linea(w, d) {
   const p = d.pendientes;
-  const [ej, cu] = d.habitos;
-  texto(w, `${p.hechas}/${p.total} hoy · 🔥${ej.racha} ✨${cu.racha}`, 12, Color.white());
+  texto(w, `${p.hechas}/${p.total} hoy · ${rachasCortas(d, () => "")}`, 12, Color.white());
 }
 
 function error(w, msg, img) {
