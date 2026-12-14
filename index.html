@@ -74,6 +74,10 @@ button{cursor:pointer}
 .ico{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;display:grid;gap:14px}
+/* Pantallas grandes: todo crece un poco para no quedar chiquito en medio de la pantalla */
+@media (min-width:1700px){body{zoom:1.15}}
+@media (min-width:2100px){body{zoom:1.35}}
+@media (min-width:2600px){body{zoom:1.6}}
 /* Colores por área: cada elemento toma --ac (color), --as (fondo suave) y --at (texto) */
 .a-trabajo{--ac:var(--trabajo);--as:var(--trabajo-soft);--at:var(--tag-trabajo)}
 .a-uni{--ac:var(--uni);--as:var(--uni-soft);--at:var(--tag-uni)}
@@ -265,7 +269,7 @@ section{min-width:0}
 .w-hoy .hoy-head h2{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--f-serif);font-size:22px;font-weight:600;color:var(--wine-ink)}
 .hoy-sub{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .grp{display:grid;gap:2px}
-@media (min-width:720px){#hoy-list{display:block;columns:2;column-gap:28px}#hoy-list > *{break-inside:avoid;margin-bottom:6px}}
+@media (min-width:720px){#hoy-list.cols{display:block;columns:2;column-gap:28px}#hoy-list > *{break-inside:avoid;margin-bottom:6px}}
 #hoy-list .card .title .dotc{display:none}
 .group-head{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);break-after:avoid}
 .group-head:first-child{margin-top:4px}
@@ -305,6 +309,139 @@ section{min-width:0}
 .review-banner span{font-size:12.5px;color:var(--chalk-soft);margin-top:3px}
 .review-banner .primary{flex:none;background:#FBF4EE;color:#6E1423;padding:9px 16px}
 .foco-empty{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+/* Tu ciclo: tarjeta en Hoy */
+#ciclo-card{order:3}
+.ciclo-card{display:grid;gap:0}
+.ciclo-card .w-title{margin-bottom:6px}
+.ci-big{margin:2px 0 0;font-family:var(--f-serif);font-size:28px;font-weight:600;line-height:1.1;color:var(--wine)}
+.ci-sub{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.ci-sub b{color:var(--wine-ink)}
+:root[data-theme="dark"] .ci-big{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-big{color:var(--accent)}}
+.ci-line{position:relative;display:flex;gap:2px;align-items:center;height:22px;margin-top:22px}
+.ci-line i{flex:1;height:12px;border-radius:4px;background:var(--track)}
+.ci-line i.reg{background:var(--wine)}
+.ci-line i.fer{background:color-mix(in srgb,var(--orange) 45%,transparent)}
+.ci-line i.ov{background:var(--orange)}
+.ci-line i.hoy{height:22px;background:var(--ink)}
+.ci-line i.fut{opacity:.45}
+.ci-pill-mk{position:absolute;top:-19px;width:16px;height:16px;margin-left:-8px;color:var(--uni)}
+.ci-pill-mk svg,.ci-pastilla .ico svg,.ci-act .ico svg,.ci-cal .mk-pill svg,.ci-leg .ico svg,.ci-gota svg,.ci-mini .ico svg,.ciclo-card .primary .ico svg{width:100%;height:100%;display:block}
+.ci-labels{position:relative;height:16px;margin-top:5px;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ci-labels span{position:absolute;top:0}
+.ci-labels .ov{color:var(--tag-trabajo)}
+.ci-labels .hoy{color:var(--ink)}
+.ci-labels .sig{color:var(--wine)}
+:root[data-theme="dark"] .ci-labels .sig{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-labels .sig{color:var(--accent)}}
+.ci-fase{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+.ci-fase span{background:var(--blush);color:var(--wine);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+:root[data-theme="dark"] .ci-fase span{color:var(--wine-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-fase span{color:var(--wine-ink)}}
+.ci-pastilla{display:flex;gap:10px;align-items:flex-start;background:var(--uni-soft);border-radius:14px;padding:11px 13px;margin-top:14px;font-size:12.5px;line-height:1.45}
+.ci-pastilla .ico{width:20px;height:20px;color:var(--uni);margin-top:1px}
+.ci-pastilla b:first-child{color:var(--tag-uni)}
+.ci-btns{display:flex;gap:8px;margin-top:16px}
+.ci-btns > *{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-size:13.5px}
+.ci-btns .ghost{border-color:var(--outline);color:var(--wine);font-weight:800}
+:root[data-theme="dark"] .ci-btns .ghost{color:var(--wine-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-btns .ghost{color:var(--wine-ink)}}
+.ciclo-card .primary .ico{width:15px;height:15px}
+.ciclo-card.discreto{padding:0;border:0;background:transparent}
+.ci-mini{justify-self:start;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--outline);border-radius:99px;padding:7px 14px;background:var(--surface);color:var(--wine);font-weight:800;font-size:13.5px}
+:root[data-theme="dark"] .ci-mini{color:var(--wine-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-mini{color:var(--wine-ink)}}
+.ci-mini .ico{width:14px;height:14px}
+.ci-gota{width:13px;height:13px;color:var(--wine);flex:none}
+.ci-gota.estimada{opacity:.45}
+:root[data-theme="dark"] .ci-gota{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-gota{color:var(--accent)}}
+
+/* Tu ciclo: hoja con calendario y registro */
+#ciclo{width:min(860px,calc(100vw - 32px))}
+.ci-sheet{display:grid;gap:14px;padding:20px 22px 18px}
+.ci-head{display:flex;align-items:center;gap:10px}
+.ci-head h3{margin:0;line-height:1;color:var(--wine-ink)}
+.ci-head .mi{font-family:var(--f-serif);font-weight:700;font-size:28px}
+.ci-head .script{font-family:var(--f-script);font-weight:600;font-size:36px;color:var(--wine)}
+:root[data-theme="dark"] .ci-head .script{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-head .script{color:var(--accent)}}
+.ci-head .iconbtn{margin-left:auto}
+.ci-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.ci-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ci-nav .iconbtn{width:32px;height:32px;font-weight:800}
+.ci-nav b{font-family:var(--f-serif);font-size:18px;font-weight:600;color:var(--wine-ink);white-space:nowrap}
+.ci-hint{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.ci-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ci-dow{text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
+.ci-cal button{position:relative;height:44px;border:1.5px solid transparent;border-radius:12px;background:transparent;padding:0;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ci-cal button:hover:not(:disabled){border-color:var(--line)}
+.ci-cal button:disabled{cursor:default}
+.ci-cal button:disabled:not(.est):not(.fer):not(.ov){color:var(--muted)}
+.ci-cal .out{color:var(--muted);opacity:.6}
+.ci-cal .fer{background:var(--trabajo-soft);color:var(--tag-trabajo)}
+.ci-cal .ov{background:var(--orange);color:#fff}
+.ci-cal .est{border:1.5px dashed var(--outline);background:var(--blush);color:var(--wine)}
+:root[data-theme="dark"] .ci-cal .est{color:var(--wine-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-cal .est{color:var(--wine-ink)}}
+.ci-cal .reg{background:var(--wine);color:var(--on-wine)}
+.ci-cal .hoy{box-shadow:inset 0 0 0 2px var(--ink)}
+.ci-cal .reg.hoy{box-shadow:inset 0 0 0 2px var(--on-wine)}
+.ci-cal .sel{outline:2.5px solid var(--focus);outline-offset:1px}
+.ci-cal .mood{position:absolute;bottom:4px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%}
+.m-feliz{background:var(--orange)}.m-tranqui{background:var(--casa)}.m-meh{background:#B8A39E}.m-sensible{background:var(--uni)}.m-cansada{background:var(--ink)}
+.ci-cal .reg .mood{box-shadow:0 0 0 1.5px var(--on-wine)}
+.ci-cal .mk-pill{position:absolute;top:-6px;right:-5px;width:17px;height:17px;color:var(--uni)}
+.ci-cal .mk-man{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--wine);opacity:.55}
+.ci-leg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.ci-leg > span{display:inline-flex;align-items:center;gap:6px}
+.ci-leg .sw{width:14px;height:14px;border-radius:5px;display:inline-block}
+.sw.reg{background:var(--wine)}.sw.est{border:1.5px dashed var(--outline);background:var(--blush)}.sw.fer{background:var(--trabajo-soft)}.sw.ov{background:var(--orange)}
+.sw.dot{width:7px!important;height:7px!important;border-radius:50%!important;background:var(--uni)}
+.ci-leg .ico{width:15px;height:15px;color:var(--uni)}
+.ci-stats{display:flex;gap:8px;margin-top:14px}
+.ci-stats div{flex:1;background:var(--bg);border-radius:12px;padding:9px 10px;display:grid;gap:2px}
+.ci-stats b{font-family:var(--f-serif);font-size:19px;font-weight:600;color:var(--wine);white-space:nowrap;line-height:1.1}
+:root[data-theme="dark"] .ci-stats b{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-stats b{color:var(--accent)}}
+.ci-stats span{font-size:11px;color:var(--muted);line-height:1.25}
+.ci-log-col{display:grid;gap:10px}
+#ci-log{display:grid;gap:10px}
+.ci-dia{margin:0}
+#ci-log h4{margin:4px 0 0;font-family:var(--f-serif);font-size:15px;font-weight:600;color:var(--wine-ink)}
+#ci-log h4 small{font-family:var(--f-body);font-weight:600;font-size:12px;color:var(--muted)}
+.ci-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ci-act{min-height:42px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--wine);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;line-height:1.15}
+:root[data-theme="dark"] .ci-act{color:var(--wine-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-act{color:var(--wine-ink)}}
+.ci-act .ico{width:16px;height:16px}
+.ci-act.pill{color:var(--uni)}
+.ci-act[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
+.ci-act.pill[aria-pressed="true"]{background:var(--uni);border-color:var(--uni);color:#fff}
+.ci-moods{display:flex;justify-content:space-between;gap:4px}
+.ci-moods button{display:grid;justify-items:center;gap:3px;border:0;background:transparent;padding:0;font-size:10.5px;font-weight:700;color:var(--muted)}
+.ci-moods button span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg)}
+.ci-moods svg{width:36px;height:32px}
+.ci-moods button[aria-pressed="true"] span{background:var(--blush);box-shadow:inset 0 0 0 2px var(--outline)}
+.ci-moods button[aria-pressed="true"]{color:var(--wine-ink)}
+.ci-sint{display:flex;flex-wrap:wrap;gap:6px}
+.ci-sint button{border:1.5px solid var(--line);border-radius:99px;background:var(--surface);padding:5px 12px;font-size:12.5px;font-weight:800;color:var(--wine)}
+:root[data-theme="dark"] .ci-sint button{color:var(--wine-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ci-sint button{color:var(--wine-ink)}}
+.ci-sint button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
+#ci-nota{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-family:var(--f-hand);font-size:20px;line-height:1.2;resize:none;min-height:46px}
+.ci-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px dashed var(--line);padding-top:12px}
+.ci-foot .chk{font-size:13.5px}
+.ci-legal{margin:-4px 0 0;font-size:11.5px;color:var(--muted)}
+@media (max-width:719px){
+  #ciclo{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;border-bottom:0;max-height:92dvh}
+  .ci-sheet{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+  .ci-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ci-log-col{order:-1}
+  .ci-hint{display:none}
+  .ci-big{font-size:25px}
+}
 
 /* Tarjetas: casilla redonda, punto del área y título */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;min-height:44px}
@@ -583,6 +720,7 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
         </div>
         <div class="w-side">
           <div class="modo" id="modo" hidden></div>
+          <div class="box ciclo-card" id="ciclo-card" hidden></div>
           <div class="soon" id="hoy-soon" hidden></div>
           <div class="review-banner" id="review-banner" hidden>
             <div class="rb-in">
@@ -763,6 +901,43 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
   </div>
 </dialog>
 
+<dialog id="ciclo" aria-labelledby="ci-title">
+  <div class="ci-sheet">
+    <div class="ci-head">
+      <h3 id="ci-title"><span class="mi">Mi</span> <span class="script">ciclo</span></h3>
+      <button type="button" class="iconbtn" id="ci-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="ci-grid">
+      <div class="ci-cal-col">
+        <div class="ci-nav">
+          <button type="button" class="iconbtn" id="ci-prev" aria-label="Mes anterior">‹</button>
+          <b id="ci-mes"></b>
+          <button type="button" class="iconbtn" id="ci-next" aria-label="Mes siguiente">›</button>
+          <span class="ci-hint">toca un día para editarlo</span>
+        </div>
+        <div class="ci-cal" id="ci-cal"></div>
+        <div class="ci-leg" aria-hidden="true">
+          <span><i class="sw reg"></i>regla</span><span><i class="sw est"></i>regla estimada</span><span><i class="sw fer"></i>ventana fértil</span>
+          <span><i class="sw ov"></i>ovulación ≈</span><span><span class="ico pill"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="#FFFCF9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h5a4 4 0 0 1 0 8h-5z" fill="currentColor"/></g></svg></span>pastilla</span><span><i class="sw dot"></i>cómo te sentiste</span>
+        </div>
+        <div class="ci-stats" id="ci-stats"></div>
+      </div>
+      <div class="ci-log-col">
+        <div id="ci-log"></div>
+        <label class="sr" for="ci-nota">Nota del día</label>
+        <textarea id="ci-nota" rows="2" placeholder="Una notita si quieres…"></textarea>
+      </div>
+    </div>
+    <div class="ci-foot">
+      <label class="chk"><input type="checkbox" id="ci-opt-semana"> Gotita en la Semana</label>
+      <label class="chk"><input type="checkbox" id="ci-opt-discreto"> Modo discreto</label>
+      <span class="spacer"></span>
+      <button type="button" class="primary" id="ci-ok">Listo ♡</button>
+    </div>
+    <p class="ci-legal">Es un cálculo para acompañarte, no un método anticonceptivo ni un diagnóstico. Solo tú lo ves.</p>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button type="button" id="toast-undo" hidden>Deshacer</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -937,8 +1112,10 @@ async function loadAll() {
   await flushOutbox();
   if (outbox.length) { syncStatus(); return; } // sigue sin internet: se muestra la copia local
   const desde = addDays(todayKey(), -ARCHIVO_DIAS);
-  const { data, error } = await sb.from("tareas").select("*")
-    .or(`hecho.eq.false,dia.gte.${desde},sub.in.(${HABITOS.map((h) => h.sub).join(",")})`);
+  const [{ data, error }] = await Promise.all([
+    sb.from("tareas").select("*").or(`hecho.eq.false,dia.gte.${desde},sub.in.(${HABITOS.map((h) => h.sub).join(",")})`),
+    loadCiclo(),
+  ]);
   if (error) {
     if (loaded) syncStatus(true);
     else setStatus("No se pudieron cargar tus pendientes. Revisa tu conexión.", true);
@@ -1050,6 +1227,7 @@ const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringi
 let outbox = readJSON(OUTBOX_KEY, []);
 let flushing = false;
 function runOp(op) {
+  if (op.table === "ciclo") return cicloOp(op);
   if (op.op === "update") return run(sb.from("tareas").update(toRow(op.data)).eq("id", op.id));
   // upsert: si el envío se repite tras un corte, no se duplica
   if (op.op === "insert") return run(sb.from("tareas").upsert({ id: op.id, ...toRow(op.data) }));
@@ -1093,12 +1271,13 @@ let cacheTimer;
 function saveCacheSoon() {
   if (DEMO || !session || !loaded) return;
   clearTimeout(cacheTimer);
-  cacheTimer = setTimeout(() => writeJSON(CACHE_KEY, { user: session.user?.id, tasks: [...tasks] }), 500);
+  cacheTimer = setTimeout(() => writeJSON(CACHE_KEY, { user: session.user?.id, tasks: [...tasks], ciclo: cicloEstado === "ok" ? [...ciclo] : null }), 500);
 }
 function loadCache() {
   const c = readJSON(CACHE_KEY, null);
   if (!c || c.user !== session?.user?.id || !Array.isArray(c.tasks)) return false;
   tasks = new Map(c.tasks);
+  if (Array.isArray(c.ciclo)) { ciclo = new Map(c.ciclo); cicloEstado = "ok"; }
   loaded = true;
   return true;
 }
@@ -1107,6 +1286,7 @@ window.addEventListener("offline", () => syncStatus());
 
 function handleWriteError(e) {
   // Sin la columna "foco" en Supabase, "tus 3 de hoy" no se pueden guardar.
+  if (/ciclo/.test(String(e?.message || ""))) { cicloEstado = "falta-sql"; setStatus("Falta un paso en Supabase: corre supabase/ciclo.sql para guardar tu ciclo.", true); return; }
   if (String(e?.message || "").includes("foco")) setStatus("Falta un paso en Supabase: corre el SQL de «tus 3 de hoy» (columna foco).", true);
   else if (String(e?.message || "").includes("checklist")) setStatus("Falta un paso en Supabase: corre el SQL de la checklist (columna checklist).", true);
   else if (String(e?.message || "").includes("orden")) setStatus("Falta un paso en Supabase: corre el SQL para ordenar tareas (columna orden).", true);
@@ -1145,6 +1325,359 @@ function setStatus(msg, warn) {
   const s = $("status");
   s.textContent = msg || ""; s.hidden = !msg; s.classList.toggle("warn", !!warn);
 }
+
+// ---------- tu ciclo ----------
+// Un registro por día (solo los días con algo): regla, manchado, pastilla de emergencia, ánimo, síntomas y nota.
+// Las fechas se calculan con tus propias reglas: promedio de tus últimos 6 ciclos (28 días mientras aprende),
+// ovulación ≈ 14 días antes de la siguiente regla y ventana fértil = 5 días antes y el día de ovulación.
+let ciclo = new Map(); // "YYYY-MM-DD" → { regla, manchado, pastilla, animo, sintomas, nota }
+let cicloEstado = "cargando"; // "ok" | "falta-sql" | "cargando"
+const CICLO_VACIO = { regla: false, manchado: false, pastilla: false, animo: null, sintomas: [], nota: "" };
+const cicloFromRow = (r) => ({ regla: !!r.regla, manchado: !!r.manchado, pastilla: !!r.pastilla, animo: r.animo || null, sintomas: Array.isArray(r.sintomas) ? r.sintomas : [], nota: r.nota || "" });
+const cicloVacio = (c) => !c.regla && !c.manchado && !c.pastilla && !c.animo && !c.sintomas.length && !c.nota;
+const CICLO_DIAS_ATRAS = 400; // ~13 meses: alcanza para el promedio de 6 ciclos y el historial del calendario
+
+async function loadCiclo() {
+  if (DEMO || !session) return;
+  const { data, error } = await sb.from("ciclo").select("dia, regla, manchado, pastilla, animo, sintomas, nota")
+    .gte("dia", addDays(todayKey(), -CICLO_DIAS_ATRAS));
+  if (error) {
+    // Sin la tabla en Supabase la tarjeta explica qué falta; si es la red, se queda la copia local.
+    if (["42P01", "PGRST205", "PGRST204"].includes(error.code) || /ciclo/.test(error.message || "")) cicloEstado = "falta-sql";
+    return;
+  }
+  ciclo = new Map(data.map((r) => [r.dia, cicloFromRow(r)]));
+  cicloEstado = "ok";
+  // Canal aparte: si la tabla aún no existiera, no afecta los avisos de los pendientes.
+  if (!cicloChannel) cicloChannel = sb.channel("ciclo-cambios")
+    .on("postgres_changes", { event: "*", schema: "public", table: "ciclo" }, scheduleRefetch).subscribe();
+}
+let cicloChannel = null;
+
+// Cambia varios días a la vez y guarda cada uno (o lo borra si quedó vacío).
+function setCiclo(cambios) {
+  for (const [dk, c] of Object.entries(cambios)) {
+    const next = { ...CICLO_VACIO, ...(ciclo.get(dk) || {}), ...c };
+    const vacio = cicloVacio(next);
+    if (vacio) ciclo.delete(dk); else ciclo.set(dk, next);
+    sendOp({ table: "ciclo", op: vacio ? "delete" : "upsert", id: "ciclo:" + dk, dia: dk, data: vacio ? null : next });
+  }
+  render();
+}
+function cicloOp(op) {
+  if (op.op === "delete") return run(sb.from("ciclo").delete().eq("dia", op.dia));
+  const { regla, manchado, pastilla, animo, sintomas, nota } = op.data;
+  return run(sb.from("ciclo").upsert(
+    { user_id: session.user.id, dia: op.dia, regla, manchado, pastilla, animo, sintomas, nota: nota || null, actualizado: new Date().toISOString() },
+    { onConflict: "user_id,dia" }));
+}
+
+const CICLO_OPC_KEY = "mi-semana-ciclo-opciones";
+const cicloOpc = () => ({ discreto: false, semana: false, ...readJSON(CICLO_OPC_KEY, {}) });
+
+// Todo lo que se sabe y se estima del ciclo a partir de lo que registraste.
+function cicloCalc(today) {
+  const dias = [...ciclo.keys()].sort();
+  // Una regla = días seguidos con regla (un día sin marcar en medio no la corta).
+  const reglas = [];
+  for (const d of dias.filter((k) => ciclo.get(k).regla)) {
+    const last = reglas[reglas.length - 1];
+    if (last && daysBetween(last.fin, d) <= 2) last.fin = d; else reglas.push({ inicio: d, fin: d });
+  }
+  const pastillas = dias.filter((k) => ciclo.get(k).pastilla);
+  const conPastilla = (a, b) => pastillas.some((p) => p >= a && p < b);
+  // Largo de cada ciclo; no cuentan los que tuvieron pastilla de emergencia ni los que parecen registro incompleto.
+  const largos = [];
+  for (let i = 1; i < reglas.length; i++) {
+    const n = daysBetween(reglas[i - 1].inicio, reglas[i].inicio);
+    if (n < 18 || n > 60 || conPastilla(reglas[i - 1].inicio, reglas[i].inicio)) continue;
+    largos.push(n);
+  }
+  const ult = largos.slice(-6);
+  const media = (xs) => Math.round(xs.reduce((a, b) => a + b, 0) / xs.length);
+  const prom = ult.length ? media(ult) : 28;
+  const duras = reglas.filter((r) => r.fin < today).slice(-6).map((r) => daysBetween(r.inicio, r.fin) + 1);
+  const dura = duras.length ? Math.min(10, media(duras)) : 5;
+  const irregular = ult.length >= 3 && Math.max(...ult) - Math.min(...ult) > 7;
+  const base = { reglas, pastillas, largos: ult, prom, dura, irregular, aprendiendo: !ult.length };
+  const ultima = [...reglas].reverse().find((r) => r.inicio <= today);
+  if (!ultima) {
+    const pastilla = [...pastillas].reverse().find((p) => p <= today && daysBetween(p, today) <= 35) || null;
+    return { ...base, sinDatos: true, pastilla };
+  }
+  const siguiente = addDays(ultima.inicio, prom);
+  const ovulacion = addDays(siguiente, -14);
+  const pastilla = [...pastillas].reverse().find((p) => p >= ultima.inicio && p <= today) || null;
+  return {
+    ...base, ultima, siguiente, ovulacion,
+    fertilIni: addDays(ovulacion, -5), fertilFin: addDays(ovulacion, 1),
+    diaCiclo: daysBetween(ultima.inicio, today) + 1,
+    enRegla: today <= ultima.fin,
+    falta: daysBetween(today, siguiente),
+    rango: irregular ? [addDays(ultima.inicio, Math.min(...ult)), addDays(ultima.inicio, Math.max(...ult))] : null,
+    pastilla, limitePrueba: pastilla ? addDays(siguiente, 7) : null,
+  };
+}
+// La regla (si hay) a la que pertenece un día.
+const reglaDe = (c, dk) => c.reglas.find((r) => r.inicio <= dk && dk <= r.fin) || null;
+
+function cicloFase(c, today) {
+  if (c.enRegla) return { label: "regla", tip: "date chance de ir más lento; calorcito y agüita ayudan" };
+  if (c.falta < 0) return { label: "retraso", tip: "pasa con estrés, viajes o cambios de rutina" };
+  if (today >= c.fertilIni && today <= c.fertilFin)
+    return { label: today === c.ovulacion ? "ovulación (estimada)" : "ventana fértil (estimada)", tip: "es un cálculo, no un método anticonceptivo" };
+  if (today < c.fertilIni) return { label: "fase folicular", tip: "suele subir la energía" };
+  return { label: "fase lútea", tip: "es normal sentirte más sensible o con antojos" };
+}
+
+const fechaCorta = (dk) => `${parseKey(dk).getDate()} de ${MESES[parseKey(dk).getMonth()]}`;
+const fechaLarga = (dk) => `${DIAS_L[weekday(dk)]} ${parseKey(dk).getDate()} de ${MESES_L[parseKey(dk).getMonth()]}`;
+
+function cicloTitulo(c, today) {
+  if (c.enRegla) {
+    const n = daysBetween(c.ultima.inicio, today) + 1;
+    return [`Día ${n} de tu regla`, c.ultima.fin > today ? `La marqué hasta el ${fechaCorta(c.ultima.fin)}. Si termina antes, toca «Ya terminó».` : "Si sigue mañana, toca «Sigue mi regla»."];
+  }
+  const f = c.falta;
+  const llega = c.rango ? `Llegaría entre el ${fechaCorta(c.rango[0])} y el ${fechaCorta(c.rango[1])}` : `Tu regla llegaría alrededor del <b>${fechaLarga(c.siguiente)}</b>`;
+  if (f < 0) {
+    const r = -f;
+    return [`Llevas ${r} ${r === 1 ? "día" : "días"} de retraso`,
+      r >= 7 ? "Si hay posibilidad de embarazo, una prueba te saca de dudas ♡" : "Pasa con estrés, viajes o cambios. Sin alarmas ♡"];
+  }
+  if (f === 0) return ["Hoy es tu día estimado", "Cuando llegue, toca «Me bajó» y ajusto lo demás."];
+  if (f === 1) return ["Podría bajarte mañana", "Ten a la mano lo tuyo ♡"];
+  if (f <= 3) return [`Podría bajarte en ${f} días`, "Ten a la mano lo tuyo y date chance de ir más lento ♡"];
+  if (f >= 6 && f <= 8) return ["Te falta ~1 semana", llega];
+  return [`Faltan ${f} días`, llega];
+}
+
+const GOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.5 5 15a7 7 0 0 0 14 0c0-4.5-7-12.5-7-12.5z" fill="currentColor"/></svg>';
+const PASTILLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="#FFFCF9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h5a4 4 0 0 1 0 8h-5z" fill="currentColor"/></g></svg>';
+const CARA = "M6 22C6 12 9 8 11 7L10 1L17 5C19 4.5 21 4.5 23 5L30 1L29 7C31 8 34 12 34 22C34 30 28 34 20 34C12 34 6 30 6 22Z";
+const ANIMOS = {
+  feliz: '<path d="M13 20q2-3 4 0M23 20q2-3 4 0" fill="none" stroke="#2A1A1C" stroke-width="1.6" stroke-linecap="round"/><path d="M17 25q1.5 2 3 0q1.5 2 3 0" fill="none" stroke="#2A1A1C" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="11" cy="25" rx="2.6" ry="1.6" fill="#F6B3AE"/><ellipse cx="29" cy="25" rx="2.6" ry="1.6" fill="#F6B3AE"/>',
+  tranqui: '<path d="M13 19q2 2 4 0M23 19q2 2 4 0" fill="none" stroke="#2A1A1C" stroke-width="1.6" stroke-linecap="round"/><path d="M18 25q2 1.6 4 0" fill="none" stroke="#2A1A1C" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="11" cy="24" rx="2.6" ry="1.6" fill="#F6B3AE"/><ellipse cx="29" cy="24" rx="2.6" ry="1.6" fill="#F6B3AE"/>',
+  meh: '<circle cx="15" cy="19" r="1.9" fill="#2A1A1C"/><circle cx="25" cy="19" r="1.9" fill="#2A1A1C"/><path d="M17 26h6" stroke="#2A1A1C" stroke-width="1.5" stroke-linecap="round"/>',
+  sensible: '<circle cx="15" cy="19" r="1.9" fill="#2A1A1C"/><circle cx="25" cy="19" r="1.9" fill="#2A1A1C"/><path d="M26.5 22c0 0-1.6 2.2-1.6 3.1a1.6 1.6 0 0 0 3.2 0c0-.9-1.6-3.1-1.6-3.1z" fill="#8CB8D8"/><path d="M17 27q3-2.4 6 0" fill="none" stroke="#2A1A1C" stroke-width="1.4" stroke-linecap="round"/>',
+  cansada: '<path d="M13 19.5h4M23 19.5h4" stroke="#2A1A1C" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20" cy="26" rx="1.6" ry="1.9" fill="none" stroke="#2A1A1C" stroke-width="1.3"/><text x="30" y="9" font-family="sans-serif" font-size="7" font-weight="700" fill="#6E1423">z</text>',
+};
+const carita = (k) => `<svg viewBox="0 0 40 36" aria-hidden="true"><path d="${CARA}" fill="#FFFDF9"/><path d="M10 1L11 8.5L17 5Z" fill="#E8893A"/><path d="M30 1L29 8.5L23 5Z" fill="#2A1A1C"/><path d="${CARA}" fill="none" stroke="#2A1A1C" stroke-width="1.6" stroke-linejoin="round"/>${ANIMOS[k]}</svg>`;
+const SINTOMAS = ["Cólicos", "Hinchazón", "Antojos", "Dolor de cabeza", "Acné", "Sin energía", "Senos sensibles"];
+
+// Línea del ciclo: un segmento por día, de tu último día 1 hasta la regla estimada.
+function cicloLinea(c, today) {
+  const total = Math.max(c.prom, c.diaCiclo);
+  const ov = daysBetween(c.ultima.inicio, c.ovulacion) + 1;
+  const segs = [];
+  for (let d = 1; d <= total; d++) {
+    const dk = addDays(c.ultima.inicio, d - 1);
+    let cls = dk <= c.ultima.fin ? "reg" : d === ov ? "ov" : dk >= c.fertilIni && dk <= c.fertilFin ? "fer" : "";
+    if (dk === today) cls = "hoy";
+    else if (dk > today) cls += " fut";
+    segs.push(`<i class="${cls}"></i>`);
+  }
+  const at = (d) => `left:calc(100% * ${(d - 0.5) / total})`;
+  const pastilla = c.pastilla ? `<span class="ci-pill-mk" style="${at(daysBetween(c.ultima.inicio, c.pastilla) + 1)}" title="Pastilla del ${fechaCorta(c.pastilla)}">${PASTILLA}</span>` : "";
+  const cerca = (a, b) => Math.abs(a - b) < 6;
+  const labels = [`<span style="left:0">${fechaCorta(c.ultima.inicio)}</span>`];
+  if (!cerca(ov, c.diaCiclo) && ov > 4 && ov < total - 4) labels.push(`<span class="ov" style="${at(ov)};transform:translateX(-50%)">ovulación ≈ ${fechaCorta(c.ovulacion)}</span>`);
+  if (c.diaCiclo > 4 && c.diaCiclo < total - 7) labels.push(`<span class="hoy" style="${at(c.diaCiclo)};transform:translateX(-50%)">hoy</span>`);
+  labels.push(`<span class="sig" style="right:0">≈ ${fechaCorta(c.siguiente)}</span>`);
+  return `<div class="ci-line" aria-hidden="true">${segs.join("")}${pastilla}</div><div class="ci-labels" aria-hidden="true">${labels.join("")}</div>`;
+}
+
+function renderCicloCard(today) {
+  const box = $("ciclo-card");
+  box.hidden = !loaded || (!DEMO && cicloEstado === "cargando");
+  if (box.hidden) return;
+  const opc = cicloOpc();
+  box.classList.toggle("discreto", opc.discreto);
+  if (cicloEstado === "falta-sql") {
+    box.innerHTML = `<h2 class="w-title">Tu ciclo ♡</h2><p class="ci-sub">Falta un paso: corre <b>supabase/ciclo.sql</b> en Supabase (SQL Editor) para poder guardar tu ciclo.</p>`;
+    return;
+  }
+  const c = cicloCalc(today);
+  if (opc.discreto) {
+    box.innerHTML = `<button type="button" class="ci-mini" data-act="ciclo" aria-label="Abrir mi ciclo"><span class="ico">${GOTA}</span>${c.sinDatos ? "mi ciclo" : `día ${c.diaCiclo}`} ♡</button>`;
+    return;
+  }
+  const peek = '<img class="peek" src="img/gata-calica-cara.svg" alt="">';
+  const tomaste = (p) => `<div class="ci-pastilla"><span class="ico">${PASTILLA}</span><div><b>Pastilla del ${fechaCorta(p)}.</b> Tu regla puede adelantarse o atrasarse hasta una semana, y un manchado ligero es normal.${c.limitePrueba ? ` Si no llega antes del <b>${fechaCorta(c.limitePrueba)}</b>, haz una prueba para salir de dudas.` : ""}</div></div>`;
+  if (c.sinDatos) {
+    box.innerHTML = `${peek}<h2 class="w-title">Tu ciclo ♡</h2>
+      <p class="ci-big">¿Cuándo te bajó la última vez?</p>
+      <p class="ci-sub">Márcalo en el calendario y empiezo a calcular. Con dos reglas ya conozco tu ritmo.</p>
+      ${c.pastilla ? tomaste(c.pastilla) : ""}
+      <div class="ci-btns"><button type="button" class="primary" data-act="ciclo-hoy"><span class="ico">${GOTA}</span>Me bajó hoy</button><button type="button" class="ghost" data-act="ciclo">Abrir calendario</button></div>`;
+    return;
+  }
+  const [titulo, sub] = cicloTitulo(c, today);
+  const fase = cicloFase(c, today);
+  const ayer = ciclo.get(addDays(today, -1))?.regla;
+  const principal = c.enRegla
+    ? (c.ultima.fin > today ? `<button type="button" class="primary" data-act="ciclo-termino">Ya terminó</button>` : "")
+    : `<button type="button" class="primary" data-act="ciclo-hoy"><span class="ico">${GOTA}</span>${ayer ? "Sigue mi regla" : "Me bajó hoy"}</button>`;
+  box.innerHTML = `${peek}<h2 class="w-title">Tu ciclo ♡ <span class="cap" style="margin-left:auto">día ${c.diaCiclo}${c.falta >= 0 ? ` de ~${c.prom}` : ""}</span></h2>
+    <p class="ci-big">${titulo}</p>
+    <p class="ci-sub">${sub}</p>
+    ${cicloLinea(c, today)}
+    <p class="ci-fase"><span>${fase.label}</span>${fase.tip}</p>
+    ${c.pastilla ? tomaste(c.pastilla) : ""}
+    <div class="ci-btns">${principal}<button type="button" class="ghost" data-act="ciclo">¿Cómo estás?</button></div>`;
+}
+
+// Gotita en la Semana: regla registrada o estimada (solo si lo activas).
+function cicloGota(c, dk, today) {
+  if (ciclo.get(dk)?.regla) return "real";
+  if (!c || c.sinDatos || dk < today) return null;
+  for (let k = 0; k < 3; k++) {
+    const ini = addDays(c.siguiente, k * c.prom);
+    if (dk >= ini && dk < addDays(ini, c.dura) && dk > c.ultima.fin) return "estimada";
+  }
+  return null;
+}
+
+// ----- hoja «Mi ciclo» -----
+let ciSel = null; // día que estás editando
+let ciMes = null; // primer día del mes que se ve
+function openCiclo(dk) {
+  const today = todayKey();
+  ciSel = dk || today;
+  ciMes = ciSel.slice(0, 8) + "01";
+  const opc = cicloOpc();
+  $("ci-opt-semana").checked = opc.semana;
+  $("ci-opt-discreto").checked = opc.discreto;
+  renderCicloSheet(true);
+  if (!$("ciclo").open) $("ciclo").showModal();
+}
+
+function renderCicloSheet(cambioDia) {
+  const today = todayKey();
+  const c = cicloCalc(today);
+  // Ventanas fértiles y reglas estimadas: las de ciclos pasados (con la regla que sí llegó) y las que vienen.
+  const ventanas = [];
+  for (let i = 1; i < c.reglas.length; i++) ventanas.push(addDays(c.reglas[i].inicio, -14));
+  const estimadas = [];
+  if (!c.sinDatos) for (let k = 0; k < 4; k++) {
+    const ini = addDays(c.siguiente, k * c.prom);
+    ventanas.push(addDays(ini, -14));
+    estimadas.push(ini);
+  }
+  const enVentana = (dk) => ventanas.some((ov) => dk >= addDays(ov, -5) && dk <= addDays(ov, 1));
+  const esOv = (dk) => ventanas.includes(dk);
+  const esEstimada = (dk) => !ciclo.get(dk)?.regla && dk > today && estimadas.some((ini) => dk >= ini && dk < addDays(ini, c.dura)) && (!c.ultima || dk > c.ultima.fin);
+
+  const m = parseKey(ciMes);
+  $("ci-mes").textContent = `${MESES_L[m.getMonth()][0].toUpperCase()}${MESES_L[m.getMonth()].slice(1)} ${m.getFullYear()}`;
+  const ultimo = keyOf(new Date(m.getFullYear(), m.getMonth() + 1, 0));
+  let html = DIAS.map((d) => `<span class="ci-dow">${d[0]}</span>`).join("");
+  for (let dk = mondayOf(ciMes); dk <= addDays(mondayOf(ultimo), 6); dk = addDays(dk, 1)) {
+    const r = ciclo.get(dk);
+    const cls = [dk.slice(0, 7) !== ciMes.slice(0, 7) ? "out" : "",
+      r?.regla ? "reg" : esEstimada(dk) ? "est" : esOv(dk) ? "ov" : enVentana(dk) ? "fer" : "",
+      dk === today ? "hoy" : "", dk === ciSel ? "sel" : ""].filter(Boolean).join(" ");
+    const marcas = (r?.animo ? `<i class="mood m-${r.animo}"></i>` : "") +
+      (r?.pastilla ? `<span class="mk-pill">${PASTILLA}</span>` : "") +
+      (r?.manchado && !r.regla ? '<span class="mk-man"></span>' : "");
+    html += `<button type="button" class="${cls}" data-ci-dia="${dk}" ${dk > today ? "disabled" : ""} aria-label="${fechaLarga(dk)}${r?.regla ? ", regla" : ""}" aria-pressed="${dk === ciSel}">${parseKey(dk).getDate()}${marcas}</button>`;
+  }
+  $("ci-cal").innerHTML = html;
+  const st = (n, t) => `<div><b>${n}</b><span>${t}</span></div>`;
+  $("ci-stats").innerHTML =
+    st(`${c.prom} días`, c.aprendiendo ? "uso 28 mientras aprendo tu ritmo" : "tu ciclo promedio") +
+    st(`${c.dura} días`, "te dura la regla") +
+    st(c.largos.length ? c.largos.slice(-3).join(" · ") : "—", "tus últimos ciclos");
+
+  // Registro del día elegido
+  const r = { ...CICLO_VACIO, ...(ciclo.get(ciSel) || {}) };
+  const regla = reglaDe(c, ciSel);
+  const dia = ciSel === today ? `Hoy · ${fechaLarga(ciSel)}` : ciSel === addDays(today, -1) ? `Ayer · ${fechaLarga(ciSel)}` : fechaLarga(ciSel);
+  const act = (key, label, on, extra = "") => `<button type="button" class="ci-act${extra}" data-ci="${key}" aria-pressed="${on}">${label}</button>`;
+  $("ci-log").innerHTML = `<p class="cap ci-dia">${dia}</p>
+    <div class="ci-acts">
+      ${act("regla", `<span class="ico">${GOTA}</span>${r.regla ? "Me bajó ✓" : "Me bajó"}`, r.regla)}
+      ${act("manchado", "Manchado", r.manchado)}
+      ${regla && regla.fin > ciSel ? act("termino", "Ya terminó", false) : ""}
+      ${act("pastilla", `<span class="ico">${PASTILLA}</span>Pastilla de emergencia`, r.pastilla, " pill")}
+    </div>
+    <h4>¿Cómo te sientes?</h4>
+    <div class="ci-moods">${Object.keys(ANIMOS).map((k) => `<button type="button" data-ci-animo="${k}" aria-pressed="${r.animo === k}"><span>${carita(k)}</span>${k}</button>`).join("")}</div>
+    <h4>¿Algo más? <small>· opcional</small></h4>
+    <div class="ci-sint">${SINTOMAS.map((s) => `<button type="button" data-ci-sint="${esc(s)}" aria-pressed="${r.sintomas.includes(s)}">${s}</button>`).join("")}</div>`;
+  if (cambioDia || document.activeElement !== $("ci-nota")) $("ci-nota").value = r.nota;
+}
+
+// Me bajó: si es el primer día, se llena sola por tus días de siempre; si ya era regla, se quita desde ese día.
+function cicloRegla(dk) {
+  const today = todayKey();
+  const c = cicloCalc(today);
+  const antes = {};
+  const guarda = (k) => { if (!(k in antes)) antes[k] = { ...CICLO_VACIO, ...(ciclo.get(k) || {}) }; };
+  const cambios = {};
+  const r = reglaDe(c, dk);
+  if (ciclo.get(dk)?.regla && r) {
+    for (let k = dk; k <= r.fin; k = addDays(k, 1)) if (ciclo.get(k)?.regla) { guarda(k); cambios[k] = { regla: false }; }
+    setCiclo(cambios);
+    toast(dk === r.inicio ? "Quité esa regla" : `Tu regla quedó hasta el ${fechaCorta(addDays(dk, -1))}`, () => setCiclo(antes));
+    return;
+  }
+  const sigue = [1, 2].some((n) => ciclo.get(addDays(dk, -n))?.regla);
+  if (sigue) {
+    const prev = reglaDe(c, addDays(dk, -1)) || reglaDe(c, addDays(dk, -2));
+    for (let k = addDays(prev.fin, 1); k <= dk; k = addDays(k, 1)) { guarda(k); cambios[k] = { regla: true }; }
+    setCiclo(cambios);
+    toast("Anotado: tu regla sigue ♡", () => setCiclo(antes));
+    return;
+  }
+  const fin = addDays(dk, c.dura - 1);
+  for (let k = dk; k <= fin; k = addDays(k, 1)) { guarda(k); cambios[k] = { regla: true }; }
+  setCiclo(cambios);
+  toast(`Anoté tu regla del ${fechaCorta(dk)} al ${fechaCorta(fin)}; ajústala si hace falta`, () => setCiclo(antes));
+}
+// Ya terminó: ese día fue el último; se quitan los que se habían llenado después.
+function cicloTermino(dk) {
+  const r = reglaDe(cicloCalc(todayKey()), dk);
+  if (!r) return;
+  const antes = {}, cambios = {};
+  for (let k = addDays(dk, 1); k <= r.fin; k = addDays(k, 1)) if (ciclo.get(k)?.regla) { antes[k] = { ...CICLO_VACIO, ...ciclo.get(k) }; cambios[k] = { regla: false }; }
+  setCiclo(cambios);
+  toast(`Listo: tu regla duró hasta el ${fechaCorta(dk)}`, () => setCiclo(antes));
+}
+
+$("ciclo").addEventListener("click", (e) => {
+  const diaBtn = e.target.closest("[data-ci-dia]");
+  if (diaBtn) {
+    ciSel = diaBtn.dataset.ciDia;
+    if (ciSel.slice(0, 7) !== ciMes.slice(0, 7)) ciMes = ciSel.slice(0, 8) + "01";
+    renderCicloSheet(true); return;
+  }
+  const r = { ...CICLO_VACIO, ...(ciclo.get(ciSel) || {}) };
+  const act = e.target.closest("[data-ci]")?.dataset.ci;
+  if (act === "regla") return cicloRegla(ciSel);
+  if (act === "termino") return cicloTermino(ciSel);
+  if (act === "manchado") return setCiclo({ [ciSel]: { manchado: !r.manchado } });
+  if (act === "pastilla") {
+    setCiclo({ [ciSel]: { pastilla: !r.pastilla } });
+    if (!r.pastilla) toast("Anotada. Tu regla puede moverse hasta una semana; ese ciclo no cuenta para tu promedio ♡", null, 6000);
+    return;
+  }
+  const animo = e.target.closest("[data-ci-animo]")?.dataset.ciAnimo;
+  if (animo) return setCiclo({ [ciSel]: { animo: r.animo === animo ? null : animo } });
+  const s = e.target.closest("[data-ci-sint]")?.dataset.ciSint;
+  if (s) return setCiclo({ [ciSel]: { sintomas: r.sintomas.includes(s) ? r.sintomas.filter((x) => x !== s) : [...r.sintomas, s] } });
+  if (e.target.closest("#ci-prev")) { const d = parseKey(ciMes); ciMes = keyOf(new Date(d.getFullYear(), d.getMonth() - 1, 1)); renderCicloSheet(); return; }
+  if (e.target.closest("#ci-next")) { const d = parseKey(ciMes); ciMes = keyOf(new Date(d.getFullYear(), d.getMonth() + 1, 1)); renderCicloSheet(); return; }
+  if (e.target.closest("#ci-ok, #ci-close") || e.target === $("ciclo")) $("ciclo").close();
+});
+$("ci-nota").addEventListener("change", (e) => {
+  const nota = e.target.value.trim();
+  if (nota !== (ciclo.get(ciSel)?.nota || "")) setCiclo({ [ciSel]: { nota } });
+});
+["semana", "discreto"].forEach((k) => $("ci-opt-" + k).addEventListener("change", (e) => {
+  writeJSON(CICLO_OPC_KEY, { ...cicloOpc(), [k]: e.target.checked });
+  render();
+}));
 
 // ---------- render ----------
 function decorate() {
@@ -1380,6 +1913,8 @@ function render() {
   renderModo(today);
   renderExercise(list, today);
   renderSemanaStats(tareas, today);
+  renderCicloCard(today);
+  if ($("ciclo").open) renderCicloSheet();
 
   // Se acerca: obligatorios de los próximos 7 días, para verlos venir
   const limite = addDays(today, 7);
@@ -1414,6 +1949,7 @@ function render() {
 
   const head = (g, items) =>
     `<div class="group-head"><i class="dotc a-${g.key}"></i>${g.label}<span>${items.filter((t) => t.hecho).length}/${items.length}</span></div>`;
+  $("hoy-list").classList.toggle("cols", resto.length >= 5); // dos columnas solo cuando hay bastante
   $("hoy-list").innerHTML = !loaded ? emptyBox("img/teacup_without_handle_flat.svg", "Cargando…")
     : resto.length ? GRUPOS.map((g) => {
         const items = resto.filter((t) => groupKey(t) === g.key);
@@ -1435,6 +1971,7 @@ function render() {
   const isThisWeek = weekStart === mondayOf(today);
   let html = "";
   let shown = 0;
+  const gotas = cicloOpc().semana && (DEMO || cicloEstado === "ok") ? cicloCalc(today) : null;
   for (let i = 0; i < 7; i++) {
     const dk = addDays(weekStart, i);
     if (isThisWeek && dk < today) continue;
@@ -1449,6 +1986,7 @@ function render() {
     html += `<div class="day${cls}" data-drop="${dk}">
       <div class="day-head">
         <span class="dn">${DIAS[i]}</span><span class="dd">${parseKey(dk).getDate()}</span>
+        ${gotas && cicloGota(gotas, dk, today) ? `<span class="ci-gota ${cicloGota(gotas, dk, today)}" title="${cicloGota(gotas, dk, today) === "real" ? "Regla" : "Regla estimada"}">${GOTA}</span>` : ""}
         ${dk === today ? '<span class="tag">Hoy</span>' : ""}
         ${count}
         <button class="add" data-act="addday" data-day="${dk}" aria-label="Agregar al ${DIAS_L[i]}">+</button>
@@ -1643,6 +2181,9 @@ document.addEventListener("click", (e) => {
     case "plan": openPlan(); break;
     case "modo": openPlan("modo"); break;
     case "review": openReview(); break;
+    case "ciclo": openCiclo(); break;
+    case "ciclo-hoy": cicloRegla(todayKey()); break;
+    case "ciclo-termino": cicloTermino(todayKey()); break;
   }
 });
 
@@ -2338,10 +2879,12 @@ function applySession(s) {
   if (s && !had) { loadCache(); render(); syncStatus(); loadAll(); subscribe(); } // primero la copia local, luego lo de Supabase
   if (!s) {
     tasks = new Map(); loaded = false;
+    ciclo = new Map(); cicloEstado = "cargando";
     // Al salir se borra lo guardado en este dispositivo.
     outbox = [];
     try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(OUTBOX_KEY); } catch (e) {}
     if (channel) { sb.removeChannel(channel); channel = null; }
+    if (cicloChannel) { sb.removeChannel(cicloChannel); cicloChannel = null; }
   }
 }
 
@@ -2468,6 +3011,14 @@ if (DEMO) {
   // Historial de hábitos de los últimos días para ver rachas y puntitos.
   [[1, ""], [2, "Hoy fue descanso 🌙"], [3, ""], [4, ""]]
     .forEach(([n, nota], i) => tasks.set("demoh" + i, { titulo: "Hacer ejercicio", area: "casa", sub: "Ejercicio", dia: addDays(t0, -n), hecho: true, hechaEn: addDays(t0, -n), repite: [], obligatorio: false, nota, creada: hace(6) }));
+  // Ciclo de ejemplo: regla hace 22 días, ciclos de 28, 30 y 29 días y pastilla a mitad del ciclo actual.
+  const r0 = addDays(t0, -22), r1 = addDays(r0, -29), r2 = addDays(r1, -30), r3 = addDays(r2, -28);
+  [[r0, 5], [r1, 6], [r2, 5], [r3, 5]].forEach(([ini, n]) => { for (let i = 0; i < n; i++) ciclo.set(addDays(ini, i), { ...CICLO_VACIO, regla: true }); });
+  const animos = ["tranqui", "feliz", "feliz", "meh", "sensible", "tranqui", "feliz", "cansada", "meh", "tranqui", "sensible", "cansada", "sensible"];
+  animos.forEach((a, i) => { const dk = addDays(t0, -13 + i); ciclo.set(dk, { ...CICLO_VACIO, ...(ciclo.get(dk) || {}), animo: a }); });
+  ciclo.set(addDays(t0, -8), { ...CICLO_VACIO, ...ciclo.get(addDays(t0, -8)), pastilla: true });
+  ciclo.set(addDays(t0, -1), { ...CICLO_VACIO, ...ciclo.get(addDays(t0, -1)), sintomas: ["Antojos"] });
+  cicloEstado = "ok";
   loaded = true;
   setStatus("");
   $("login").hidden = true; $("app").hidden = false;
@@ -2476,6 +3027,7 @@ if (DEMO) {
   if (location.hash === "#demo-plan") openPlan();
   if (location.hash === "#demo") maybeAskPlan(); // entre semana pregunta el modo del día, como en la app
   if (location.hash === "#demo-revision") openReview();
+  if (location.hash === "#demo-ciclo") openCiclo();
 }
 </script>
 </body>
