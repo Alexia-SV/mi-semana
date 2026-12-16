@@ -67,20 +67,105 @@ export function habito(h: (typeof HABITOS)[number], filas: FilaHabito[], hoy: st
   return { key: h.key, nombre: h.nombre, hoy: estado(hoy), racha, unidad: h.unidad[racha === 1 ? 0 : 1], historial };
 }
 
+// Tus categorías (Mi Semana → Ajustes). Si aún no hay nada guardado, las de siempre.
+export type Cat = { key: string; label: string; color: string; subs: { n: string; c?: string }[] };
+export const CAT_BASE: Cat[] = [
+  { key: "trabajo", label: "Trabajo", color: "#C9732E", subs: [
+    { n: "CoCloset", c: "#D9534F" }, { n: "Simcha", c: "#2E8B7A" }, { n: "What We Gonna Do", c: "#7B5EA7" }, { n: "General", c: "#C9A227" }] },
+  { key: "uni", label: "Titulación", color: "#8A4A6B", subs: [{ n: "Estadías" }, { n: "Titulación" }] },
+  { key: "casa", label: "Casa", color: "#66703F", subs: [{ n: "Pendientes" }, { n: "Ejercicio" }, { n: "Retos" }] },
+  { key: "personal", label: "Personal", color: "#4F7CA6", subs: [] },
+];
+const HEX = /^#[0-9a-f]{6}$/i;
+// deno-lint-ignore no-explicit-any
+export function categorias(raw: any): Cat[] {
+  if (!Array.isArray(raw) || !raw.length) return CAT_BASE;
+  // deno-lint-ignore no-explicit-any
+  const ok = raw.filter((c: any) => c && typeof c.key === "string" && HEX.test(c.color ?? ""));
+  // deno-lint-ignore no-explicit-any
+  return ok.length ? ok.map((c: any) => ({ key: c.key, label: String(c.label ?? c.key), color: c.color, subs: Array.isArray(c.subs) ? c.subs : [] })) : CAT_BASE;
+}
+const SIN_AREA = { label: "Sin área", color: "#9A8A86" };
+// El color del puntito: el del proyecto si tiene, si no el de la categoría.
+function colorDe(cats: Cat[], area: string | null, sub: string | null) {
+  const c = cats.find((x) => x.key === area);
+  if (!c) return { grupo: SIN_AREA.label, grupoColor: SIN_AREA.color, color: SIN_AREA.color, g: cats.length };
+  const s = c.subs.find((x) => x.n === sub);
+  return { grupo: c.label, grupoColor: c.color, color: s?.c && HEX.test(s.c) ? s.c : c.color, g: cats.indexOf(c) };
+}
+
 // Pendientes de hoy igual que la sección Hoy: lo de hoy, lo atrasado que se arrastra y lo ya hecho hoy.
-export function pendientes(tareas: Tarea[], hoy: string) {
+export function pendientes(tareas: Tarea[], hoy: string, cats: Cat[] = CAT_BASE) {
   const deHoy = tareas.filter((t) => t.dia && (t.hecho ? t.dia === hoy : t.dia <= hoy));
   const abiertas = deHoy.filter((t) => !t.hecho && !esHabito(t)).sort((a, b) =>
     Number(b.foco === hoy) - Number(a.foco === hoy) ||
     Number(!!b.obligatorio) - Number(!!a.obligatorio) ||
     (a.orden ?? Infinity) - (b.orden ?? Infinity) ||
     (a.dia ?? "").localeCompare(b.dia ?? ""));
+  // Cuántas lleva cada categoría hoy (sin los hábitos), en el orden de tus categorías.
+  const grupos = new Map<string, { grupo: string; color: string; g: number; hechas: number; total: number }>();
+  for (const t of deHoy.filter((x) => !esHabito(x))) {
+    const c = colorDe(cats, t.area, t.sub);
+    const gr = grupos.get(c.grupo) ?? { grupo: c.grupo, color: c.grupoColor, g: c.g, hechas: 0, total: 0 };
+    gr.total++; if (t.hecho) gr.hechas++;
+    grupos.set(c.grupo, gr);
+  }
   return {
     hechas: deHoy.filter((t) => t.hecho).length,
     total: deHoy.length,
-    siguientes: abiertas.slice(0, 6).map((t) => ({
-      titulo: t.titulo, obligatorio: !!t.obligatorio, atrasado: (t.dia ?? hoy) < hoy, area: t.area,
+    atrasadas: abiertas.filter((t) => (t.dia ?? hoy) < hoy).length,
+    grupos: [...grupos.values()].sort((a, b) => a.g - b.g),
+    siguientes: abiertas.slice(0, 8).map((t) => ({
+      titulo: t.titulo, obligatorio: !!t.obligatorio, atrasado: (t.dia ?? hoy) < hoy, area: t.area, sub: t.sub,
+      ...colorDe(cats, t.area, t.sub),
     })),
+    // Tus 3 de hoy (los que marcaste con estrella), con lo ya hecho.
+    tres: deHoy.filter((t) => t.foco === hoy).slice(0, 3).map((t) => ({ titulo: t.titulo, hecho: t.hecho })),
+  };
+}
+
+// Lo hecho de cada día de esta semana (lunes a domingo), sin los hábitos.
+export function semana(tareas: { dia: string | null; hecho: boolean; area: string | null; sub: string | null }[], hoy: string) {
+  const lunes = addDays(hoy, -weekday(hoy));
+  return Array.from({ length: 7 }, (_, i) => {
+    const dia = addDays(lunes, i);
+    const del = tareas.filter((t) => t.dia === dia && !esHabito(t));
+    return { dia, hechas: del.filter((t) => t.hecho).length, total: del.length };
+  });
+}
+
+// Tu ciclo, con las mismas cuentas que la tarjeta de la app (cicloCalc en index.html).
+const entre = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
+export type FilaCiclo = { dia: string; regla: boolean | null; pastilla: boolean | null };
+export function ciclo(filas: FilaCiclo[], hoy: string) {
+  const dias = [...filas].sort((a, b) => a.dia.localeCompare(b.dia));
+  const reglas: { inicio: string; fin: string }[] = [];
+  for (const f of dias.filter((x) => x.regla)) {
+    const last = reglas[reglas.length - 1];
+    if (last && entre(last.fin, f.dia) <= 2) last.fin = f.dia; else reglas.push({ inicio: f.dia, fin: f.dia });
+  }
+  const pastillas = dias.filter((x) => x.pastilla).map((x) => x.dia);
+  const largos: number[] = [];
+  for (let i = 1; i < reglas.length; i++) {
+    const n = entre(reglas[i - 1].inicio, reglas[i].inicio);
+    if (n < 18 || n > 60 || pastillas.some((p) => p >= reglas[i - 1].inicio && p < reglas[i].inicio)) continue;
+    largos.push(n);
+  }
+  const ult = largos.slice(-6);
+  const prom = ult.length ? Math.round(ult.reduce((a, b) => a + b, 0) / ult.length) : 28;
+  const ultima = [...reglas].reverse().find((r) => r.inicio <= hoy);
+  if (!ultima) return null;
+  const siguiente = addDays(ultima.inicio, prom);
+  const ovulacion = addDays(siguiente, -14);
+  const irregular = ult.length >= 3 && Math.max(...ult) - Math.min(...ult) > 7;
+  return {
+    inicio: ultima.inicio, fin: ultima.fin, prom, siguiente, ovulacion,
+    fertilIni: addDays(ovulacion, -5), fertilFin: addDays(ovulacion, 1),
+    diaCiclo: entre(ultima.inicio, hoy) + 1,
+    enRegla: hoy <= ultima.fin,
+    falta: entre(hoy, siguiente),
+    rango: irregular ? [addDays(ultima.inicio, Math.min(...ult)), addDays(ultima.inicio, Math.max(...ult))] : null,
+    pastilla: [...pastillas].reverse().find((p) => p >= ultima.inicio && p <= hoy) ?? null,
   };
 }
 
@@ -138,13 +223,18 @@ Deno.serve(async (req) => {
   const uid = fila.user_id as string;
 
   const hoy = hoyLocal();
-  const [tareas, habitos, datos, sesiones] = await Promise.all([
+  const lunes = addDays(hoy, -weekday(hoy));
+  const [tareas, habitos, datos, sesiones, ajustes, filasCiclo, deLaSemana] = await Promise.all([
     db.from("tareas").select("titulo, area, sub, dia, hecho, obligatorio, foco, orden")
       .eq("user_id", uid).lte("dia", hoy).or(`hecho.eq.false,dia.eq.${hoy}`),
     db.from("tareas").select("sub, dia, hecho, nota, repite, creada")
       .eq("user_id", uid).eq("area", "casa").in("sub", HABITOS.map((h) => h.sub)),
     db.from("bb_datos").select("datos").eq("user_id", uid).maybeSingle(),
     db.from("bb_sesiones").select("routine_id, fecha, status, completed_sets").eq("user_id", uid).gte("fecha", addDays(hoy, -120)).lte("fecha", hoy),
+    // Estas tres pueden no existir todavía: si fallan, el widget sigue con lo demás.
+    db.from("ajustes").select("categorias").eq("user_id", uid).maybeSingle(),
+    db.from("ciclo").select("dia, regla, pastilla").eq("user_id", uid).gte("dia", addDays(hoy, -400)).lte("dia", hoy),
+    db.from("tareas").select("dia, hecho, area, sub").eq("user_id", uid).gte("dia", lunes).lte("dia", addDays(lunes, 6)),
   ]);
   const error = tareas.error || habitos.error;
   if (error) {
@@ -153,10 +243,13 @@ Deno.serve(async (req) => {
   }
   const ses = (sesiones.data ?? []) as Sesion[];
   const extra = extraBandBloom(datos.data?.datos, ses);
+  const cats = categorias(ajustes.data?.categorias);
   return json({
     hoy,
     actualizado: new Date().toISOString(),
-    pendientes: pendientes((tareas.data ?? []) as Tarea[], hoy),
+    pendientes: pendientes((tareas.data ?? []) as Tarea[], hoy, cats),
+    semana: semana(deLaSemana.data ?? [], hoy),
+    ciclo: filasCiclo.error ? null : ciclo((filasCiclo.data ?? []) as FilaCiclo[], hoy),
     habitos: HABITOS.map((h) => habito(h, (habitos.data ?? []) as FilaHabito[], hoy, h.key === "ejercicio" ? extra : undefined)),
     rutina: rutina(datos.data?.datos, ses, hoy),
   });

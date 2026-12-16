@@ -270,7 +270,7 @@ section{min-width:0}
 .hoy-sub{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
 .grp{display:grid;gap:2px}
 @media (min-width:720px){#hoy-list.cols{display:block;columns:2;column-gap:28px}#hoy-list > *{break-inside:avoid;margin-bottom:6px}}
-#hoy-list .card .title .dotc{display:none}
+#hoy-list .card .title .dotc:not([style]){display:none} /* el área ya sale en el encabezado; los proyectos con color sí se ven */
 .group-head{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);break-after:avoid}
 .group-head:first-child{margin-top:4px}
 .group-head span{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:0}
@@ -442,6 +442,42 @@ section{min-width:0}
   .ci-hint{display:none}
   .ci-big{font-size:25px}
 }
+
+/* Ajustes: tus categorías */
+#ajustes{width:min(560px,calc(100vw - 32px))}
+.aj{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 22px 18px}
+.aj-head{display:flex;align-items:center;gap:10px}
+.aj-head h3{margin:0;font-family:var(--f-serif);font-weight:600;font-size:24px;color:var(--wine-ink)}
+.aj-head .iconbtn{margin-left:auto}
+.aj-intro{margin:-6px 0 0;font-size:13.5px;color:var(--muted)}
+.aj-warn{margin:0;background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600}
+#aj-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.aj-cat{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:var(--bg)}
+.aj-row,.aj-subrow{display:flex;align-items:center;gap:8px}
+.aj-sw{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--surface);background:var(--c);box-shadow:0 0 0 1.5px var(--line);padding:0}
+.aj-sw.big{width:30px;height:30px}
+.aj-sw[aria-pressed="true"],.aj-sw[aria-expanded="true"]{box-shadow:0 0 0 2px var(--ink)}
+.aj-sw.heredar{background:repeating-linear-gradient(135deg,var(--c,var(--line)) 0 4px,transparent 4px 7px)}
+.aj-pal .aj-sw.heredar{--c:var(--muted)}
+.aj-name{flex:1 1 0;width:0;min-width:0;border:1.5px solid transparent;background:transparent;border-radius:10px;padding:6px 8px;font-family:var(--f-serif);font-size:18px;font-weight:600;color:var(--wine-ink)}
+.aj-name:hover,.aj-name:focus,.aj-subname:hover,.aj-subname:focus{border-color:var(--line);background:var(--surface)}
+.aj-n{min-width:22px;font-size:12px;font-weight:800;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.aj-del{padding:6px 10px;font-size:13px}
+.aj-subs{list-style:none;margin:0 0 0 38px;padding:0;display:grid;gap:2px}
+.aj-subname{flex:1 1 0;width:0;min-width:0;border:1.5px solid transparent;background:transparent;border-radius:9px;padding:5px 8px;font-size:14.5px;font-weight:600}
+.aj-fija{flex:1;padding:5px 8px;font-size:14.5px;font-weight:600}
+.aj-fija small{font-weight:600;color:var(--muted);font-size:12px}
+.aj-x{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:14px}
+.aj-x:hover{background:var(--sunk);color:var(--danger)}
+.aj-pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 2px 6px 38px}
+.aj-subs .aj-pal{padding-left:30px}
+.aj-otro{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.aj-otro input{width:26px;height:26px;border:0;padding:0;background:transparent;cursor:pointer}
+.aj-addsub{margin-left:38px}
+.aj-addsub input{width:100%;border:1.5px dashed var(--line);background:transparent;border-radius:10px;padding:7px 10px;font-size:14px}
+.aj-new{display:flex;gap:8px}
+.aj-new input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:10px 16px;font-size:15px}
+@media (max-width:719px){.aj{padding:16px}.aj-subs,.aj-addsub{margin-left:20px}.aj-pal{padding-left:20px}}
 
 /* Tarjetas: casilla redonda, punto del área y título */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;min-height:44px}
@@ -638,6 +674,7 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
 .toast button{border:0;background:transparent;color:var(--toast-link);font-weight:800;padding:2px 0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
+<style id="cat-css"></style>
 </head>
 <body>
 
@@ -667,6 +704,7 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
     <div class="tools">
       <a class="iconbtn" href="https://alexia-sv.github.io/Band-Bloom/" target="_blank" rel="noopener" aria-label="Abrir Band&amp;Bloom (ejercicio)" title="Band&amp;Bloom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></a>
       <button class="iconbtn" id="bell-btn" type="button" aria-label="Activar notificaciones"><span id="bell-ico" class="ico"></span></button>
+      <button class="iconbtn" id="ajustes-btn" type="button" aria-label="Ajustes: tus categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
       <button class="iconbtn" id="theme-btn" type="button" aria-label="Cambiar tema"><span id="theme-ico" class="ico"></span></button>
       <button class="textbtn" id="logout" type="button">Salir</button>
     </div>
@@ -748,16 +786,13 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
     <section class="view" id="view-todo" aria-label="Todo" hidden>
       <div class="block" id="rec-block">
         <div class="sec-head"><h2 id="h-rec">Por acomodar</h2><span class="count" id="rec-count">0</span></div>
-        <p class="hint">Lo que anotas sin área cae aquí. Toca Trabajo, Titulación o Casa.</p>
+        <p class="hint">Lo que anotas sin área cae aquí. Toca la categoría que le toca.</p>
         <div class="stack" id="rec-list"></div>
       </div>
       <div class="block">
         <div class="sec-head"><h2 id="h-sin">Sin día</h2><span class="count" id="sin-count">0</span></div>
         <div class="tabs" id="sin-tabs" role="group" aria-label="Filtrar por área">
           <button data-tab="todas" aria-pressed="true">Todas</button>
-          <button data-tab="trabajo" class="a-trabajo" aria-pressed="false"><i class="dotc"></i>Trabajo</button>
-          <button data-tab="uni" class="a-uni" aria-pressed="false"><i class="dotc"></i>Titulación</button>
-          <button data-tab="casa" class="a-casa" aria-pressed="false"><i class="dotc"></i>Casa</button>
         </div>
         <div class="stack drop" id="sin-list" data-drop="none"></div>
       </div>
@@ -776,9 +811,6 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
     <div class="field">
       <span class="lbl">Área</span>
       <div class="seg areas" id="ed-area">
-        <label class="a-trabajo"><input type="radio" name="ed-area" id="ed-area-trabajo" value="trabajo"><i class="dotc"></i>Trabajo</label>
-        <label class="a-uni"><input type="radio" name="ed-area" id="ed-area-uni" value="uni"><i class="dotc"></i>Titulación</label>
-        <label class="a-casa"><input type="radio" name="ed-area" id="ed-area-casa" value="casa"><i class="dotc"></i>Casa</label>
         <label class="a-none"><input type="radio" name="ed-area" id="ed-area-none" value=""><i class="dotc"></i>Sin área</label>
       </div>
     </div>
@@ -901,6 +933,23 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
   </div>
 </dialog>
 
+<dialog id="ajustes" aria-labelledby="aj-title">
+  <div class="aj">
+    <div class="aj-head">
+      <h3 id="aj-title">Tus categorías</h3>
+      <button type="button" class="iconbtn" id="aj-close" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="aj-intro">Cámbiales nombre y color, o crea las tuyas. Las subcategorías son los proyectos de cada una; si les pones color, su puntito sale de ese color.</p>
+    <p class="aj-warn" id="aj-warn" hidden>Para guardar cambios falta un paso: corre <b>supabase/categorias.sql</b> en Supabase (SQL Editor).</p>
+    <div id="aj-list"></div>
+    <form class="aj-new" id="aj-new" autocomplete="off">
+      <input id="aj-new-name" type="text" maxlength="30" placeholder="Nueva categoría (por ejemplo, Viaje)" aria-label="Nombre de la nueva categoría">
+      <button type="submit" class="primary">Agregar</button>
+    </form>
+    <div class="ed-foot"><span class="spacer"></span><button type="button" class="primary" id="aj-ok">Listo ♡</button></div>
+  </div>
+</dialog>
+
 <dialog id="ciclo" aria-labelledby="ci-title">
   <div class="ci-sheet">
     <div class="ci-head">
@@ -946,12 +995,25 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
 const SUPABASE_URL = "https://yuusedshkqztfzofcasq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oo5Z5WAO6dC4uE4LjcXEZA_NtGS3w_o";
 
-const AREAS = {
-  casa: { label: "Casa", icon: "img/house_with_garden_flat.svg", subs: ["Pendientes", "Personal", "Ejercicio", "Retos"] },
-  // La clave sigue siendo "uni" (así está guardado en Supabase); desde dic 2026 es Titulación.
-  uni: { label: "Titulación", icon: "img/graduation_cap_flat.svg", subs: ["Estadías", "Titulación"] },
-  trabajo: { label: "Trabajo", icon: "img/laptop_flat.svg", subs: ["CoCloset", "Simcha", "What We Gonna Do", "General"] },
-};
+// ---------- categorías ----------
+// Las categorías (áreas) y sus subcategorías se editan en Ajustes y se guardan en Supabase (tabla ajustes).
+// La clave de cada una es lo que se guarda en tareas.area; el nombre y el color se pueden cambiar cuando quieras.
+// "uni" sigue siendo la clave de Titulación (así está guardado desde antes).
+const PALETA = ["#C9732E", "#D9534F", "#B8325A", "#8A4A6B", "#7B5EA7", "#4F7CA6", "#2E8B7A", "#66703F", "#5E9E4A", "#C9A227", "#8C6A4F", "#6E7781"];
+const CAT_ICON = { trabajo: "img/laptop_flat.svg", uni: "img/graduation_cap_flat.svg", casa: "img/house_with_garden_flat.svg", personal: "img/tulip_flat.svg" };
+const SUBS_FIJAS = { casa: ["Ejercicio", "Retos"] }; // las usan el ejercicio y los retos: no se renombran ni se borran
+const CLAVES_RESERVADAS = ["none", "noche", "todas"];
+// legacy = mientras no exista la tabla ajustes: Personal sigue dentro de Casa (así no se intenta guardar un área nueva).
+const catBase = (legacy) => [
+  { key: "trabajo", label: "Trabajo", color: "#C9732E", subs: [
+    { n: "CoCloset", c: "#D9534F" }, { n: "Simcha", c: "#2E8B7A" }, { n: "What We Gonna Do", c: "#7B5EA7" }, { n: "General", c: "#C9A227" }] },
+  { key: "uni", label: "Titulación", color: "#8A4A6B", subs: [{ n: "Estadías" }, { n: "Titulación" }] },
+  { key: "casa", label: "Casa", color: "#66703F", subs: [{ n: "Pendientes" }, ...(legacy ? [{ n: "Personal" }] : []), { n: "Ejercicio" }, { n: "Retos" }] },
+  ...(legacy ? [] : [{ key: "personal", label: "Personal", color: "#4F7CA6", subs: [] }]),
+];
+let categorias = catBase(true);
+let ajustesEstado = "cargando"; // "ok" | "falta-sql" | "cargando"
+let AREAS = {};
 const NO_AREA_ICON = "img/seedling_flat.svg";
 // Hábitos de la rutina de noche. Cada uno es un pendiente que se repite en Casa · <sub>;
 // desde `hora` sale el aviso si el de hoy no está marcado. `skip` es la salida amable de ese día.
@@ -1115,6 +1177,7 @@ async function loadAll() {
   const [{ data, error }] = await Promise.all([
     sb.from("tareas").select("*").or(`hecho.eq.false,dia.gte.${desde},sub.in.(${HABITOS.map((h) => h.sub).join(",")})`),
     loadCiclo(),
+    loadAjustes(),
   ]);
   if (error) {
     if (loaded) syncStatus(true);
@@ -1129,6 +1192,12 @@ async function loadAll() {
   ensureHabitTasks();
   await syncBandBloom();
   checkAviso();
+  // El widget del ciclo abre la app con #ciclo: se abre directo Mi ciclo (una sola vez).
+  if (location.hash === "#ciclo") {
+    history.replaceState(null, "", location.pathname + location.search);
+    if (!$("ciclo").open) openCiclo();
+    return;
+  }
   maybeAskPlan();
 }
 
@@ -1136,14 +1205,16 @@ async function loadAll() {
 // se borran los pendientes abiertos del desmaquillado y Uni pasa a Titulación (subáreas Estadías y Titulación).
 // Lo ya hecho se queda igual, como historial.
 function migrate() {
-  const subsUni = AREAS.uni.subs;
   const today = todayKey();
+  // Dic 2026: Personal deja de ser parte de Casa y es su propia categoría (también lo ya hecho, para el historial).
+  const personalAparte = ajustesEstado === "ok" && AREAS.personal && !AREAS.casa?.subs.includes("Personal");
   for (const [id, t] of [...tasks]) {
+    if (personalAparte && t.area === "casa" && t.sub === "Personal") { patch(id, { area: "personal", sub: null }); continue; }
     if (t.hecho) continue;
     // Los retos no se arrastran: el de estudio que no hiciste vuelve a salir el siguiente día con reto.
     if (retoTipo(t) && t.dia && t.dia < today) { removeTask(id); continue; }
     if (t.area === "casa" && t.sub === "Cuidado") removeTask(id);
-    else if (t.area === "uni" && t.sub && !subsUni.includes(t.sub)) patch(id, { sub: t.sub === "Tesina" ? "Titulación" : null });
+    else if (t.area === "uni" && t.sub === "Tesina") patch(id, { sub: "Titulación" });
   }
 }
 
@@ -1228,6 +1299,8 @@ let outbox = readJSON(OUTBOX_KEY, []);
 let flushing = false;
 function runOp(op) {
   if (op.table === "ciclo") return cicloOp(op);
+  if (op.table === "ajustes") return run(sb.from("ajustes").upsert(
+    { user_id: session.user.id, categorias: op.data, actualizado: new Date().toISOString() }, { onConflict: "user_id" }));
   if (op.op === "update") return run(sb.from("tareas").update(toRow(op.data)).eq("id", op.id));
   // upsert: si el envío se repite tras un corte, no se duplica
   if (op.op === "insert") return run(sb.from("tareas").upsert({ id: op.id, ...toRow(op.data) }));
@@ -1271,13 +1344,15 @@ let cacheTimer;
 function saveCacheSoon() {
   if (DEMO || !session || !loaded) return;
   clearTimeout(cacheTimer);
-  cacheTimer = setTimeout(() => writeJSON(CACHE_KEY, { user: session.user?.id, tasks: [...tasks], ciclo: cicloEstado === "ok" ? [...ciclo] : null }), 500);
+  cacheTimer = setTimeout(() => writeJSON(CACHE_KEY, { user: session.user?.id, tasks: [...tasks], ciclo: cicloEstado === "ok" ? [...ciclo] : null, categorias: ajustesEstado === "ok" ? categorias : null }), 500);
 }
 function loadCache() {
   const c = readJSON(CACHE_KEY, null);
   if (!c || c.user !== session?.user?.id || !Array.isArray(c.tasks)) return false;
   tasks = new Map(c.tasks);
   if (Array.isArray(c.ciclo)) { ciclo = new Map(c.ciclo); cicloEstado = "ok"; }
+  const cats = validarCategorias(c.categorias);
+  if (cats) { categorias = cats; ajustesEstado = "ok"; aplicarCategorias(); }
   loaded = true;
   return true;
 }
@@ -1286,6 +1361,7 @@ window.addEventListener("offline", () => syncStatus());
 
 function handleWriteError(e) {
   // Sin la columna "foco" en Supabase, "tus 3 de hoy" no se pueden guardar.
+  if (/ajustes/.test(String(e?.message || ""))) { ajustesEstado = "falta-sql"; setStatus("Falta un paso en Supabase: corre supabase/categorias.sql para guardar tus categorías.", true); return; }
   if (/ciclo/.test(String(e?.message || ""))) { cicloEstado = "falta-sql"; setStatus("Falta un paso en Supabase: corre supabase/ciclo.sql para guardar tu ciclo.", true); return; }
   if (String(e?.message || "").includes("foco")) setStatus("Falta un paso en Supabase: corre el SQL de «tus 3 de hoy» (columna foco).", true);
   else if (String(e?.message || "").includes("checklist")) setStatus("Falta un paso en Supabase: corre el SQL de la checklist (columna checklist).", true);
@@ -1325,6 +1401,210 @@ function setStatus(msg, warn) {
   const s = $("status");
   s.textContent = msg || ""; s.hidden = !msg; s.classList.toggle("warn", !!warn);
 }
+
+// ---------- categorías: carga, guardado y Ajustes ----------
+const HEX = /^#[0-9a-f]{6}$/i;
+// Lo que viene de Supabase se revisa antes de usarlo (claves, nombres y colores válidos; Casa siempre con Ejercicio y Retos).
+function validarCategorias(raw) {
+  if (!Array.isArray(raw) || !raw.length) return null;
+  const vistas = new Set();
+  const out = [];
+  for (const c of raw) {
+    if (!c || typeof c.key !== "string" || !/^[a-z0-9-]{1,30}$/.test(c.key) || vistas.has(c.key) || CLAVES_RESERVADAS.includes(c.key)) continue;
+    vistas.add(c.key);
+    const subs = (Array.isArray(c.subs) ? c.subs : [])
+      .filter((x) => x && typeof x.n === "string" && x.n.trim())
+      .map((x) => ({ n: x.n.trim().slice(0, 40), ...(HEX.test(x.c || "") ? { c: x.c } : {}) }));
+    out.push({ key: c.key, label: String(c.label || c.key).slice(0, 30), color: HEX.test(c.color || "") ? c.color : PALETA[out.length % PALETA.length], subs });
+  }
+  let casa = out.find((c) => c.key === "casa");
+  if (!casa) { casa = catBase(false).find((c) => c.key === "casa"); out.push(casa); }
+  for (const n of SUBS_FIJAS.casa) if (!casa.subs.some((x) => x.n === n)) casa.subs.push({ n });
+  return out;
+}
+
+async function loadAjustes() {
+  if (DEMO || !session) return;
+  const { data, error } = await sb.from("ajustes").select("categorias").maybeSingle();
+  if (error) {
+    if (["42P01", "PGRST205", "PGRST204"].includes(error.code) || /ajustes/.test(error.message || "")) ajustesEstado = "falta-sql";
+    return;
+  }
+  ajustesEstado = "ok";
+  categorias = validarCategorias(data?.categorias) || catBase(false);
+  aplicarCategorias();
+}
+
+// Arma AREAS, GRUPOS, los colores (CSS) y los controles que dependen de las categorías.
+function aplicarCategorias() {
+  AREAS = Object.fromEntries(categorias.map((c) => [c.key, {
+    label: c.label, color: c.color, icon: CAT_ICON[c.key] || "img/sparkles_flat.svg",
+    subs: c.subs.map((x) => x.n), subColor: Object.fromEntries(c.subs.filter((x) => x.c).map((x) => [x.n, x.c])),
+  }]));
+  GRUPOS = [
+    ...categorias.map((c) => ({ key: c.key, label: c.label, icon: AREAS[c.key].icon })),
+    { key: "none", label: "Sin área", icon: NO_AREA_ICON },
+    { key: "noche", label: "Rutina de noche", icon: "img/crescent_moon_flat.svg" },
+  ];
+  $("cat-css").textContent = categorias.map((c) =>
+    `.a-${c.key}{--ac:${c.color};--as:color-mix(in srgb,${c.color} 16%,var(--surface));--at:color-mix(in srgb,${c.color} 70%,var(--ink))}`).join("\n");
+  // Filtros de "Sin día" y opciones del editor
+  $("sin-tabs").innerHTML = '<button data-tab="todas" aria-pressed="true">Todas</button>' + categorias.map((c) =>
+    `<button data-tab="${c.key}" class="a-${c.key}" aria-pressed="false"><i class="dotc"></i>${esc(c.label)}</button>`).join("");
+  const elegida = document.querySelector('input[name="ed-area"]:checked')?.value ?? null;
+  $("ed-area").innerHTML = categorias.map((c) =>
+    `<label class="a-${c.key}"><input type="radio" name="ed-area" value="${c.key}"><i class="dotc"></i>${esc(c.label)}</label>`).join("") +
+    '<label class="a-none"><input type="radio" name="ed-area" value=""><i class="dotc"></i>Sin área</label>';
+  if (elegida !== null) document.querySelectorAll('input[name="ed-area"]').forEach((r) => (r.checked = r.value === elegida));
+}
+
+function guardarCategorias() {
+  aplicarCategorias();
+  render();
+  if ($("ajustes").open) renderAjustes();
+  if (DEMO) return;
+  if (ajustesEstado !== "ok") { toast("No se guardó: falta correr supabase/categorias.sql en Supabase"); return; }
+  sendOp({ table: "ajustes", op: "upsert", id: "ajustes", data: categorias });
+}
+
+// ----- ventana de Ajustes -----
+let ajPal = null; // { cat, sub } cuyo color se está eligiendo
+let ajBorrar = null; // categoría que pidió confirmación para borrarse
+const catDe = (key) => categorias.find((c) => c.key === key);
+const cuantas = (pred) => [...tasks.values()].filter(pred).length;
+function openAjustes() {
+  ajPal = null; ajBorrar = null;
+  renderAjustes();
+  $("ajustes").showModal();
+}
+function renderAjustes() {
+  $("aj-warn").hidden = DEMO || ajustesEstado === "ok";
+  const paleta = (actual, conHeredar) => `<div class="aj-pal" role="group" aria-label="Colores">
+    ${conHeredar ? `<button type="button" class="aj-sw heredar" data-aj-color="" aria-label="Igual que la categoría" title="Igual que la categoría"></button>` : ""}
+    ${PALETA.map((c) => `<button type="button" class="aj-sw" style="--c:${c}" data-aj-color="${c}" aria-label="Color ${c}" aria-pressed="${c.toLowerCase() === (actual || "").toLowerCase()}"></button>`).join("")}
+    <label class="aj-otro" title="Otro color"><input type="color" data-aj-custom value="${actual || "#888888"}"><span>otro</span></label>
+  </div>`;
+  $("aj-list").innerHTML = categorias.map((c) => {
+    const n = cuantas((t) => t.area === c.key && !t.hecho);
+    const fijas = SUBS_FIJAS[c.key] || [];
+    const abierta = ajPal && ajPal.cat === c.key;
+    return `<section class="aj-cat" data-cat="${c.key}">
+      <div class="aj-row">
+        <button type="button" class="aj-sw big" style="--c:${c.color}" data-aj="color" aria-label="Cambiar color de ${esc(c.label)}" aria-expanded="${!!(abierta && ajPal.sub === null)}"></button>
+        <input class="aj-name" data-aj="label" value="${esc(c.label)}" maxlength="30" aria-label="Nombre de la categoría">
+        <span class="aj-n" title="Pendientes abiertos">${n || ""}</span>
+        ${c.key === "casa" ? "" : `<button type="button" class="danger aj-del${ajBorrar === c.key ? " armed" : ""}" data-aj="del">${ajBorrar === c.key ? (n ? `¿Borrar? ${n} van a Por acomodar` : "¿Seguro?") : "Borrar"}</button>`}
+      </div>
+      ${abierta && ajPal.sub === null ? paleta(c.color, false) : ""}
+      <ul class="aj-subs">${c.subs.map((x) => {
+        const fija = fijas.includes(x.n);
+        const open = abierta && ajPal.sub === x.n;
+        return `<li data-sub="${esc(x.n)}">
+          <div class="aj-subrow">
+            <button type="button" class="aj-sw${x.c ? "" : " heredar"}" style="--c:${x.c || c.color}" data-aj="subcolor" aria-label="Color de ${esc(x.n)}" aria-expanded="${open}"></button>
+            ${fija ? `<span class="aj-fija">${esc(x.n)} <small>· la usa ${x.n === "Ejercicio" ? "el ejercicio" : "el modo del día"}</small></span>`
+              : `<input class="aj-subname" data-aj="sublabel" value="${esc(x.n)}" maxlength="40" aria-label="Nombre de la subcategoría">
+                 <button type="button" class="aj-x" data-aj="subdel" aria-label="Quitar ${esc(x.n)}">✕</button>`}
+          </div>
+          ${open ? paleta(x.c, true) : ""}
+        </li>`;
+      }).join("")}</ul>
+      <form class="aj-addsub" data-aj-form="sub" autocomplete="off"><input type="text" maxlength="40" placeholder="+ Subcategoría o proyecto" aria-label="Nueva subcategoría de ${esc(c.label)}"></form>
+    </section>`;
+  }).join("");
+}
+function claveNueva(label) {
+  const base = norm(label).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24) || "categoria";
+  let k = CLAVES_RESERVADAS.includes(base) ? base + "-2" : base, i = 2;
+  while (catDe(k)) k = `${base}-${++i}`;
+  return k;
+}
+function siguienteColor() {
+  const usados = new Set(categorias.map((c) => c.color.toLowerCase()));
+  return PALETA.find((c) => !usados.has(c.toLowerCase())) || PALETA[categorias.length % PALETA.length];
+}
+
+$("ajustes-btn").addEventListener("click", openAjustes);
+$("ajustes").addEventListener("click", (e) => {
+  if (e.target.closest("#aj-ok, #aj-close") || e.target === $("ajustes")) { $("ajustes").close(); return; }
+  const sec = e.target.closest("[data-cat]"); if (!sec) return;
+  const c = catDe(sec.dataset.cat); if (!c) return;
+  const subN = e.target.closest("[data-sub]")?.dataset.sub ?? null;
+  const colorBtn = e.target.closest("[data-aj-color]");
+  if (colorBtn) {
+    const color = colorBtn.dataset.ajColor;
+    if (ajPal?.sub == null) c.color = color || c.color;
+    else { const x = c.subs.find((y) => y.n === ajPal.sub); if (x) { if (color) x.c = color; else delete x.c; } }
+    ajPal = null;
+    guardarCategorias(); return;
+  }
+  const act = e.target.closest("[data-aj]")?.dataset.aj;
+  if (act === "color") { ajPal = ajPal && ajPal.cat === c.key && ajPal.sub === null ? null : { cat: c.key, sub: null }; renderAjustes(); }
+  else if (act === "subcolor") { ajPal = ajPal && ajPal.cat === c.key && ajPal.sub === subN ? null : { cat: c.key, sub: subN }; renderAjustes(); }
+  else if (act === "subdel") {
+    c.subs = c.subs.filter((x) => x.n !== subN);
+    for (const [id, t] of [...tasks]) if (t.area === c.key && t.sub === subN) patch(id, { sub: null });
+    guardarCategorias();
+    toast(`Quité «${subN}». Sus pendientes se quedan en ${c.label}.`);
+  } else if (act === "del") {
+    if (ajBorrar !== c.key) { ajBorrar = c.key; renderAjustes(); return; }
+    ajBorrar = null;
+    categorias = categorias.filter((x) => x !== c);
+    for (const [id, t] of [...tasks]) if (t.area === c.key) patch(id, { area: null, sub: null });
+    guardarCategorias();
+    toast(`Borré ${c.label}. Sus pendientes quedaron en Todo → Por acomodar.`);
+  }
+});
+// Colores personalizados (selector del sistema)
+$("ajustes").addEventListener("change", (e) => {
+  const sec = e.target.closest("[data-cat]"); if (!sec) return;
+  const c = catDe(sec.dataset.cat); if (!c) return;
+  if (e.target.matches("[data-aj-custom]") && HEX.test(e.target.value)) {
+    if (ajPal?.sub == null) c.color = e.target.value;
+    else { const x = c.subs.find((y) => y.n === ajPal.sub); if (x) x.c = e.target.value; }
+    ajPal = null;
+    guardarCategorias(); return;
+  }
+  const v = e.target.value.trim();
+  if (e.target.dataset.aj === "label") {
+    if (!v) { e.target.value = c.label; return; }
+    if (v !== c.label) { c.label = v.slice(0, 30); guardarCategorias(); }
+  } else if (e.target.dataset.aj === "sublabel") {
+    const viejo = e.target.closest("[data-sub]").dataset.sub;
+    if (!v || v === viejo) { e.target.value = viejo; return; }
+    if (c.subs.some((x) => x.n === v)) { toast("Ya hay una subcategoría con ese nombre"); e.target.value = viejo; return; }
+    const x = c.subs.find((y) => y.n === viejo); if (!x) return;
+    x.n = v.slice(0, 40);
+    // Los pendientes que estaban en el nombre viejo pasan al nuevo.
+    for (const [id, t] of [...tasks]) if (t.area === c.key && t.sub === viejo) patch(id, { sub: x.n });
+    guardarCategorias();
+  }
+});
+$("ajustes").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target;
+  if (form.id === "aj-new") {
+    const label = $("aj-new-name").value.trim();
+    if (!label) { $("aj-new-name").focus(); return; }
+    if (categorias.some((c) => norm(c.label) === norm(label))) { toast("Ya tienes una categoría con ese nombre"); return; }
+    categorias.push({ key: claveNueva(label), label: label.slice(0, 30), color: siguienteColor(), subs: [] });
+    $("aj-new-name").value = "";
+    guardarCategorias();
+    toast(`Lista: ${label}. Ya la puedes elegir al anotar.`);
+    return;
+  }
+  if (form.dataset.ajForm === "sub") {
+    const c = catDe(form.closest("[data-cat]").dataset.cat);
+    const input = form.querySelector("input");
+    const n = input.value.trim();
+    if (!c || !n) return;
+    if (c.subs.some((x) => norm(x.n) === norm(n))) { toast("Ya existe en esta categoría"); return; }
+    c.subs.push({ n: n.slice(0, 40) });
+    guardarCategorias();
+    // Sigue escribiendo en la misma categoría
+    document.querySelector(`#aj-list [data-cat="${c.key}"] .aj-addsub input`)?.focus();
+  }
+});
 
 // ---------- tu ciclo ----------
 // Un registro por día (solo los días con algo): regla, manchado, pastilla de emergencia, ánimo, síntomas y nota.
@@ -1694,15 +1974,9 @@ const sortItems = (a, b) =>
   (b.obligatorio ? 1 : 0) - (a.obligatorio ? 1 : 0) ||
   String(a.creada || "").localeCompare(String(b.creada || ""));
 
-// Orden de trabajo del día: Trabajo, Uni, Casa, sin área y al final la rutina de noche.
-const GRUPOS = [
-  { key: "trabajo", label: "Trabajo", icon: "img/laptop_flat.svg" },
-  { key: "uni", label: "Titulación", icon: "img/graduation_cap_flat.svg" },
-  { key: "casa", label: "Casa", icon: "img/house_with_garden_flat.svg" },
-  { key: "none", label: "Sin área", icon: "img/seedling_flat.svg" },
-  { key: "noche", label: "Rutina de noche", icon: "img/crescent_moon_flat.svg" },
-];
-const groupKey = (t) => (habitOf(t) ? "noche" : t.area || "none");
+// Orden de trabajo del día: tus categorías en el orden de Ajustes, sin área y al final la rutina de noche.
+let GRUPOS = [];
+const groupKey = (t) => (habitOf(t) ? "noche" : t.area && AREAS[t.area] ? t.area : "none");
 const groupRank = (t) => GRUPOS.findIndex((g) => g.key === groupKey(t));
 const sortGrouped = (a, b) => (a.hecho ? 1 : 0) - (b.hecho ? 1 : 0) || groupRank(a) - groupRank(b) || sortItems(a, b);
 
@@ -1717,10 +1991,13 @@ const habitOf = (t) => (t.area === "casa" ? HABITOS.find((h) => h.sub === t.sub)
 const areaIcon = (t) => habitOf(t)?.icon || AREAS[t.area]?.icon || NO_AREA_ICON;
 
 const areaClass = (t) => `a-${t.area && AREAS[t.area] ? t.area : "none"}`;
+// Los proyectos (subcategorías) con color propio pintan el puntito con su color.
+const subColor = (t) => (t.area && t.sub && AREAS[t.area]?.subColor[t.sub]) || null;
+const dot = (t) => { const c = subColor(t); return c ? `<i class="dotc" style="background:${c}"></i>` : '<i class="dotc"></i>'; };
 function badge(t) {
   if (!t.area || !AREAS[t.area]) return '<span class="badge a-none"><i class="dotc"></i>Sin área</span>';
   const sub = t.sub && t.sub !== AREAS[t.area].label ? ` · ${esc(t.sub)}` : "";
-  return `<span class="badge ${areaClass(t)}"><i class="dotc"></i>${AREAS[t.area].label}${sub}</span>`;
+  return `<span class="badge ${areaClass(t)}">${dot(t)}${esc(AREAS[t.area].label)}${sub}</span>`;
 }
 
 // Cada tarjeta muestra solo la casilla y el título (con ⚑ si es obligatorio y los pasos hechos);
@@ -1729,7 +2006,7 @@ function card(t, mode) {
   const today = todayKey();
   const marks = (t.obligatorio ? '<span class="mk flag" title="Obligatorio">⚑</span>' : "") + checklistChip(t);
   const head = `<button class="check" data-act="done" aria-label="${t.hecho ? "Marcar como pendiente" : "Marcar como hecho"}">${CHECK_SVG}</button>
-    <button class="title" data-act="edit"><i class="dotc"></i><span>${esc(t.titulo || "(sin título)")}</span>${marks}</button>`;
+    <button class="title" data-act="edit">${dot(t)}<span>${esc(t.titulo || "(sin título)")}</span>${marks}</button>`;
   const drag = mode !== "inbox" && !t.hecho ? ' draggable="true"' : "";
   const cls = `card ${areaClass(t)}${mode === "day" ? " compact" : ""}${t.hecho ? " done" : ""}`;
 
@@ -1738,8 +2015,8 @@ function card(t, mode) {
   if (mode === "backlog") {
     aside = '<div class="aside"><button class="mini" data-act="settoday">Hoy</button></div>';
   } else if (mode === "inbox") {
-    below = `<div class="actions">${["trabajo", "uni", "casa"].map((a) =>
-      `<button class="mini pick a-${a}" data-act="area" data-area="${a}"><i class="dotc"></i>${AREAS[a].label}</button>`).join("")}</div>`;
+    below = `<div class="actions">${categorias.map((c) =>
+      `<button class="mini pick a-${c.key}" data-act="area" data-area="${c.key}"><i class="dotc"></i>${esc(c.label)}</button>`).join("")}</div>`;
   } else if (mode === "stuck") {
     const target = reviewTarget(today);
     below = `<div class="meta">${badge(t)}${t._carry ? `<span class="carry">${carryLabel(t, true)}</span>` : ""}</div>
@@ -1948,7 +2225,7 @@ function render() {
       : `<p class="foco-empty">${hoy.length ? "Hoy hay poquito: cada pendiente cuenta ♡" : "Nada para hoy todavía. Respira, un té, y sigues ♡"}</p>`;
 
   const head = (g, items) =>
-    `<div class="group-head"><i class="dotc a-${g.key}"></i>${g.label}<span>${items.filter((t) => t.hecho).length}/${items.length}</span></div>`;
+    `<div class="group-head"><i class="dotc a-${g.key}"></i>${esc(g.label)}<span>${items.filter((t) => t.hecho).length}/${items.length}</span></div>`;
   $("hoy-list").classList.toggle("cols", resto.length >= 5); // dos columnas solo cuando hay bastante
   $("hoy-list").innerHTML = !loaded ? emptyBox("img/teacup_without_handle_flat.svg", "Cargando…")
     : resto.length ? GRUPOS.map((g) => {
@@ -2003,6 +2280,7 @@ function render() {
   $("rec-block").hidden = !rec.length;
   $("rec-list").innerHTML = rec.map((t) => card(t, "inbox")).join("");
   const sinAll = tareas.filter((t) => t.area && !t.dia && !t.hecho);
+  if (sinTab !== "todas" && !AREAS[sinTab]) sinTab = "todas";
   const sin = sinAll.filter((t) => sinTab === "todas" || t.area === sinTab).sort(sortGrouped);
   $("sin-count").textContent = sinAll.length;
   $("tc-todo").textContent = loaded && rec.length + sinAll.length ? rec.length + sinAll.length : "";
@@ -2171,7 +2449,7 @@ document.addEventListener("click", (e) => {
       if (h) completeUndoable(id, { nota: h.skip.nota }, h.skip.msg);
       break;
     }
-    case "area": patchUndoable(id, { area: el.dataset.area }, `Movido a ${AREAS[el.dataset.area].label}`); break;
+    case "area": patchUndoable(id, { area: el.dataset.area }, `Movido a ${AREAS[el.dataset.area]?.label || "otra categoría"}`); break;
     case "settoday": setDay(id, todayKey()); break;
     case "settomorrow": setDay(id, addDays(todayKey(), 1)); break;
     case "edit": openEditor(id); break;
@@ -2205,6 +2483,8 @@ const TAG_ALIAS = { universidad: "uni", escuela: "uni", tesis: "titulacion", tes
 function matchTag(raw) {
   const tag = TAG_ALIAS[raw] || raw;
   if (AREAS[tag]) return { area: tag, sub: null };
+  const porNombre = categorias.find((c) => norm(c.label).replace(/\s+/g, "") === tag);
+  if (porNombre) return { area: porNombre.key, sub: null };
   for (const [area, a] of Object.entries(AREAS)) {
     const sub = a.subs.find((s) => norm(s) === tag);
     if (sub) return { area, sub };
@@ -2282,7 +2562,7 @@ function quickAdd() {
   const id = crypto.randomUUID();
   insertTask(id, { titulo: "", area: null, sub: null, dia: null, hecho: false, hechaEn: null, obligatorio: false, nota: "", repite: [], siguiente: null, creada: new Date().toISOString(), ...p });
   const donde = p.dia === todayKey() && !p.area ? "Agregado a Hoy"
-    : p.area || p.dia ? `Agregado: ${p.dia ? dayLabel(p.dia) : "sin día"}${p.area ? ` · ${AREAS[p.area].label}` : ""}`
+    : p.area || p.dia ? `Agregado: ${p.dia ? dayLabel(p.dia) : "sin día"}${p.area ? ` · ${AREAS[p.area]?.label || ""}` : ""}`
     : "Agregado en Todo › Por acomodar";
   toast(donde, () => removeTask(id));
   input.focus();
@@ -2718,7 +2998,7 @@ $("plan").addEventListener("close", () => { if (modoMsg) { toast(modoMsg); modoM
 // Sábado y domingo (el cierre de tu semana) sale el banner; son 4 pasos: lo que lograste, vaciar Recientes, lo atascado y la próxima semana.
 const REVIEW_KEY = "mi-semana-revision";
 const REVIEW_STEPS = 4;
-const AREA_COLOR = { trabajo: "var(--trabajo)", uni: "var(--uni)", casa: "var(--casa)", none: "var(--none)" };
+const areaColor = (key) => AREAS[key]?.color || "var(--none)";
 // La semana a planear: desde el sábado ya es la siguiente.
 const reviewTarget = (today) => (weekday(today) >= 5 ? addDays(mondayOf(today), 7) : mondayOf(today));
 function reviewDue(today) {
@@ -2751,7 +3031,7 @@ function renderReview() {
     const max = Math.max(1, ...porArea.map(([, n]) => n));
     body = `<div class="big-num"><b>${done.length}</b><span>pendientes hechos</span></div>` +
       porArea.filter(([, n]) => n).map(([g, n]) =>
-        `<div class="stat" style="--hc:${AREA_COLOR[g.key]}"><img src="${g.icon}" alt="">${g.label}<span class="bar"><span style="width:${Math.round((n / max) * 100)}%"></span></span><b>${n}</b></div>`).join("") +
+        `<div class="stat" style="--hc:${areaColor(g.key)}"><img src="${g.icon}" alt="">${g.label}<span class="bar"><span style="width:${Math.round((n / max) * 100)}%"></span></span><b>${n}</b></div>`).join("") +
       '<div class="review-sub">Hábitos</div>' +
       HABITOS.map((h) => {
         const n = list.filter((t) => habitOf(t) === h && inWeek(t) && !isRestNota(h, t.nota)).length;
@@ -2880,6 +3160,7 @@ function applySession(s) {
   if (!s) {
     tasks = new Map(); loaded = false;
     ciclo = new Map(); cicloEstado = "cargando";
+    categorias = catBase(true); ajustesEstado = "cargando"; aplicarCategorias();
     // Al salir se borra lo guardado en este dispositivo.
     outbox = [];
     try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(OUTBOX_KEY); } catch (e) {}
@@ -2899,6 +3180,7 @@ function checkDayChange() {
   render();
 }
 $("bell-ico").innerHTML = ICONOS.campanaNo;
+aplicarCategorias();
 syncThemeIcon();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", syncThemeIcon);
 setInterval(() => { checkDayChange(); checkAviso(); }, 30000);
@@ -3019,6 +3301,8 @@ if (DEMO) {
   ciclo.set(addDays(t0, -8), { ...CICLO_VACIO, ...ciclo.get(addDays(t0, -8)), pastilla: true });
   ciclo.set(addDays(t0, -1), { ...CICLO_VACIO, ...ciclo.get(addDays(t0, -1)), sintomas: ["Antojos"] });
   cicloEstado = "ok";
+  categorias = catBase(false); ajustesEstado = "ok"; aplicarCategorias();
+  tasks.set("demop", { titulo: "Agendar cita con la dermatóloga", area: "personal", sub: null, dia: t0, hecho: false, hechaEn: null, repite: [], obligatorio: false, nota: "", creada: hace(6) });
   loaded = true;
   setStatus("");
   $("login").hidden = true; $("app").hidden = false;
@@ -3028,6 +3312,7 @@ if (DEMO) {
   if (location.hash === "#demo") maybeAskPlan(); // entre semana pregunta el modo del día, como en la app
   if (location.hash === "#demo-revision") openReview();
   if (location.hash === "#demo-ciclo") openCiclo();
+  if (location.hash === "#demo-ajustes") openAjustes();
 }
 </script>
 </body>
