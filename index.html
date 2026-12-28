@@ -131,12 +131,60 @@ button{cursor:pointer}
 
 /* Pestañas y captura */
 .bar-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-.tabbar{display:flex;gap:8px}
-.tabbar button{height:40px;padding:0 18px;border-radius:99px;border:1.5px solid var(--outline);background:var(--surface);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);display:inline-flex;align-items:center;gap:7px}
-.tabbar button[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
-.tab-count{font-size:11px;font-weight:800;min-width:20px;padding:0 7px;border-radius:99px;background:var(--blush);color:var(--wine);font-variant-numeric:tabular-nums;letter-spacing:0}
-.tabbar button[aria-selected="true"] .tab-count{background:var(--on-wine);color:var(--wine)}
+/* Menú: barra vino con borde de ondas, a la izquierda en compu y abajo en el teléfono (como Band & Bloom) */
+.rail{display:contents}
+.rail-brand,.rail-add,.rail-foot{display:none}
+.tabbar button{position:relative;border:0;background:transparent;color:#E3B3BB;font-weight:800;text-transform:uppercase;display:flex;align-items:center;padding:0}
+.tabbar button:hover,.tabbar button[aria-current="page"]{color:var(--on-wine)}
+.tabbar svg{width:20px;height:20px;flex:none}
+.tabbar button[aria-current="page"] svg{stroke-width:2.4}
+.tab-count{font-size:11px;font-weight:800;min-width:20px;padding:0 6px;border-radius:99px;background:var(--on-wine);color:var(--wine);font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center;line-height:18px}
 .tab-count:empty{display:none}
+@media (min-width:720px){
+  body:has(#app:not([hidden])){padding-left:calc(96px + 28px)}
+  .rail{display:flex;flex-direction:column;align-items:center;gap:24px;position:fixed;z-index:15;top:0;bottom:0;left:0;width:96px;padding:30px 12px 24px;background:var(--wine);color:var(--on-wine)}
+  .rail::after{content:"";position:absolute;top:0;bottom:0;right:-9px;width:10px;background:radial-gradient(circle at 0 10px,var(--wine) 7px,transparent 8px) 0 0/10px 20px repeat-y}
+  .rail-add{display:flex;align-items:center;justify-content:center;gap:8px;width:60px;height:60px;flex:none;border-radius:50%;border:3px solid var(--wine);background:#FBF4EE;color:#6E1423;box-shadow:0 8px 18px -6px rgb(0 0 0 / .45);padding:0;font-weight:800}
+  .rail-add b{font-size:30px;font-weight:600;line-height:1}
+  .rail-add span{display:none}
+  .rail-add:hover{background:#F5E1DC}
+  .tabbar{display:grid;gap:12px;width:100%}
+  .tabbar button{flex-direction:column;justify-content:center;gap:5px;width:100%;min-height:58px;border-radius:14px;font-size:11px;letter-spacing:.1em}
+  .tabbar button[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+  .tabbar .tab-count{position:absolute;top:2px;left:calc(50% + 6px)}
+  .tl-mi{display:none}
+  #app[data-view="ciclo"] .bar-row{display:none}
+  .capture .add-btn{display:none}
+}
+@media (min-width:1100px){
+  body:has(#app:not([hidden])){padding-left:calc(248px + 36px)}
+  .rail{width:248px;align-items:stretch;gap:22px;padding:26px 20px 24px}
+  .rail-brand{display:flex;align-items:flex-end;gap:8px;white-space:nowrap;line-height:.9}
+  .rail-brand img{width:50px;height:55px;object-fit:contain;object-position:bottom}
+  .rail-brand b{font-family:var(--f-serif);font-size:26px;font-weight:700}
+  .rail-brand i{font-family:var(--f-script);font-style:normal;font-size:34px;font-weight:600;color:#F5C9CF}
+  .rail-add{width:100%;height:48px;border:0;border-radius:99px;justify-content:flex-start;padding:0 20px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .rail-add b{font-size:22px}
+  .rail-add span{display:inline}
+  .tabbar{gap:4px}
+  .tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;font-size:12.5px;letter-spacing:.12em}
+  .tabbar button:hover{background:rgb(142 42 58 / .6)}
+  .tabbar button[aria-current="page"]{background:#8E2A3A}
+  .tabbar button[aria-current="page"]::after{width:7px;height:7px;margin-left:auto}
+  .tabbar .tab-count{position:static;margin-left:auto}
+  .tabbar button[aria-current="page"]:has(.tab-count:not(:empty))::after{margin-left:0}
+  .tl-mi{display:inline}
+  .rail-foot{display:grid;gap:10px;margin-top:auto}
+  .rail-foot img{width:92px;height:59px}
+  .rail-foot p{margin:0;font-family:var(--f-hand);font-size:24px;line-height:1;color:#F5C9CF}
+  /* La marca ya está en la barra: arriba queda la fecha y un saludo, como en Band & Bloom */
+  .brand-cat{display:none}
+  .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .brand > div:last-child{display:flex;flex-direction:column}
+  .top-date{order:-1;margin:0 0 6px}
+}
+.top-hola{display:none}
+@media (min-width:1100px){.top-hola{display:block;margin:0;font-family:var(--f-serif);font-weight:700;font-size:44px;line-height:1;color:var(--wine-ink)}}
 .capture{display:flex;gap:8px;flex:1 1 360px;justify-content:flex-end;min-width:0}
 .capture input{flex:0 1 380px;min-width:0;height:40px;border:1.5px solid var(--outline);background:var(--surface);border-radius:99px;padding:0 16px;font-size:15px;outline:none}
 .capture input::placeholder{color:var(--muted)}
@@ -158,11 +206,11 @@ button{cursor:pointer}
   .tabbar{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;gap:0;align-items:center;
     background:var(--wine);padding:10px max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(12px,env(safe-area-inset-left,0px))}
   .tabbar::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(circle at 10px 10px,var(--wine) 7px,transparent 8px) 0 0/20px 10px repeat-x}
-  .tabbar button{height:44px;border:0;background:transparent;color:#E3B3BB;justify-content:center;font-size:12px;letter-spacing:.12em;padding:0 4px}
-  .tabbar button[aria-selected="true"]{background:transparent;color:var(--on-wine)}
-  .tabbar button[aria-selected="true"]::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--orange);transform:translateY(16px)}
-  .tabbar button[data-view="todo"]{grid-column:4 / 6}
-  .tab-count,.tabbar button[aria-selected="true"] .tab-count{background:var(--on-wine);color:var(--wine)}
+  .tabbar button{flex-direction:column;justify-content:center;gap:4px;height:52px;font-size:11px;letter-spacing:.1em}
+  .tabbar button[aria-current="page"]::after{content:"";position:absolute;bottom:-5px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+  .tabbar button[data-view="todo"]{grid-column:4}
+  .tabbar .tab-count{position:absolute;top:-2px;left:calc(50% + 5px);min-width:18px;line-height:16px;font-size:10px;padding:0 5px}
+  .tl-mi{display:none}
   .add-btn{position:fixed;z-index:16;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);width:58px;height:58px;padding:0;border-radius:50%;
     border:3px solid var(--wine);background:var(--bg);color:var(--wine);justify-content:center;box-shadow:0 8px 18px -6px rgb(74 11 22 / .55)}
   .add-btn b{font-size:30px;font-weight:600}
@@ -347,7 +395,6 @@ section{min-width:0}
 .ci-open small{flex:1;font-size:12px;font-weight:600;color:var(--muted)}
 .ci-open span{font-size:20px;line-height:1}
 .ci-open:hover{color:var(--wine-ink)}
-@media (max-width:430px){.ci-open small{font-size:0}.ci-open small::after{content:"· fechas y calendario";font-size:12px}}
 .ci-btns > *{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-size:13.5px}
 .ci-btns .ghost{border-color:var(--outline);color:var(--wine);font-weight:800}
 :root[data-theme="dark"] .ci-btns .ghost{color:var(--wine-ink)}
@@ -426,7 +473,7 @@ section{min-width:0}
 #ci-nota{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-family:var(--f-hand);font-size:20px;line-height:1.2;resize:none;min-height:46px}
 .ci-legal{margin:-4px 0 0;font-size:11.5px;color:var(--muted)}
 /* Tu ciclo: página completa (se abre desde la tarjeta o con #ciclo) */
-#app[data-view="ciclo"] .bar-row,#app[data-view="ciclo"] .subbar,#app[data-view="ciclo"] .capture-hint{display:none}
+#app[data-view="ciclo"] .capture input,#app[data-view="ciclo"] .subbar,#app[data-view="ciclo"] .capture-hint{display:none}
 .ci-page{display:grid;gap:18px}
 .ci-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .ci-back{color:var(--accent-ink);font-weight:800;min-height:44px}
@@ -840,6 +887,7 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
       <div class="brand-cat" id="page-icon"><img class="cat-awake" src="img/gata-calica.svg" alt=""><img class="cat-sleep" src="img/gata-calica-dormida.svg" alt=""></div>
       <div style="min-width:0">
         <h1><span class="mi">Mi</span> <span class="script">Semana</span></h1>
+        <p class="top-hola" aria-hidden="true">Hola</p>
         <span class="top-date" id="top-date"></span>
       </div>
     </div>
@@ -847,19 +895,25 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
     <div class="tools">
       <a class="iconbtn" href="https://alexia-sv.github.io/Band-Bloom/" target="_blank" rel="noopener" aria-label="Abrir Band&amp;Bloom (ejercicio)" title="Band&amp;Bloom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></a>
       <button class="iconbtn" id="bell-btn" type="button" aria-label="Activar notificaciones"><span id="bell-ico" class="ico"></span></button>
-      <button class="iconbtn" id="ciclo-btn" type="button" data-act="ciclo" aria-label="Mi ciclo" title="Mi ciclo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2C12 3.2 5.6 10.6 5.6 14.8a6.4 6.4 0 0 0 12.8 0C18.4 10.6 12 3.2 12 3.2z"/></svg></button>
       <button class="iconbtn" id="ajustes-btn" type="button" aria-label="Ajustes: tus categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
       <button class="iconbtn" id="theme-btn" type="button" aria-label="Cambiar tema"><span id="theme-ico" class="ico"></span></button>
       <button class="textbtn" id="logout" type="button">Salir</button>
     </div>
   </header>
 
-  <div class="bar-row">
-    <nav class="tabbar" id="tabbar" role="tablist" aria-label="Vistas">
-      <button type="button" role="tab" data-view="hoy" aria-selected="true">Hoy <span class="tab-count" id="tc-hoy"></span></button>
-      <button type="button" role="tab" data-view="semana" aria-selected="false">Semana</button>
-      <button type="button" role="tab" data-view="todo" aria-selected="false">Todo <span class="tab-count" id="tc-todo"></span></button>
+  <aside class="rail" aria-label="Menú">
+    <div class="rail-brand" aria-hidden="true"><img src="img/gata-calica.svg" alt=""><span><b>Mi</b> <i>Semana</i></span></div>
+    <button type="button" class="rail-add" id="rail-add" aria-label="Anotar un pendiente"><b aria-hidden="true">+</b><span>Anotar</span></button>
+    <nav class="tabbar" id="tabbar" aria-label="Navegación principal">
+      <button type="button" data-view="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-5.5h4v5.5"/></svg><span class="tl">Hoy</span><span class="tab-count" id="tc-hoy"></span></button>
+      <button type="button" data-view="semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="tl">Semana</span></button>
+      <button type="button" data-view="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><path d="M4 6.5l1 1 2-2M4 12l1 1 2-2M4 17.5l1 1 2-2"/></svg><span class="tl">Todo</span><span class="tab-count" id="tc-todo"></span></button>
+      <button type="button" data-view="ciclo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2C12 3.2 5.6 10.6 5.6 14.8a6.4 6.4 0 0 0 12.8 0C18.4 10.6 12 3.2 12 3.2z"/></svg><span class="tl"><span class="tl-mi">Mi </span>ciclo</span></button>
     </nav>
+    <div class="rail-foot" aria-hidden="true"><img src="img/gata-calica-dormida.svg" alt=""><p>pasito a pasito</p></div>
+  </aside>
+
+  <div class="bar-row">
     <form class="capture" id="capture" autocomplete="off">
       <input id="capture-input" type="text" placeholder="Escribe un pendiente…" aria-label="Nuevo pendiente" enterkeyhint="done">
       <button type="button" class="add-btn" id="capture-btn" aria-label="Nuevo pendiente"><b aria-hidden="true">+</b><span>Anotar</span></button>
@@ -1974,7 +2028,7 @@ function renderCicloCard(today) {
     <p class="ci-fase"><span>${fase.label}</span>${fase.tip}</p>
     ${c.pastilla ? cicloPastillaNota(c, c.pastilla) : ""}
     <div class="ci-btns">${principal}<button type="button" class="ghost" data-act="ciclo-registro">¿Cómo estás?</button></div>
-    <button type="button" class="ci-open" data-act="ciclo">Ver mi ciclo completo <small>· fechas, calendario y pastillas</small><span aria-hidden="true">›</span></button>`;
+    <button type="button" class="ci-open" data-act="ciclo">Ver mi ciclo completo <small>· fechas y calendario</small><span aria-hidden="true">›</span></button>`;
 }
 
 // Gotita en la Semana: regla registrada o estimada (solo si lo activas).
@@ -2841,7 +2895,7 @@ function emptyBox(icon, text) {
 function applyView() {
   $("app").dataset.view = view;
   for (const v of VISTAS) $(`view-${v}`).hidden = v !== view;
-  document.querySelectorAll("#tabbar [data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
+  document.querySelectorAll("#tabbar [data-view]").forEach((b) => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
 
 function render() {
@@ -3104,6 +3158,8 @@ function setDay(id, dk) {
 document.addEventListener("click", (e) => {
   const viewBtn = e.target.closest("#tabbar [data-view]");
   if (viewBtn) {
+    if (viewBtn.dataset.view === "ciclo") { openCiclo(); return; }
+    if (view === "ciclo") salirCiclo();
     view = viewBtn.dataset.view;
     try { localStorage.setItem("mi-semana-vista", view); } catch (err) {}
     render(); return;
@@ -3259,6 +3315,7 @@ function openFromCapture() {
   edFromCapture = true;
 }
 $("capture-btn").addEventListener("click", () => { if (!quickAdd()) openFromCapture(); });
+$("rail-add").addEventListener("click", () => { if (view === "ciclo" || !quickAdd()) openFromCapture(); });
 $("capture-hint").addEventListener("click", (e) => { if (e.target.closest("#capture-more")) openFromCapture(); });
 
 // Arrastrar y soltar (escritorio)
