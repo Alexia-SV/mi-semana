@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "5181"],
       "port": 5181
+    },
+    {
+      "name": "band-and-bloom",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Band-Bloom/node_modules/vite/bin/vite.js", "C:/Band-Bloom", "--port", "5173", "--strictPort"],
+      "port": 5173
     }
   ]
 }
