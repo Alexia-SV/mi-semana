@@ -343,6 +343,11 @@ section{min-width:0}
 .ci-pastilla .ico{width:20px;height:20px;color:var(--uni);margin-top:1px}
 .ci-pastilla b:first-child{color:var(--tag-uni)}
 .ci-btns{display:flex;gap:8px;margin-top:16px}
+.ci-open{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:10px;padding:0 4px;border:0;border-top:1px dashed var(--line);background:transparent;color:var(--accent-ink);font-size:13.5px;font-weight:800;text-align:left}
+.ci-open small{flex:1;font-size:12px;font-weight:600;color:var(--muted)}
+.ci-open span{font-size:20px;line-height:1}
+.ci-open:hover{color:var(--wine-ink)}
+@media (max-width:430px){.ci-open small{font-size:0}.ci-open small::after{content:"· fechas y calendario";font-size:12px}}
 .ci-btns > *{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-size:13.5px}
 .ci-btns .ghost{border-color:var(--outline);color:var(--wine);font-weight:800}
 :root[data-theme="dark"] .ci-btns .ghost{color:var(--wine-ink)}
@@ -842,6 +847,7 @@ dialog::backdrop{background:rgb(42 26 28 / .5)}
     <div class="tools">
       <a class="iconbtn" href="https://alexia-sv.github.io/Band-Bloom/" target="_blank" rel="noopener" aria-label="Abrir Band&amp;Bloom (ejercicio)" title="Band&amp;Bloom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></a>
       <button class="iconbtn" id="bell-btn" type="button" aria-label="Activar notificaciones"><span id="bell-ico" class="ico"></span></button>
+      <button class="iconbtn" id="ciclo-btn" type="button" data-act="ciclo" aria-label="Mi ciclo" title="Mi ciclo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2C12 3.2 5.6 10.6 5.6 14.8a6.4 6.4 0 0 0 12.8 0C18.4 10.6 12 3.2 12 3.2z"/></svg></button>
       <button class="iconbtn" id="ajustes-btn" type="button" aria-label="Ajustes: tus categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
       <button class="iconbtn" id="theme-btn" type="button" aria-label="Cambiar tema"><span id="theme-ico" class="ico"></span></button>
       <button class="textbtn" id="logout" type="button">Salir</button>
@@ -1952,7 +1958,7 @@ function renderCicloCard(today) {
       <p class="ci-big">¿Cuándo te bajó la última vez?</p>
       <p class="ci-sub">Márcalo en el calendario y empiezo a calcular. Con dos reglas ya conozco tu ritmo.</p>
       ${c.pastilla ? cicloPastillaNota(c, c.pastilla) : ""}
-      <div class="ci-btns"><button type="button" class="primary" data-act="ciclo-hoy"><span class="ico">${GOTA}</span>Me bajó hoy</button><button type="button" class="ghost" data-act="ciclo">Abrir calendario</button></div>`;
+      <div class="ci-btns"><button type="button" class="primary" data-act="ciclo-hoy"><span class="ico">${GOTA}</span>Me bajó hoy</button><button type="button" class="ghost" data-act="ciclo">Abrir mi ciclo</button></div>`;
     return;
   }
   const [titulo, sub] = cicloTitulo(c, today);
@@ -1967,7 +1973,8 @@ function renderCicloCard(today) {
     ${cicloLinea(c, today)}
     <p class="ci-fase"><span>${fase.label}</span>${fase.tip}</p>
     ${c.pastilla ? cicloPastillaNota(c, c.pastilla) : ""}
-    <div class="ci-btns">${principal}<button type="button" class="ghost" data-act="ciclo-registro">¿Cómo estás?</button></div>`;
+    <div class="ci-btns">${principal}<button type="button" class="ghost" data-act="ciclo-registro">¿Cómo estás?</button></div>
+    <button type="button" class="ci-open" data-act="ciclo">Ver mi ciclo completo <small>· fechas, calendario y pastillas</small><span aria-hidden="true">›</span></button>`;
 }
 
 // Gotita en la Semana: regla registrada o estimada (solo si lo activas).
